@@ -15,6 +15,6 @@ python3 scripts/verify.py quick
 
 需要从源码独立计算全部 3,002 个项目证明时，把第二行的 `quick` 换成 `full`。两条路径的输入、耗时区别和离线用法见[复现说明](docs/reproduction.md)。
 
-**核对数字（`v1.1.0`）。** `STop` 退役后，偶数高度长程优化表仅剩 SG5 与 SGZ5R 两张，合计 **1,708,021 行策略、493,172 个终止见证、1,484 片**（SG3 单独列账）。项目模块总数由 `v1.0.0` 的 3,204 个降至 **3,002 个**（退役 209 个 `STop`/`H10_Top`/`H12_Top` 相关模块，新增 7 个 `STopZero` 解析模块）。[STopZero 验收回执](receipts/STOP_ZERO_ACCEPTANCE.json) · [历史三表回执](receipts/THREE_TABLES_ACCEPTANCE.json) · [历史最终合并回执](receipts/COMPACT_UNIFIED_BUILD.json) · [原 v1.0.0 公开复验](https://github.com/wugang6812/five-column-connect-four/actions/runs/45598556691)
+**核对数字（`v1.1.0`）。** `STop` 退役后，偶数高度长程优化表仅剩 SG5 与 SGZ5R 两张，合计 **1,708,021 行策略、493,172 个终止见证、1,484 片**（SG3 单独列账）。项目模块总数由 `v1.0.0` 的 3,204 个降至 **3,002 个**（退役 209 个 `STop`/`H10_Top`/`H12_Top` 相关模块，新增 7 个 `STopZero` 解析模块）。[STopZero 验收回执](receipts/STOP_ZERO_ACCEPTANCE.json) · [历史三表回执](receipts/THREE_TABLES_ACCEPTANCE.json) · [历史最终合并回执](receipts/COMPACT_UNIFIED_BUILD.json) · [v1.1.0 公开复验](https://github.com/wugang6812/five-column-connect-four/actions/runs/47459839085)
 
 双语论文沿用稿件署名 GPT、Claude、Gemini，采用 CC BY 4.0。项目原创程序与 Lean 源码采用 MIT 许可。[引用信息](CITATION.cff) · [独立维护的一至四列项目](https://github.com/wugang6812/narrow-connect-four)

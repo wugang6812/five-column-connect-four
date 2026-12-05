@@ -23,7 +23,7 @@ python3 scripts/verify.py deps
 python3 scripts/verify.py quick
 ```
 
-The quick replay verifies source and object hashes, compiles all 33 core/top-level modules from source — including the entire 7-module analytic `STopZero` proof, the game rules, all three remaining table entry points (`SG3`, `SG5`, `SGZ5R`), and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations. The full replay compiles all 3,002 project modules from source. It can take many hours. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Prior v1.0.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/45598556691)
+The quick replay verifies source and object hashes, compiles all 33 core/top-level modules from source — including the entire 7-module analytic `STopZero` proof, the game rules, all three remaining table entry points (`SG3`, `SG5`, `SGZ5R`), and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations. The full replay compiles all 3,002 project modules from source. It can take many hours. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Hosted v1.1.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/47459839085)
 
 ## Strategy certificates (`v1.1.0`)
 
