@@ -33,7 +33,7 @@ jobs:
         run: python3 scripts/verify.py deps
       - name: Verify certificate sources and recheck the final theorems
         run: python3 scripts/verify.py quick --jobs 2
-      - name: Independently decode the three optimized tables
+      - name: Independently decode the two optimized tables
         run: python3 scripts/check_tables.py
       - name: Preserve this run's acceptance result
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -61,6 +61,6 @@ jobs:
       - name: Install the manuscript toolchain
         run: |
           sudo apt-get -qq update
-          sudo apt-get -y --no-install-recommends install texlive-latex-extra texlive-xetex texlive-lang-chinese texlive-fonts-recommended fonts-linuxlibertine fonts-noto-cjk
+          sudo apt-get -y --no-install-recommends install texlive-latex-extra texlive-xetex texlive-lang-chinese texlive-fonts-recommended lmodern fonts-linuxlibertine fonts-noto-cjk
       - name: Typeset both languages
         run: python3 scripts/build_paper.py --out _build/paper

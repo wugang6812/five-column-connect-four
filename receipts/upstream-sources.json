@@ -29,9 +29,9 @@
     "sha256": "01ddec2c2eb33039cdd0701196bf65228522fcbc9166d2e1161f494f2ced5c16",
     "size": 1254304
   },
-  "stop": {
-    "name": "C4W5_STop_Cap197869_RealStretch_SOURCE_ONLY_20261121_v1.zip",
-    "sha256": "d027da68fe5b45403b72960172f99add0f2592072d4b9014a345c5183a8ebbc7",
-    "size": 4980120
+  "stop-zero": {
+    "name": "C4W5_STop_ZeroShard_Verified.zip",
+    "sha256": "feda9078aa18678d2a934dc69af55cd12b0993a147c6812858ec648a3c8143ca",
+    "size": 37462
   }
 }

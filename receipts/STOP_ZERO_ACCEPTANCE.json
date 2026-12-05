@@ -1,0 +1,73 @@
+{
+  "release": "v1.1.0",
+  "replaces": {
+    "v1_0_0_table": "STop (STopLongPacked)",
+    "retired_shards": 172,
+    "retired_strategy_rows": 197869,
+    "retired_terminal_witnesses": 37785,
+    "retired_modules_total": 209,
+    "retired_finite_top_trees": [
+      "C4W5.Compact.Cert.H10_Top_dedup",
+      "EvenClaimWide.H12_Top_known_dag (8 modules)"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "toolchain_commit": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "source_archive": {
+    "name": "C4W5_STop_ZeroShard_Verified.zip",
+    "sha256": "feda9078aa18678d2a934dc69af55cd12b0993a147c6812858ec648a3c8143ca",
+    "size": 37462
+  },
+  "modules": {
+    "C4W5/Compact/STopZero.lean": {
+      "sha256": "0e6793e2cfb35abd53d0cf7d869af4083de2ae08c5364bbb77a6fe29cd9ce217",
+      "bytes": 1385
+    },
+    "C4W5/Compact/STopZero/BlockA.lean": {
+      "sha256": "0066f5573488df4f6557d4f2ea5c19f323211fa7600f320debf9f2bc8b08baaa",
+      "bytes": 21177
+    },
+    "C4W5/Compact/STopZero/BlockB.lean": {
+      "sha256": "ab51e9ce3c0b7977ba6d87eadbfd354b27337f4370ec10eeabc7de80932322f8",
+      "bytes": 13426
+    },
+    "C4W5/Compact/STopZero/BlockC.lean": {
+      "sha256": "c61c4e29e50302e7690f6af191453718c2e11bbac8fb395ff45ab90f7496a50a",
+      "bytes": 58931
+    },
+    "C4W5/Compact/STopZero/BlockD.lean": {
+      "sha256": "bdf8464d1eb38236bdea22e4354979cc7b5dcc0825756caf03193b9c38a59e1f",
+      "bytes": 91457
+    },
+    "C4W5/Compact/STopZero/Common.lean": {
+      "sha256": "f6bc791a88ad544e41ab98a7d407645c1023e675d6a7c5a535d296b1cf7922c3",
+      "bytes": 16055
+    },
+    "C4W5/Compact/STopZero/Sidegame.lean": {
+      "sha256": "fb9574f37e460cd8177cc53f930dc1972b06ecc6433210bbdb09685d5b9ac711",
+      "bytes": 6414
+    }
+  },
+  "endpoints": {
+    "C4W5.Compact.STopZero.top_all_ge3": "∀ (m : Nat), 3 ≤ m → C4W5.Safe (2 * m) (C4W5.Top m)",
+    "C4W5.Compact.STopZero.top_all": "∀ (m : Nat), 5 ≤ m → C4W5.Safe (2 * m) (C4W5.Top m)"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sidegame_block_c_states": {
+    "encoded_space": 4000,
+    "closed_invariant_states": 112,
+    "active_non_bwin_states": 64,
+    "bwin_states": 48,
+    "verification_method": "pure kernel decide (C4W5.STopZero.SG.allClosed_true, init_inSafe)"
+  },
+  "independent_cross_check": {
+    "reviewer": "Claude",
+    "method": "independent exhaustive strategy verifier rewritten from specification",
+    "heights_checked": "every even height H = 6 to 40 (m = 3 to 20), all fallback column choices",
+    "result": "0 losses; deliberately broken strategies caught as sanity check"
+  }
+}

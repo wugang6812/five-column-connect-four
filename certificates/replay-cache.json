@@ -1,16 +1,16 @@
 {
- "release": "v1.0.0",
+ "release": "v1.1.0",
  "binds": {
-  "certificates/modules.json": "e2977760aec197b0305a83d0f09c2a69e8638cc2a7687568bb02903878aff324",
-  "certificates/imports.json": "0f52375574d0d0d14264bf1b84542256f9ac56553c9b885646a2d508742dcf89",
-  "certificates/objects.json": "cdf97b6de49e4adeadd1f687c231dcc23967a61a9d9d793a76873bfcf6221185",
+  "certificates/modules.json": "efb920804cb06f1a7ea370afca51ffae007d67a5670aca7e4282da7bcdf31b5a",
+  "certificates/imports.json": "25e8b4ef0123a5c791a5c2e50fbb9e1229e9b44ef74feb78a3cb794bf89b19a7",
+  "certificates/objects.json": "ab68e2fe99bcb2c1c13bb23b56760e1dec5e5071035df06b72ab5b609001e00d",
   "lean/lake-manifest.json": "82214440113ab2e88ad7764e23e148746fe79e8567f79709bf4ee940fdc6c48c",
   "lean/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88"
  },
  "archive": {
   "name": "c4w5-linux-x86_64-replay-cache.zip",
-  "members": 3183,
-  "size": 335361131,
-  "sha256": "f5d8e000beffe50aec492b4ad6eccf9198a4c07fd1009cf00ed193236f328ac0"
+  "members": 2969,
+  "size": 316628697,
+  "sha256": "126e84d1c70d5e63729164bf25d8d10da82cffccc272e928d5a501832ee725e1"
  }
 }

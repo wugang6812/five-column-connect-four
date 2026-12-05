@@ -2,7 +2,7 @@
 
 On an empty board with **five columns and any finite number of rows**, both players can prevent a loss. This includes height zero. Gravity makes every move fall to the lowest free cell in its column. Four consecutive stones of one colour win horizontally, vertically or diagonally.
 
-[English paper (PDF)](paper/en/five_columns_draw_en.pdf) · [中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.0.0 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.0.0)
+[English paper (PDF)](paper/en/five_columns_draw_en.pdf) · [中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.1.0 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.1.0)
 
 ## The theorem
 
@@ -23,17 +23,19 @@ python3 scripts/verify.py deps
 python3 scripts/verify.py quick
 ```
 
-The quick replay verifies source and object hashes, compiles 21 modules from source including all four table entry points, and checks the exact types and axiom dependencies of the three final finite-height declarations. The full replay compiles all 3,204 project modules from source. It can take many hours. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Public v1.0.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/45598556691)
+The quick replay verifies source and object hashes, compiles all 33 core/top-level modules from source — including the entire 7-module analytic `STopZero` proof, the game rules, all three remaining table entry points (`SG3`, `SG5`, `SGZ5R`), and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations. The full replay compiles all 3,002 project modules from source. It can take many hours. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Prior v1.0.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/45598556691)
 
-## Strategy certificates
+## Strategy certificates (`v1.1.0`)
+
+In `v1.1.0`, the former 172-shard `STop` table (197,869 strategy rows, 37,785 terminal witnesses) together with the finite trees `H10_Top` and `H12_Top` were replaced by the zero-shard analytic proof [`C4W5.Compact.STopZero`](lean/C4W5/Compact/STopZero.lean) (`∀ m ≥ 3, Safe (2*m) (Top m)`, using a 112-state abstract side game checked by pure kernel `decide`). The long-range even-height closure now rests on only two optimized tables:
 
 | Table | What it proves | Strategy rows | Terminal witnesses | Shards |
 | --- | --- | ---: | ---: | ---: |
 | SG5 | `g5_tight`, `g5_mid` | 802,510 | 220,630 | 697 |
 | SGZ5R | `g5_wide` | 905,511 | 272,542 | 787 |
-| STop | `top_all` | 197,869 | 37,785 | 172 |
+| **Total** | **3 table declarations** | **1,708,021** | **493,172** | **1,484** |
 
-The even-height strategy also uses SG3, which has its own certificate. The table above counts only the three optimized families. The 1,014 modules in the original unified build receipt describe its final assembly stage. The public inventory counts the complete project import closure for the finite theorem, the no-ceiling theorem, and the companion opening and rules checks. [Acceptance records](receipts/) · [Certificate inventory](certificates/sources.json)
+The even-height strategy also uses SG3, which has its own certificate. The table above counts only the two remaining optimized families. The public `v1.1.0` inventory counts all 3,002 project modules (down from 3,204 in `v1.0.0`, retiring 209 `STop`/`H10_Top`/`H12_Top` modules and adding 7 analytic `STopZero` modules). [STopZero acceptance receipt](receipts/STOP_ZERO_ACCEPTANCE.json) · [Acceptance records](receipts/) · [Certificate inventory](certificates/sources.json)
 
 ## Citation and related work
 

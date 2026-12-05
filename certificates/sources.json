@@ -1,11 +1,11 @@
 {
-  "release": "v1.0.0",
+  "release": "v1.1.0",
   "assets": {
     "finite": {
       "name": "c4w5-finite-source.zip",
-      "size": 6329793,
-      "sha256": "5b8f8be7fb85cba3a7ec21b4de24f42cf81922012d0e33b629d2baa402857783",
-      "members": 855
+      "size": 6258741,
+      "sha256": "3bc1d9f497a4cdff295d5799623769eee75a958028dedb54e19ce2ac24d07416",
+      "members": 846
     },
     "odd": {
       "name": "c4w5-odd-source.zip",
@@ -30,12 +30,6 @@
       "size": 24673681,
       "sha256": "87787509e981d06dfbfe7b2e48a3d3e92e7fbc93dd24a359f0d0c23d7cecce52",
       "members": 953
-    },
-    "stop": {
-      "name": "c4w5-stop-source.zip",
-      "size": 4402539,
-      "sha256": "cb66e1a79cf54a5291c601e28dfe9fbce289d5a0228f4f2b6c0f0ab1cb7ff551",
-      "members": 196
     }
   }
 }
