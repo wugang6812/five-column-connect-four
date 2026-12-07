@@ -10,7 +10,7 @@
 - **零拉伸边列主定理与精确分类**（[`EdgeClassification`](lean/C4W5/Edge/EdgeClassification.lean)）：边列 `B0`（镜像 `B4`）单张 $K=10$ 固定底区证书（54,997 行；6 根共 110,191 行、仅 3 片）即可**零拉伸**通杀所有偶数高度 $H \ge 12$，并内核证出精确充要分类 `IsDraw (2*m) (play (emptyBoard 5) 0 .black) ↔ m ≠ 2`（仅 $H=4$ 败，其余正偶高全和）。
 - **中心开局无穷障碍族**（[`ObstructionCount`](lean/C4W5/Edge/ObstructionCount.lean)）：零查表纯手工证出对一切 $m \ge 3$，中心纯跟盖封顶根中至少存在 $18m - 29$ 个互不相同的白方必胜根（$12m - 15$ 个零换列被动跟盖根 + $6m - 14$ 个单次跨列配对根）。
 - **全局最优统一主动换列预算 `= 5`**（[`Optimal`](lean/C4W5/Edge/Optimal.lean)）：内核证出 `Uniform b ↔ 5 ≤ b`（实盘 $H=8$ 全开局 4 次换列不足的下界 + 全正偶高 5 次换列足够的上界）。
-- **最小 Mealy 商自动机极小性与零表直证**（[`MealyKernel`](lean/C4W5/Edge/MealyKernel.lean)、[`DirectClaims`](lean/C4W5/Edge/DirectClaims.lean)）：内核证明 49,869 态紧致机与 77,223 态 5-换列机的逐态迹可区分性与可达性，并零表直证 5 个原 `CompactZone` 子根至 $H \ge 6$。[伴随形式化说明](docs/edge-companion.md) · [v1.3.0 验收回执](receipts/EDGE_V130_ACCEPTANCE.json)
+- **最小 Mealy 商自动机极小性与零表直证**（[`MealyKernel`](lean/C4W5/Edge/MealyKernel.lean)、[`DirectClaims`](lean/C4W5/Edge/DirectClaims.lean)）：内核证明 49,869 态紧致机与 77,223 态 5-换列机的逐态迹可区分性与可达性，并零表直证 5 个原 `CompactZone` 子根至 $H \ge 6$。[伴随形式化说明](docs/edge-companion.md) · [v1.3.0 验收回执](receipts/EDGE_V130_ACCEPTANCE.json) · [v1.3.0 公开复验](https://github.com/wugang6812/five-column-connect-four/actions/runs/47833902784)
 
 **自己验证。** 在 x86-64 Linux 上安装 Git、Python 3.11 或以上及 elan，从仓库根目录运行以下两行。第一行准备锁定版本的数学库；第二行核验全部 1,387 个源码哈希与 1,313 个缓存对象，在本机从源码冷编译全部 74 个核心理论与入口模块（含全部 7 个 `STopZero`、17 个 `SG5Zero`/`SGZZero` 理论模块、26 个 `C4W5.Edge` 伴随理论模块、游戏规则与最终统一定理），并核对全部 14 个公开声明的类型和公理。
 
