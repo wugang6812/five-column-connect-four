@@ -36,3 +36,9 @@ __pycache__/
 /lean/C4W5/Edge/CreditReceipt.lean
 /lean/C4W5/Edge/MealyData.lean
 /lean/C4W5/Edge/MealyReceipt.lean
+/lean/C4W5/Edge/SmallSwitchData.lean
+/lean/C4W5/Edge/SmallSwitchPart*.lean
+/lean/C4W5/Edge/QuickCursorData.lean
+/lean/C4W5/Edge/QuickCursorPart*.lean
+/lean/C4W5/Edge/CursorData.lean
+/lean/C4W5/Edge/CursorPart*.lean

@@ -1,0 +1,1834 @@
+% ===== preamble.tex =====
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import,main]{chinese}
+% Chinese has no italic: emphasis (defined terms, run-in heads) is set in the sans face, as is customary
+\babelfont{rm}[Ligatures=TeX,ItalicFont={Noto Sans CJK SC},BoldItalicFont={Noto Sans CJK SC Bold}]{Noto Serif CJK SC}
+\babelfont{sf}{Noto Sans CJK SC}
+\babelfont{tt}[Scale=0.92]{Noto Sans Mono CJK SC}
+\newfontfamily\latinrm{Linux Libertine O}[Ligatures=TeX]
+% Line breaks between Chinese text and inline math, code or references
+\XeTeXinterchartokenstate=1
+\chardef\zhIdeo=1 \chardef\zhClose=2 \chardef\zhOpen=3
+\count255="3400 \loop\XeTeXcharclass\count255=\zhIdeo \ifnum\count255<"4DBF \advance\count255 by 1 \repeat
+\count255="4E00 \loop\XeTeXcharclass\count255=\zhIdeo \ifnum\count255<"9FFF \advance\count255 by 1 \repeat
+\XeTeXcharclass`，=\zhClose \XeTeXcharclass`。=\zhClose \XeTeXcharclass`；=\zhClose
+\XeTeXcharclass`：=\zhClose \XeTeXcharclass`、=\zhClose \XeTeXcharclass`！=\zhClose
+\XeTeXcharclass`？=\zhClose \XeTeXcharclass`）=\zhClose \XeTeXcharclass`”=\zhClose
+\XeTeXcharclass`’=\zhClose \XeTeXcharclass`》=\zhClose \XeTeXcharclass`】=\zhClose
+\XeTeXcharclass`（=\zhOpen \XeTeXcharclass`“=\zhOpen \XeTeXcharclass`‘=\zhOpen
+\XeTeXcharclass`《=\zhOpen \XeTeXcharclass`【=\zhOpen
+% A break point is added only where the previous node is not glue or a penalty, so that
+% ties (~) and spaces keep their meaning; none is kept before a closing mark or after an opening one.
+\newif\ifzhafteropen
+\def\zhbreak{\ifnum\lastnodetype>-1 \ifnum\lastnodetype<11 \allowbreak\fi\fi}
+\XeTeXinterchartoks\zhIdeo 4095={\zhbreak}
+\XeTeXinterchartoks\zhClose 4095={\zhbreak}
+\XeTeXinterchartoks\zhOpen 4095={\global\zhafteropentrue}
+\XeTeXinterchartoks 4095 \zhIdeo={\ifzhafteropen\global\zhafteropenfalse\else\zhbreak\fi}
+\XeTeXinterchartoks 4095 \zhOpen={\global\zhafteropenfalse\zhbreak}
+\XeTeXinterchartoks 4095 \zhClose={\global\zhafteropenfalse\unpenalty}
+% babel makes ~ a shorthand; let it also remove a break point inserted just before it
+\makeatletter\declare@shorthand{system}{~}{\leavevmode\unpenalty\nobreak\ }\makeatother
+
+
+
+
+
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{section}{第}{第}\creflabelformat{section}{#2#1#3~节}
+\Crefname{section}{第}{第}
+\crefname{subsection}{第}{第}\creflabelformat{subsection}{#2#1#3~节}
+\Crefname{subsection}{第}{第}
+\crefname{appendix}{附录}{附录}\Crefname{appendix}{附录}{附录}
+\crefname{theorem}{定理}{定理}\Crefname{theorem}{定理}{定理}
+\crefname{lemma}{引理}{引理}\Crefname{lemma}{引理}{引理}
+\crefname{corollary}{推论}{推论}\Crefname{corollary}{推论}{推论}
+\crefname{proposition}{命题}{命题}\Crefname{proposition}{命题}{命题}
+\crefname{definition}{定义}{定义}\Crefname{definition}{定义}{定义}
+\crefname{example}{例}{例}\Crefname{example}{例}{例}
+\crefname{remark}{注}{注}\Crefname{remark}{注}{注}
+\crefname{table}{表}{表}\Crefname{table}{表}{表}
+\crefname{figure}{图}{图}\Crefname{figure}{图}{图}
+\crefname{enumi}{}{}
+\newcommand{\crefpairconjunction}{与}
+\newcommand{\crefmiddleconjunction}{、}
+\newcommand{\creflastconjunction}{与}
+\newcommand{\crefrangeconjunction}{至}
+
+\definecolor{primary}{RGB}{20,54,93}
+\definecolor{accent}{RGB}{18,110,98}
+\definecolor{warn}{RGB}{168,50,50}
+\definecolor{gold}{RGB}{176,120,20}
+\definecolor{softbg}{RGB}{244,247,251}
+\definecolor{gridgray}{RGB}{176,184,194}
+\definecolor{stoneB}{RGB}{30,30,30}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=primary,
+  pdftitle={五列四子棋偶数高度的边列开局},
+  pdfauthor={GPT, Claude, and Gemini}
+}
+
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Float placement: allow fuller pages of floats and text
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% Chinese theorem heads: bold name and number, note in full-width brackets, no trailing point
+\newtheoremstyle{zhthm}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}%
+  {\thmname{#1}\thmnumber{\ #2}\thmnote{\mdseries（#3）}}
+\theoremstyle{zhthm}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{证明}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep6\p@\@plus6\p@\relax\trivlist\item[\hskip\labelsep\bfseries #1]\hspace{1em}\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+\AtBeginDocument{%
+  \DeclareRobustCommand{\nobreakspace}{\leavevmode\unpenalty\nobreak\ }%
+  \renewcommand{\contentsname}{目录}%
+  \renewcommand{\abstractname}{摘要}%
+  \renewcommand{\refname}{参考文献}%
+  \renewcommand{\figurename}{图}%
+  \renewcommand{\tablename}{表}%
+  \renewcommand{\appendixname}{附录}}
+
+% Lean identifiers and pointers
+\newcommand{\code}[1]{{\upshape\texttt{\small\nolinkurl{#1}}}}
+% Lean pointer at the end of a statement: on the last line if it fits, otherwise flush right on its own line
+\newcommand{\lean}[1]{{\unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfil
+  \hbox{\small(Lean: \code{#1})}\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\leanref}[1]{(Lean: \code{#1})}
+
+% Board notation
+\newcommand{\B}{\mathrm{B}}
+\newcommand{\W}{\mathrm{W}}
+\newcommand{\col}[1]{[#1]}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Top}{\mathrm{Top}}
+\newcommand{\Side}{\mathrm{Side}}
+\newcommand{\Safe}{\mathrm{Safe}}
+\newcommand{\IsDraw}{\mathrm{IsDraw}}
+\newcommand{\SafeFor}{\mathrm{SafeFor}}
+\newcommand{\CanAvoidLoss}{\mathrm{CanAvoidLoss}}
+\newcommand{\HasFour}{\mathrm{HasFour}}
+
+\newcommand{\takeaway}[1]{%
+  \par\smallskip\noindent\colorbox{softbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{2pt}#1\vspace{2pt}}}\par\smallskip}
+
+% Stones for TikZ boards
+\tikzset{
+  bst/.style={circle,fill=stoneB,draw=black,inner sep=0pt,minimum size=4.6mm},
+  wst/.style={circle,fill=white,draw=black,thick,inner sep=0pt,minimum size=4.6mm},
+  cellbox/.style={draw=gridgray,thin},
+}
+
+% Lean statements typed with TeX escapes (for use inside tables and other arguments)
+\newcommand{\lst}[1]{{\upshape\frenchspacing\texttt{\small #1}}}
+
+% Notation added for the companion paper
+\newcommand{\CanWithCredit}{\mathrm{CanWithCredit}}
+\newcommand{\Holds}{\mathrm{Holds}}
+\newcommand{\Uniform}{\mathrm{Uniform}}
+\newcommand{\charge}{\mathrm{charge}}
+\newcommand{\Pcap}{\mathcal{P}}
+\newcommand{\play}{\mathrm{play}}
+\newcommand{\trap}{\mathrm{trap}}
+\newcommand{\canWin}{\mathrm{canWin}}
+\newcommand{\status}[1]{\textsf{\small #1}}
+
+%% ---- s0_front
+\title{\vspace{-10mm}\textbf{五列四子棋偶数高度的边列开局}\\[6pt]
+\large 零拉伸证明、中央开局障碍、最优主动换列预算与 Lean~4 内核证明}
+\author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
+\date{\normalsize 2026 年 12 月 7 日}
+
+\begin{document}
+\maketitle
+\vspace{-5mm}
+
+\begin{abstract}
+\noindent
+本文是论文《五列四子棋在任意有限高度上都是和棋》\cite{paper1}（下称\emph{第一篇}）的伴随论文，只讨论代码库 \code{v1.3.0} 与 \code{v1.3.1} 在 \code{v1.2.0} 之上新增的内容。第一篇以中央开局、交替墙与净切拉伸证明了偶数高度上先手不败，并把“拉伸是否必要”列为开放问题。我们给出五组新结果，全部由 Lean~4 内核检查。
+（一）\emph{边列开局。}在 $5\times 2m$ 棋盘上，先手首着下边列（第~$1$~列或第~$5$~列）不败当且仅当 $m\ne 2$；对 $m\ne 2$，这一开局之后的博弈值是和棋。证明不使用任何拉伸：一份 $K=10$ 的分区证书（$54{,}997$ 行）一次覆盖全部高度 $H\ge 12$，其叶子除第一篇的单列认领外，新增“全封锁”与“单格长威胁”两类；全部六个根合计 $110{,}191$ 行。于是存在一个依赖于高度的开局（$H\ne 4$ 下边列，$H=4$ 下中央），使偶数高度先手不败的证明完全绕开拉伸。与第一篇的后手配对策略和奇数高度的证明合起来，“五列四子棋在任意高度上都是和棋”成为一条单独的 Lean 定理；对其证明项的依赖审计表明，闭包中的 $10{,}680$ 个项目声明里没有一条拉伸引理。
+（二）\emph{中央开局的障碍。}考虑中央列被交替填满、四个侧列各有若干对“后手在下、先手在上”的棋子、轮到先手的局面族 $\Pcap(m;a,b,c,d)$。对每个 $m\ge 3$，其中至少有 $18m-29$ 个两两不同的局面是后手必胜。证明完全解析、不用任何表：$12m-15$ 个由后手纯跟盖取胜，$6m-14$ 个由后手一次跨列换手取胜；另有原型 $\Pcap(m;1,2,2,1)$ 对所有 $m\ge 2$ 成立。每个这样的局面都能从空盘经“中央首着、此后先手始终跟盖”的合法对局到达，途中无人连成四子。对 $m=3,\dots,8$，真实棋盘上的穷举表明后手必胜的有界种子恰为 $18m-29$ 个。
+（三）\emph{主动换列预算。}把先手“对方下在可跟盖的列时却不跟盖”的应着计为一次主动换列。我们证明：存在对所有正偶数高度都适用、至多 $b$ 次主动换列的不败策略，当且仅当 $b\ge 5$。下界在 $5\times 8$ 棋盘上对全部五个首着成立（$513{,}883$ 行证书），上界对所有高度成立（$179{,}015$ 行证书）。按高度看，$H=2,4,6,8$ 的最优预算依次为 $0,2,4,5$；$H=2$ 若固定边列首着则为 $1$。
+（四）\emph{Mealy 商机。}我们给出两台状态机（$49{,}869$ 态与 $77{,}223$ 态），并在内核中证明：从六个根出发，它们的输出迹与边列零拉伸策略表、五次换列策略表在棋盘上的输出迹逐步相同；任何复现这些迹的有限确定性 Mealy 机，非终止状态数至少分别为 $49{,}869$ 与 $77{,}223$。
+（五）\emph{直接认领。}第一篇紧凑证明中的五个子根在所有偶数高度 $H\ge 6$ 上由一次认领检查直接闭合，不需要策略表。
+所有新增声明只依赖 Lean 的三条标准公理，无 \code{sorry}，无 \code{native_decide}。文中逐项说明哪些部分是解析证明、哪些依赖计算机证书。
+
+\medskip
+\noindent\textbf{关键词：}重力四子棋；边列开局；分区证书；零拉伸；后手必胜局面族；主动换列；Mealy 机；Lean~4。
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\bigskip
+
+%% ---- s1_intro
+\section{引言}
+\label{sec:intro}
+
+\subsection{背景：第一篇做了什么，留下了什么}
+
+五列重力四子棋在任意有限高度上都是和棋 \cite{paper1}。第一篇把证明分成六个子问题：奇偶高度、先后手。其中五个由跟盖、配对、奇偶认领与分区解决；最难的是\emph{偶数高度的先手}。在那里，第一篇的先手首着下中央并跟盖后手的应着，于是后手可以沿主线 $333\,(22)^b$ 在第~$2$~列筑起一道随高度增长的交替墙 $T(b)$。为了用有限证书处理任意高的墙，第一篇引入\emph{净切拉伸}，把高墙压缩到固定高度；在 \code{v1.2.0} 中，墙顶族 $\Top(m)$ 由解析模块 \code{STopZero} 闭合，墙侧族由投影控制器 \code{SG5Zero}、\code{SGZZero} 闭合。
+
+第一篇“小高度排除了什么”一节记录了三条穷举事实，其中第一条是：在 $5\times 4$ 棋盘上首着下第~$1$~列或第~$5$~列会输。由此第一篇得出“对所有偶数高度都有效的首着必须是中央”，并在开放问题中问：
+\begin{quote}
+\emph{拉伸是否必要？}……我们不知道依赖于高度的策略、或不同的不变量，能否避开无界的墙，从而避开拉伸。\hfill（第一篇，开放问题~2）
+\end{quote}
+
+本文回答这个问题的一个具体版本，并围绕它给出另外四组结果。所有结果都在 \code{v1.3.0} 的伴随形式化 \code{lean/C4W5/Edge/} 中由内核检查；\code{v1.2.0} 的 $1{,}339$ 个模块与第一篇的稿件保持不变，新增 $48$ 个模块（$26$ 个手写理论与入口模块在 Git 中，$22$ 个生成的证书数据与分片模块在发行附件 \code{c4w5-edge-source.zip} 中）\cite{c4w5v13}。\code{v1.3.1} 在同一目录下补充了全高度的统一和棋定理、障碍局面的可达性、按高度的精确预算、Mealy 机与策略表的连接及其极小性，以及证明项级的依赖审计。
+
+\subsection{主要结果}
+
+记 $H=2m$。下面的“先手不败”指 Lean 谓词 $\CanAvoidLoss_H(\B,\cdot)$，它与第一篇中的定义相同。
+
+\begin{theorem}[边列开局，\cref{sec:edge}]
+\label{thm:intro-edge}
+对每个 $m\ge 1$，在 $5\times 2m$ 棋盘上先手首着下第~$1$~列之后，先手不败当且仅当 $m\ne 2$；而且此时局面是和棋：
+\[
+  \CanAvoidLoss_{2m}\bigl(\B,\ \play(\varnothing,1,\B)\bigr)\iff m\ne 2,\qquad
+  \IsDraw_{2m}\bigl(\play(\varnothing,1,\B)\bigr)\iff m\ne 2 .
+\]
+由对称性，第~$5$~列同理。对 $m\ge 6$ 的证明是一份固定的 $K=10$ 分区证书，不含任何拉伸。
+\lean{Grand.Quick.safe_edge_iff, Grand.Quick.draw_edge_iff}
+\end{theorem}
+
+\begin{corollary}[零拉伸的偶数高度先手不败]
+\label{cor:intro-nonloss}
+对每个 $m\ge 1$，先手在 $5\times 2m$ 空盘上不败：$H\ne 4$ 时首着下第~$1$~列，$H=4$ 时首着下中央。
+\lean{Grand.Quick.black_nonloss_five_columns}
+\end{corollary}
+
+\begin{theorem}[任意高度和棋，零拉伸，\cref{sec:edge-all}]
+\label{thm:intro-draw}
+对每个 $h\in\mathbb N$，$5\times h$ 的空盘是和棋：$\IsDraw_h(\varnothing)$。这条定理的证明项闭包不引用任何拉伸引理，也不引用第一篇偶数高度的证书。
+\lean{Grand.ZeroStretch.five_columns_draw_zero_stretch}
+\end{theorem}
+
+\begin{theorem}[中央开局的障碍，\cref{sec:obstructions}]
+\label{thm:intro-obs}
+对每个 $m\ge 3$，存在 $18m-29$ 个两两不同的参数组 $(a,b,c,d)\in\{0,\dots,m\}^4$，使局面 $\Pcap(m;a,b,c,d)$（\cref{def:capped}）中先手不能不败，即后手必胜。其中 $12m-15$ 个由后手纯跟盖取胜，$6m-14$ 个由后手一次跨列换手取胜。证明不使用任何表。每个 $\Pcap(m;s)$ 都可由中央首着、先手始终跟盖的合法对局从空盘到达（\cref{prop:reach}）。
+\lean{Grand.Obstructions.distinct_white_winning_roots}
+\end{theorem}
+
+\begin{theorem}[最优主动换列预算，\cref{sec:budget}]
+\label{thm:intro-budget}
+记 $\Uniform(b)$ 为：对每个 $m\ge 1$ 都存在首着 $c$，使先手从 $\play(\varnothing,c,\B)$ 出发有至多 $b$ 次主动换列的不败策略（\cref{def:credit}）。则
+\[
+  \Uniform(b)\iff b\ge 5 .
+\]
+下界来自 $5\times 8$ 棋盘：对全部五个首着，$4$ 次主动换列都不够。按高度，$H=2,4,6,8$ 的最优预算依次为 $0,2,4,5$（\cref{prop:per-height}）。
+\lean{Grand.Optimal.uniform_iff}
+\end{theorem}
+
+\begin{theorem}[极小 Mealy 机，\cref{sec:mealy}]
+\label{thm:intro-mealy}
+存在两台 Mealy 机，分别有 $49{,}869$ 与 $77{,}223$ 个非终止状态。从六个根出发，对任意输入序列，它们的输出迹分别等于边列零拉伸策略表与五次换列策略表在棋盘上的输出迹；任何复现这些迹的有限确定性 Mealy 机，非终止状态数至少分别为 $49{,}869$ 与 $77{,}223$。
+\lean{Grand.Cursor.QuickData.compact_strategy_minimal, Grand.Cursor.Data.five_strategy_minimal}
+\end{theorem}
+
+\begin{theorem}[直接认领，\cref{sec:direct}]
+\label{thm:intro-direct}
+第一篇紧凑证明中的五个子根 $G(1)$、$\Side(1,1)$、$\Side(1,5)$、$\Side(2,1)$、$\Side(2,5)$ 在每个偶数高度 $H\ge 6$ 上都对先手安全，且每个都由一次认领检查直接得到。
+\lean{Grand.Direct.five_roots}
+\end{theorem}
+
+\subsection{哪些是解析的，哪些依赖证书}
+
+“由 Lean 内核检查”并不意味着“有一页纸的证明”。\Cref{tab:status} 区分两类论证：\emph{解析}指证明对所有参数统一成立、只用到 \code{omega} 一类的算术判定与几何引理；\emph{证书}指证明把某个有限对象（一张表、一棵树）交给内核用 \code{decide +kernel} 逐项检查，再由解析的提升引理推出对无穷多高度的结论。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}L{4.6cm}L{2.0cm}Y@{}}
+\toprule
+结果 & Lean 入口 & 性质 & 证书规模 \\
+\midrule
+边列不败（$H\ne4$） & \code{Grand.Quick.safe_edge_iff} & 证书 + 解析提升 & $5$ 棵真实树与 $1$ 份 $K{=}10$ 分区证书，共 $110{,}191$ 行、$3$ 片 \\
+边列 $H=4$ 必败 & \code{Grand.SmallLoss.loss_after_0} & 证书 & 显式博弈树，约 $1.5$ 万个结点 \\
+后手不败（引用） & \code{FiveAllis.white_nonloss_five} & 解析 & 第一篇已有 \\
+全高度和棋 & \code{five_columns_draw_zero_stretch} & 组合 & 无新增 \\
+中央障碍 & \code{distinct_white_winning_roots} & 纯解析 & 无 \\
+障碍可达 & \code{capped_reachable_from_empty} & 纯解析 & 无 \\
+预算下界 & \code{Grand.Switch.Data.four_insufficient} & 证书 & $513{,}883$ 行、$5$ 片 \\
+预算上界 & \code{Grand.Credit.Data.five_suffice} & 证书 + 解析零费用引理 & $179{,}015$ 行、$5$ 片 \\
+按高度预算 & \code{optimal_h2}--\code{optimal_h8} & 证书 & 反驳表 $3$、$864$、$43{,}789$ 行 \\
+Mealy 机 & \code{Grand.Mealy.Data.*} & 局部条件逐行检查 + 解析归纳 & $49{,}869$ 与 $77{,}223$ 态 \\
+机器与策略 & \code{*_strategy_minimal} & 逐行连接检查 + 解析桥接 & 每台 $16$ 片 \\
+直接认领 & \code{Grand.Direct.five_roots} & 一次认领检查 & 无 \\
+\bottomrule
+\end{tabularx}
+\caption{新增结果的证明性质。\code{v1.3.0} 部分的行数取自发行收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}，\code{v1.3.1} 部分取自对应的 Lean 模块。}
+\label{tab:status}
+\end{table}
+
+\takeaway{\textbf{一句话概括。}第一篇的中央开局迫使先手面对随高度增长的交替墙，因而需要拉伸；换成边列开局后，$H\ge12$ 的情形只需一份追踪底部 $10$ 行的固定分区证书，其余由实时出口收尾。中央开局在“纯跟盖”意义下确有障碍：有一族数目随高度线性增长的后手必胜局面（\cref{sec:obstructions}）。而偏离跟盖的次数有一个精确的统一最优值 $5$，其下界来自 $5\times8$ 棋盘（\cref{sec:budget}）。}
+
+\subsection{机器检查的范围}
+
+全部新增结果都在 Lean~4 \cite{lean4}（工具链 \code{v4.34.0-rc2}，Mathlib \code{cecebc30}）中形式化，沿用第一篇的规则定义与公开谓词。每个证书都由内核归约检查（\code{decide +kernel}）；没有证明使用 \code{sorry} 或 \code{native_decide}，也没有添加公理，所有公开声明只依赖 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。证书由本地程序生成，这些程序不必被信任：错误或缺失的条目会让内核检查失败。本文的每条定理都有对应的 Lean 声明。没有写成 Lean 定理的只有 \cref{sec:obs-tools} 中“恰为 $18m-29$”的计数，它来自真实棋盘上的穷举求解；Lean 中是对所有 $m\ge3$ 的下界。
+
+\subsection{约定}
+\label{sec:conventions}
+
+棋盘宽 $5$ 列。正文沿用第一篇的列号 $1$ 至 $5$（第~$3$~列为中央）；Lean 中列号从 $0$ 起，Lean 的第 $x$ 列是正文的第 $x+1$ 列。例如 Lean 的 \code{play (emptyBoard 5) 0 .black} 是正文的“首着下第~$1$~列”。正文的行号除特别声明外从 $1$ 起；\cref{sec:obstructions} 为了与 Lean 的着色函数一致，行号从 $0$ 起，届时另行说明。
+
+先手记作 $\B$（Lean 的 \code{.black}），后手记作 $\W$（\code{.white}）。$H$ 恒为偶数，$H=2m$。对轮到后手的局面 $R$，$\Safe_H(R)$ 是 $\CanAvoidLoss_H(\B,R)$ 的缩写 \leanref{C4W5.Safe}。一列的\emph{余量}是它的空格数。“跟盖”指在对手刚下的那一列再下一子。
+
+我们用 $\play(\varnothing,c,\B)$ 表示空盘上先手首着下第~$c$~列；第一篇用来描述局面的记号 $T(b)$、$G(b)$、$\Top(m)$、$\Side(b,q)$ 不变。
+
+\subsection{结构}
+
+\Cref{sec:prelim} 回顾第一篇的工具，并引入新增的两类出口。\Cref{sec:edge} 证明边列定理与全高度和棋定理。\Cref{sec:obstructions} 构造中央开局的后手必胜局面族。\Cref{sec:budget} 定义主动换列并证明最优预算为 $5$。\Cref{sec:mealy} 讨论两台 Mealy 机及其极小性。\Cref{sec:direct} 给出直接认领。\Cref{sec:formal} 介绍形式化，\cref{sec:discussion} 列出开放问题。附录给出声明索引。
+
+%% ---- s2_prelim
+\section{预备：第一篇的工具与两类新出口}
+\label{sec:prelim}
+
+本节先简述第一篇中本文要用到的定义与定理，只给陈述；证明见第一篇。然后引入 \code{v1.3.0} 新增的两类叶子，并证明它们可以从分区切片提升到真实棋盘。整节中防守方是先手 $\B$，进攻方是后手 $\W$，局面都是轮到 $\W$ 的局面。
+
+\subsection{下移、认领与分区（回顾）}
+
+进攻方的一颗子若在最底行，或直接压在进攻方的另一颗子上，称为\emph{例外子}；未满列中会让进攻方下一子成为例外子的最低空格，称为\emph{潜在例外格}。两者合称\emph{源格}（Lean 中 \code{Source} 是 \code{Exceptional} 与 \code{PotExc} 的析取）。
+
+\begin{lemma}[下移，第一篇]
+\label{lem:p1-shift}
+若防守方没有四连，则进攻方的每条四连都含有一颗例外子。
+\lean{C4W5Gen.exists_exceptional_in_line_gen}
+\end{lemma}
+
+\begin{theorem}[奇认领，第一篇认领定理的 (奇) 情形]
+\label{thm:p1-claim}
+设 $H$ 为偶数，$R$ 是高度 $H$、轮到 $\W$ 的有效局面，双方都没有四连，任何未满列顶上都没有三颗 $\W$ 子。若某列 $q$ 的余量为奇数，且经过源格的每条非竖直四格线都含 $\B$ 子、或含 $q$ 的认领格（$q$ 中从第二个空格起每隔一格）、或越出棋盘，则 $\Safe_H(R)$。我们把这组假设记为 $\mathrm{ClaimHyp}_H(R,q)$。
+\lean{C4W5.ClaimHyp, C4W5.claimHyp_safe}
+\end{theorem}
+
+\emph{分区}（第一篇“分区”一节）固定偶数 $K$ 与 $H$，$K\equiv H\pmod 2$、$K+2\le H$。局面满足\emph{分区纪律}，若所有源格都在第~$K-3$~行或以下（行号从 $1$ 起）。局面的\emph{抽象}是底部 $K$ 行（Lean 中的 \code{trunc K R}）加上每列一个标签：低（高度 $\le K$）、奇（高度 $>K$ 且余量为奇）、死（高度 $>K$ 且余量为偶）。在分区博弈中，防守方只有在进攻方这一子位于第~$K-4$~行或以下时才可以不跟盖；高于这一行的进攻子必须跟盖，以保持纪律。\emph{分区证书}是在分区博弈下封闭的有限抽象集，证书对每个成员和进攻方的每一着给出防守方的应着，使后继要么在证书中，要么是叶子（示意见 \cref{fig:zone}）。
+
+\begin{theorem}[分区，第一篇]
+\label{thm:p1-zone}
+若 $I$ 是关于 $K$ 的分区证书，叶子都满足 \cref{thm:p1-claim}，则对每个满足 $H\equiv K\pmod2$、$H\ge K+2$ 的高度，抽象属于 $I$ 且满足纪律的局面都对防守方安全。
+\lean{C4W5Gen.zone_safeL_gen}
+\end{theorem}
+
+第一篇的偶数高度证明还用了四类“实时出口”：先手即胜（B）、单奇高列认领（C）、单格长威胁（L）与跨缝对角线威胁（D）。本文只用到 C 与 L，以及下面新增的“全封锁”。
+
+\subsection{新出口：全封锁}
+
+\begin{definition}[全封锁]
+\label{def:clear}
+设 $A$ 是高度为 $K$ 的切片局面，$t$ 是一列。称 $A$ 关于 $t$ \emph{全封锁}，若
+\begin{enumerate}
+  \item $|A(t)|=K$；
+  \item $A$ 中没有未满列顶上有三颗 $\W$ 子；
+  \item 对每个源格 $(c,r)$、每个非竖直方向、以及经过 $(c,r)$ 的每条四格线，线上有一格是 $\B$ 子，或越出棋盘，或位于第~$t$~列第~$K$~行以上。
+\end{enumerate}
+\lean{Grand.LongZone.Clear}
+\end{definition}
+
+第一条把 $t$ 当成一根“已满的假列”，使第三条可以复用长威胁出口的死线扫描（\code{Dead}，取 $\rho=K$、$Q=\varnothing$）。在纪律之下，源格都在 $0$ 起行号 $K-4$ 以下，所以经过它们的线最高到达第 $K-1$ 行，第三条中“$t$ 列第 $K$ 行以上”这一选项实际上从不触发。于是全封锁的真实含义是：\emph{每条危险的线都已经被先手的子或棋盘边界挡住}。
+
+\begin{lemma}[全封锁的提升]
+\label{lem:clear-lift}
+设 $H$ 为偶数、$K\le H$，$R$ 是高度 $H$、轮到 $\W$、满足关于 $K$ 的分区纪律的有效局面。若 $\mathrm{trunc}_K(R)$ 关于某列 $t$ 全封锁，则存在 $q$ 使 $\mathrm{ClaimHyp}_H(R,q)$ 成立，从而 $\Safe_H(R)$。
+\lean{Grand.LongZone.clear_lift}
+\end{lemma}
+
+\begin{proof}
+\emph{选列。}轮到 $\W$ 时棋子总数为奇数；$H$ 为偶数，所以五列余量之和为奇数，必有一列 $q$ 余量为奇数 \leanref{claim_column}。
+
+\emph{死线。}由纪律，每个源格 $(c,r)$ 满足 $r+4\le K$（$0$ 起行号），且它在 $R$ 中是源格当且仅当在切片中是源格 \leanref{low_source}。经过它的四格线的行号落在 $[r-3,r+3]\subset(-\infty,K)$ 中。若切片中线上某格是 $\B$ 子，它在 $R$ 中也是 $\B$ 子；若某格越出切片，由于行号小于 $K$，它只能是列号越界或行号为负，因此也越出 $H$ 高的棋盘 \leanref{in_slice}。所以经过源格的每条线在 $R$ 中都是死线，而且与 $q$ 的认领格无关。
+
+\emph{顶三。}若 $R$ 中某未满列顶上有三颗 $\W$ 子，最上面一颗是例外子，由纪律它在切片之内，于是切片中该列也顶三，矛盾 \leanref{top_lift}。
+
+于是 \cref{thm:p1-claim} 的全部假设成立。
+\end{proof}
+
+\subsection{长威胁出口（回顾与提升）}
+
+\code{v1.0.0} 已经引入单格长威胁 \cite{c4w5v12}，其假设 $\mathrm{Hyp}_H(R,t,\rho,Q)$ 如下（$0$ 起行号）：$H$ 为偶数，$R$ 有效；列 $t$ 余量为奇数，$Q$ 是余量为偶数的列集且 $t\notin Q$；$|R(t)|<\rho<H$ 且 $\rho-|R(t)|$ 为奇数；没有顶三；在 $(t,\rho)$ 处有一个\emph{威胁}：一条横线或斜线上另外三格都是 $\B$ 子；经过每个源格的每条非竖直线要么含 $\B$ 子，要么越界，要么含一个\emph{保护格}，即 $t$ 或 $Q$ 中某列的认领格，或第~$t$~列中行号 $\ge\rho$ 的格。
+\leanref{C4W5.LongThreat.Hyp}
+
+直观地说，先手认领 $t$ 与 $Q$ 中各列；由于 $\rho-|R(t)|$ 为奇数，$(t,\rho)$ 恰是 $t$ 的认领格，所以第~$t$~列一旦长到第 $\rho$ 行，先手就在那里完成四连，$t$ 列更高的格子永远不会被下到。
+
+\begin{lemma}[长威胁的提升]
+\label{lem:long-lift}
+在 \cref{lem:clear-lift} 的设定下，若 $\mathrm{Hyp}_K(\mathrm{trunc}_K R,t,\rho,Q)$ 成立且 $Q$ 中各列在切片中高度小于 $K$，则 $\mathrm{Hyp}_H(R,t,\rho,Q)$ 成立，从而 $\Safe_H(R)$。
+\lean{Grand.LongZone.long_lift, C4W5.LongThreat.hyp_safe}
+\end{lemma}
+
+\begin{proof}
+$Q$ 中各列与 $t$ 在切片中高度小于 $K$，所以与真实高度相同；$K,H$ 同为偶数，余量奇偶不变。威胁格与源格都在切片中，$\B$ 子原样保留；保护格的定义只依赖于各列高度与 $\rho$；越出切片的格如前一引理所述也越出棋盘。
+\end{proof}
+
+\subsection{带新出口的分区定理}
+
+把三类叶子合并为
+\begin{align*}
+  \mathrm{Exit}_K(A)\ :\iff\ &\exists q\ \mathrm{ClaimHyp}_K(A,q)\ \ \vee\ \ \exists t\ \mathrm{Clear}_K(A,t)\\
+  &\vee\ \exists t,\rho,Q\ \bigl(\mathrm{Hyp}_K(A,t,\rho,Q)\wedge \forall q\in Q,\ |A(q)|<K\bigr).
+\end{align*}
+\leanref{Grand.LongZone.Exit}
+
+\begin{theorem}[分区，带新出口]
+\label{thm:zone-exit}
+设 $K,H$ 为偶数，$K+2\le H$，$I$ 是以 $I$ 或出口为叶子的分区证书（Lean 的 \code{ZoneCert2}，叶子谓词取 $I\vee\mathrm{Exit}_K$）。若 $R$ 满足第一篇的分区不变量 $\mathrm{ZInv}_{K,H}(I)$，则 $\Safe_H(R)$。
+\lean{Grand.LongZone.safe}
+\end{theorem}
+
+\begin{proof}
+沿用第一篇分区定理的单步引理 \code{zone_step2}：防守方按证书应着，纪律与标签得以保持。当抽象落入 $\mathrm{Exit}_K$ 时，按出口类型分别用第一篇的 \code{zone_leaf_safe}、\cref{lem:clear-lift}、\cref{lem:long-lift} 把切片上的叶子提升为真实棋盘上的安全性。
+\end{proof}
+
+真实棋盘（不分区）上还有一个更简单的版本：若 $\mathrm{Exit}_H(R)$ 本身成立，则 $\Safe_H(R)$ \leanref{Grand.LongZone.real_safe}。在证书中，出口不由数据声称，而由内核在对应局面上\emph{重新计算}：认领出口用第一篇的快速认领检查 \code{ClaimBits.fast}，全封锁与长威胁出口用 \code{clearB}、\code{longB}；证书最多提供几何参数（列 $t$、行 $\rho$ 等）作为提示，判定本身在局面上重做 \leanref{Grand.Exits.exitB_sound}。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.6cm,y=0.4cm,font=\footnotesize]
+  % (a) board schematic, H=14, K=10
+  \node[anchor=south,font=\small] at (2.5,15.6) {(a) 分区抽象（$K=10$，$H=14$，示意）};
+  \fill[softbg] (0,0) rectangle (5,10);
+  \foreach \c/\h in {1/4,2/11,3/12,4/7,5/2}{
+    \pgfmathsetmacro{\lo}{min(\h,10)}
+    \fill[gridgray!70] (\c-1,0) rectangle (\c,\lo);
+    \ifnum\h>10 \fill[gridgray!30] (\c-1,10) rectangle (\c,\h); \fi
+  }
+  \draw[gridgray] (0,0) grid (5,14);
+  \draw[thick] (0,14) -- (0,0) -- (5,0) -- (5,14);
+  \draw[primary,very thick] (-0.2,10) -- (5.2,10) node[right,align=left,text=primary,font=\scriptsize] {切片上沿\\（第 $K$ 行）};
+  \draw[accent,thick,dashed] (-0.2,7) -- (5.2,7);
+  \node[right,align=left,text=accent,font=\scriptsize] at (5.2,7.9) {源格最高到\\第 $K-3$ 行};
+  \draw[warn,thick,dotted] (-0.2,6) -- (5.2,6);
+  \node[right,align=left,text=warn,font=\scriptsize] at (5.2,4.9) {进攻子在此线或以下\\才可不跟盖\\（第 $K-4$ 行）};
+  \foreach \c in {1,...,5} \node at (\c-0.5,-0.7) {\c};
+  \foreach \r in {1,4,7,10,14} \node[anchor=east,text=black!60] at (-0.25,\r-0.5) {\r};
+  \foreach \c/\t in {1/低,2/奇,3/死,4/低,5/低} \node[font=\small\bfseries,text=primary] at (\c-0.5,14.8) {\t};
+  % (b) flow
+  \begin{scope}[xshift=8.4cm,yshift=0.2cm,
+      box/.style={draw=primary,thick,rounded corners=3pt,fill=softbg,align=center,inner sep=3pt,font=\scriptsize,text width=3.1cm},
+      ex/.style={draw=accent,thick,rounded corners=3pt,fill=accent!8,align=center,inner sep=3pt,font=\scriptsize,text width=3.1cm},
+      arr/.style={-{Stealth[length=2mm]},thick,primary}]
+    \node[anchor=south,font=\small] at (2.9,15.6) {(b) 证书中的一步};
+    \node[box] (A) at (2.9,13.3) {抽象 $A\in I$：底部 $K$ 行\\与五个列标签};
+    \node[box] (M) at (2.9,9.6) {后手下第 $c$ 列；先手按证书应着（跟盖，或在低位另选）};
+    \node[box] (I) at (0.3,5.2) {后继仍在 $I$ 中\\（含标签更新）};
+    \node[ex] (E) at (5.6,5.2) {后继满足 $\mathrm{Exit}_K$：\\奇认领 C、全封锁、长威胁 L};
+    \node[ex] (S) at (5.6,1.0) {提升到真实棋盘：\\$\Safe_H$（\cref{lem:clear-lift,lem:long-lift}）};
+    \draw[arr] (A) -- (M);
+    \draw[arr] (M) -- (I);
+    \draw[arr] (M) -- (E);
+    \draw[arr] (E) -- (S);
+    \draw[arr] (I.west) -- ++(-0.5,0) |- (A.west);
+  \end{scope}
+\end{tikzpicture}
+\caption{分区的示意。(a) 深灰是切片内的棋子，浅灰是切片之上、只以标签记录的部分。第~$1$、$4$、$5$~列高度不超过 $K$，标为低；第~$2$~列高度 $11$，余量 $3$ 为奇，标为奇；第~$3$~列高度 $12$，余量为偶，标为死。纪律要求所有源格都在虚线以下；先手只有在进攻方这一子落在点线或以下时才可以不跟盖。(b) 内核逐行检查的内容：每一着之后要么先手当步连四，要么回到证书，要么落入出口；出口再给出每个满足 $H\equiv K\pmod 2$、$H\ge K+2$ 的真实棋盘上的 $\Safe_H$。}
+\label{fig:zone}
+\end{figure}
+
+
+%% ---- s3_edge
+\section{边列开局}
+\label{sec:edge}
+
+\subsection{陈述}
+
+\begin{theorem}
+\label{thm:edge}
+对每个 $m\ge 1$：
+\begin{enumerate}
+  \item 若 $m\ne 2$，则 $\Safe_{2m}\bigl(\play(\varnothing,1,\B)\bigr)$；
+  \item 若 $m=2$，则 $\neg\Safe_{4}\bigl(\play(\varnothing,1,\B)\bigr)$；
+  \item $\IsDraw_{2m}\bigl(\play(\varnothing,1,\B)\bigr)\iff m\ne 2$。
+\end{enumerate}
+\lean{Grand.Quick.edge_except_four, Grand.SmallLoss.loss_after_0, Grand.Quick.draw_edge_iff}
+\end{theorem}
+
+证明分四部分：$H=4$ 的反例（\cref{sec:edge-h4}），小高度 $H\in\{2,6,8,10\}$ 的真实树（\cref{sec:edge-small}），所有 $H\ge 12$ 的分区证书（\cref{sec:edge-zone}），以及和棋所需的后手一侧（\cref{sec:edge-draw}）。
+
+\subsection{$H=4$：边列首着必败}
+\label{sec:edge-h4}
+
+这是第一篇“小高度排除了什么”一节所引的穷举事实，现在由内核检查。Lean 文件 \code{B0H4Loss} 是一棵显式的后手胜利证明树：每个结点是一个打包局面 \code{Pos}，配有三类引理之一——\code{terminal}（后手已有四连）、\code{white}（轮到后手时给出一着，使后继坏）、\code{black}（轮到先手时，对每个合法着法 \code{five} 逐列给出坏的后继）。文件共约 $15{,}400$ 个结点，结论是
+\[
+  \neg\CanAvoidLoss_4\bigl(\B,\ \play(\varnothing,1,\B)\bigr).
+\]
+\leanref{Grand.SmallLoss.loss_after_0, Grand.Loss.terminal/white/black}
+
+同一文件还包含另外十个 $H=4$ 局面（例如 $3\,2\,1$ 之后）的失败证明，它们不进入公开端点。由 Tromp 的表 \cite{tromp2026}，$5\times4$ 空盘是和棋；所以 $H=4$ 上先手必须改下中央，这正是 \cref{cor:intro-nonloss} 的例外。
+
+\subsection{小高度：真实棋盘上的树}
+\label{sec:edge-small}
+
+对 $H=2,6,8,10$（首着第~$1$~列）以及 $H=4$（首着第~$3$~列），证书是真实棋盘上的一张表。每行存储一个轮到 $\W$ 的局面与先手的应着编码；内核对每行与 $\W$ 的每个合法着法，计算先手的应着，并检查后继要么在表中、要么先手已连成四子、要么满足 $\mathrm{Exit}_H$（由 \code{ClaimBits.fast} 或带提示的出口检查判定）。由 \code{Grand.Exits.real} 与 \code{Grand.LongZone.real_safe} 得出
+\[
+  \Safe_2(\play(\varnothing,1,\B)),\ \ \Safe_4(\play(\varnothing,3,\B)),\ \ \Safe_6(\cdot),\ \ \Safe_8(\cdot),\ \ \Safe_{10}(\cdot).
+\]
+\leanref{Grand.Quick.after_h2, after_h4, after_h6, after_h8, after_h10}
+
+\subsection{所有 $H\ge 12$：一份分区证书}
+\label{sec:edge-zone}
+
+\begin{proposition}
+\label{prop:edge-zone}
+存在一份关于 $K=10$ 的分区证书 $I_{10}$（$54{,}997$ 行），叶子为 $I_{10}\cup\mathrm{Exit}_{10}$，其根是首着第~$1$~列之后的空抽象。于是对所有 $m\ge 6$，$\Safe_{2m}(\play(\varnothing,1,\B))$。
+\lean{Grand.Exits.edge, Grand.Quick.high_edge}
+\end{proposition}
+
+\begin{proof}
+内核对证书逐行检查分区博弈的规则（\code{Grand.Exits.zchecked}）：对每个抽象 $A$ 与每列 $c$，
+\begin{itemize}
+  \item 若 $c$ 标为低且 $A(c)$ 的高度小于 $10$：$\W$ 下在 $c$ 后不连四；先手的应着 $e$ 要么跟盖（$e=c$），要么满足“$\W$ 这一子在 $0$ 起第 $5$ 行或以下”（Lean 中 \code{ht c + 5 ≤ 10}），即第一篇的“只有进攻子在第~$K-4$~行或以下才可不跟盖”；应着之后要么先手连四，要么后继（含标签更新）在 $I_{10}$ 中或满足 $\mathrm{Exit}_{10}$；
+  \item 若 $c$ 标为低且高度恰为 $10$：该列离开分区，标签改为死，抽象仍在证书中；
+  \item 若 $c$ 标为奇：$\W$ 填满了它，标签改为死，先手按证书应着（或所有列都已为死）。
+\end{itemize}
+根 $\play(\varnothing,1,\B)$ 在高度 $10$ 上满足纪律，且其抽象（全低标签）在证书中 \leanref{discB_sound, zmem_sound}。由 \cref{thm:zone-exit} 取 $K=10$，对每个偶数 $H\ge 12$ 得 $\Safe_H$。
+\end{proof}
+
+六个根（$H=2,4,6,8,10$ 的真实树与 $K=10$ 的分区证书）合计 $110{,}191$ 行，存放在三个数据分片 \code{QuickPart0..2} 中。研究早期只用奇认领出口时，$K=10$ 的分区表有 $1{,}457{,}361$ 行；加入全封锁与长威胁两类出口后，缩小到现在的 $54{,}997$ 行。早期的表不进入任何定理的依赖。
+
+\begin{proof}[\Cref{thm:edge} 第~1、2~条的证明]
+$m=1,3,4,5$ 由 \cref{sec:edge-small}，$m\ge 6$ 由 \cref{prop:edge-zone}，$m=2$ 由 \cref{sec:edge-h4}。
+\leanref{Grand.Quick.edge_except_four, Grand.Quick.safe_edge_iff}
+\end{proof}
+
+\subsection{和棋：后手一侧}
+\label{sec:edge-draw}
+
+第一篇的后手配对策略（第~$3$、$4$~列配对，命题“后手：第 3、4 列配对”）在每个偶数高度上从空盘出发都不败 \leanref{FiveAllis.white_nonloss_five}。由于它从空盘开始对先手的\emph{每一个}首着都有效，后手在 $\play(\varnothing,c,\B)$ 之后同样不败 \leanref{Grand.Openings.white_after}。与 \cref{thm:edge} 第~1~条合起来得到第~3~条。$m=2$ 时由第~2~条，局面不是和棋。\qed
+
+\begin{proof}[\Cref{cor:intro-nonloss} 的证明]
+若 $m\ne2$，首着第~$1$~列并用 \cref{thm:edge}；若 $m=2$，首着第~$3$~列并用 \code{after_h4}。从“首着之后安全”到“空盘上不败”是一步展开 \leanref{Grand.Kernel.first}。
+\end{proof}
+
+\subsection{任意高度：一条不用拉伸的和棋定理}
+\label{sec:edge-all}
+
+\begin{theorem}[任意高度和棋]
+\label{thm:draw-all}
+对每个 $h\in\mathbb N$，$\IsDraw_h(\varnothing)$；等价地，在 $5\times h$ 棋盘上任何一方都没有必胜策略 \leanref{five_columns_neither_player_wins_zero_stretch}。
+\lean{Grand.ZeroStretch.five_columns_draw_zero_stretch}
+\end{theorem}
+
+\begin{proof}
+偶数 $h\ge2$：先手不败由 \cref{cor:intro-nonloss}，后手不败由第一篇的第~$3$、$4$~列配对 \leanref{FiveAllis.white_nonloss_five}，两者合起来即和棋 \leanref{five_columns_even_draw_zero_stretch}。$h=0$ 与奇数 $h$ 由第一篇的归约定理 \code{C4W5Gen.five_columns_draw_of_even} 从偶数高度的结论得到；第一篇奇数高度一侧的证明只用跟盖、配对与奇偶认领，本身不用拉伸。
+\end{proof}
+
+第一篇证明同一结论时，偶数高度的先手一侧依赖中央开局与拉伸。\Cref{thm:draw-all} 换掉的正是这一侧，其余三个子问题沿用第一篇的证明。“不用拉伸”在这里是对证明项的断言，审计方法与结果见 \cref{sec:edge-open2} 与 \cref{sec:audit}。
+
+\subsection{与第一篇开放问题~2 的关系}
+\label{sec:edge-open2}
+
+\takeaway{\Cref{cor:intro-nonloss} 给出了第一篇开放问题~2 的一个具体回答：\emph{存在依赖于高度的策略，使偶数高度先手不败的形式化证明不调用任何拉伸证书或拉伸闭合模块}。}
+
+这句话有三点需要说明。
+
+\begin{enumerate}
+  \item 第一篇的推理“对所有偶数高度都有效的首着必须是中央”依然正确：边列首着在 $H=4$ 失败。本文的策略之所以能绕开中央，正是因为它在 $H=4$ 改用中央；问题~2 的措辞本来就允许依赖于高度的策略。
+  \item “零拉伸”指证明项中不出现任何拉伸引理，也不出现第一篇偶数高度的历史证书。我们在内核检查后的环境里，沿定理的类型与完整证明项递归收集它引用的全部项目声明（\cref{sec:audit}），结果见 \cref{tab:audit}：三条入口的闭包中拉伸引理数都是 $0$，\code{EvenClaim}、\code{SG3LongPacked}、\code{SG5Zero}、\code{SGZZero}、\code{STopZero}、\code{StretchComplete}、\code{ZoneComplete} 与 \code{C4W5.Cert.Gen.*} 都出现 $0$ 次。闭包里有两个名字带 Stretch 的基础模块，它们被引用的声明可以逐一列出：\code{C4W5.Theory.ClaimStretch} 只贡献认领假设 \code{C4W5.ClaimHyp}（及其字段）与奇认领定理 \code{C4W5.claimHyp_safe}；\code{C4W5.Theory.Stretch} 只贡献两条列表引理 \code{C4W5.stone_some_of_lt} 与 \code{C4W5.stone_take}。拉伸的定义与定理（\code{CleanCut}、\code{stretchBoard}、\code{stretch_safe}）都不出现。
+  \item 第一篇对“为什么需要拉伸”的说明是：沿中央开局的主线，$\W$ 能在第~$2$~列筑起越出任何固定分区的交替墙。对边列开局，这样的墙不会出现：有限闭集 $I_{10}$ 存在并被内核检查。从结构上看，它意味着：当 $H\ge 12$ 时，边列开局之后先手的每一次不跟盖都发生在 $\W$ 的子位于第~$6$~行或以下时（$1$ 起行号），此外一律跟盖，或在 $\W$ 填满一列后作被迫应着。中央开局之后是否也存在这样一份固定分区证书，是一个开放问题；\cref{sec:obstructions} 说明中央开局之后的\emph{纯跟盖}会失败。
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+入口定理 & 模块 & 声明 & 拉伸引理 & 历史偶数证书 \\
+\midrule
+\code{Grand.Exits.edge} & $26$ & $908$ & $0$ & $0$ \\
+\code{Grand.Quick.black_nonloss_five_columns} & $33$ & $7{,}711$ & $0$ & $0$ \\
+\code{Grand.ZeroStretch.five_columns_draw_zero_stretch} & $163$ & $10{,}680$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{证明项级的依赖审计。“模块”与“声明”是闭包中被引用的项目模块数与项目声明数。}
+\label{tab:audit}
+\end{table}
+
+于是，偶数高度先手不败现在有两条互相独立的形式化证明：第一篇的中央开局加拉伸，以及本节的边列开局加一份固定分区证书。\cref{sec:budget} 还给出第三条（五次换列策略），它同样不用拉伸。
+
+%% ---- s4_obs
+\section{中央开局的障碍}
+\label{sec:obstructions}
+
+本节的证明全部是解析的：没有表，没有搜索，所有有限检查都是 \code{omega} 可判定的线性算术。为了与 Lean 的着色函数一致，\emph{本节行号从 $0$ 起}；列号仍为正文的 $1$ 至 $5$。
+
+\subsection{局面族}
+
+\begin{definition}[封顶局面]
+\label{def:capped}
+对 $m\ge1$ 与 $a,b,c,d\in\mathbb N$，$\Pcap(m;a,b,c,d)$ 是如下的 $5\times 2m$ 局面：
+\begin{itemize}
+  \item 第~$3$~列已满，自底向上为 $(\B\W)^m$，即 $\B$ 在偶数行、$\W$ 在奇数行；
+  \item 第~$1$、$2$、$4$、$5$~列自底向上分别是 $a,b,c,d$ 个“$\W$ 在下、$\B$ 在上”的对子，即该列高度为 $2n$，$\W$ 在偶数行、$\B$ 在奇数行；
+  \item 轮到 $\B$。
+\end{itemize}
+称参数组 $s=(a,b,c,d)$ 为\emph{种子}；若 $a,b,c,d\le m$，称它\emph{有界}。
+\leanref{Grand.Passive.Seed, Grand.Obstructions.capped, Grand.Obstructions.bounded}
+\end{definition}
+
+在 Lean 中，$\Pcap(m;s)$ 是 \code{Grand.Passive.board s (base s m)}：先给每个格子一个颜色（下面的 \cref{def:passive-colour}），再把各列按给定高度从底部截取。
+
+\paragraph{为什么叫“中央开局的障碍”。}设先手首着下中央，此后对后手的每一着都跟盖。只要中央列未满，后手每下一子，先手就在同一列盖上一子：中央列于是自底向上为 $\B\W\B\W\cdots$，侧列都是“$\W$ 在下、$\B$ 在上”的对子。中央列被后手填满的那一刻，先手无法跟盖，必须自选一列；此时的局面正是某个 $\Pcap(m;a,b,c,d)$。\Cref{prop:reach} 说明每个有界种子都能这样到达，途中无人连成四子。因此，后手只要到达一个后手必胜的 $\Pcap(m;s)$，先手的“中央开局 + 纯跟盖”就被驳倒。\Cref{thm:intro-obs} 说这样的种子至少有 $18m-29$ 个。第一篇的中央策略本来就不是纯跟盖：在 $T(0)$ 中它对 $\W_3$ 以 $\B_2$ 应对。本节的结果说明，这类偏离是必需的。
+
+\begin{proposition}[可达性]
+\label{prop:reach}
+对每个 $m\ge1$ 与每个有界种子 $s$，存在一盘从空盘出发、首着下中央的合法对局，先手的每一着都跟盖后手的上一着，途中任何一方都没有四连，终局为 $\Pcap(m;s)$，轮到 $\B$，且双方都没有四连。
+\lean{Grand.Obstructions.capped_reachable_from_empty, capped_reachable, pure_cover_no_four}
+\end{proposition}
+
+\begin{proof}
+着色 $\kappa(c,r)$：第~$3$~列偶数行为 $\B$、奇数行为 $\W$；侧列相反 \leanref{coverColor}。称 $5\times2m$ 的合法局面为\emph{纯跟盖局面}，若它的每个棋子的颜色都等于 $\kappa$ \leanref{PureCoverState}。纯跟盖局面中任何一方都没有四连：
+\begin{itemize}
+  \item 竖直：同一列相邻两行的颜色相反。
+  \item 水平：五列中任意连续四列都含第~$3$~列及其一个相邻列，同一行上这两格颜色相反。
+  \item 斜线：斜线跨四列。落在第~$1$--$4$~列的斜线含第~$1$、$2$~列上相邻两行的两格，落在第~$2$--$5$~列的含第~$4$、$5$~列上的两格；两格同在侧列而行号相差一，颜色相反。
+\end{itemize}
+构造：首着下中央；后手依次在第~$1$、$2$、$4$、$5$~列各下 $a,b,c,d$ 次，每次先手在同一列跟盖；再在第~$3$~列下 $m-1$ 次，先手同样跟盖；最后后手下第~$3$~列的顶格。每一步之后局面都是纯跟盖局面，所以途中无人连成四子，终局正是 $\Pcap(m;s)$。\Cref{fig:reach} 画出了 $m=3$、$s=(1,2,2,1)$ 的情形。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.66cm,font=\footnotesize]
+\begin{scope}[xshift=0cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {(a) 到达 $\Pcap(3;1,2,2,1)$ 的一盘对局};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\foreach \r in {0,...,5} \node[anchor=east,text=black!60] at (-0.1,\r+0.5) {\r};
+\node[wst] at (0.5,0.5) {{\scriptsize 2}};
+\node[bst] at (0.5,1.5) {\textcolor{white}{\scriptsize 3}};
+\node[wst] at (1.5,0.5) {{\scriptsize 4}};
+\node[bst] at (1.5,1.5) {\textcolor{white}{\scriptsize 5}};
+\node[wst] at (1.5,2.5) {{\scriptsize 6}};
+\node[bst] at (1.5,3.5) {\textcolor{white}{\scriptsize 7}};
+\node[bst] at (2.5,0.5) {\textcolor{white}{\scriptsize 1}};
+\node[wst] at (2.5,1.5) {{\scriptsize 14}};
+\node[bst] at (2.5,2.5) {\textcolor{white}{\scriptsize 15}};
+\node[wst] at (2.5,3.5) {{\scriptsize 16}};
+\node[bst] at (2.5,4.5) {\textcolor{white}{\scriptsize 17}};
+\node[wst] at (2.5,5.5) {{\scriptsize 18}};
+\node[wst] at (3.5,0.5) {{\scriptsize 8}};
+\node[bst] at (3.5,1.5) {\textcolor{white}{\scriptsize 9}};
+\node[wst] at (3.5,2.5) {{\scriptsize 10}};
+\node[bst] at (3.5,3.5) {\textcolor{white}{\scriptsize 11}};
+\node[wst] at (4.5,0.5) {{\scriptsize 12}};
+\node[bst] at (4.5,1.5) {\textcolor{white}{\scriptsize 13}};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {(b) 着色 $\kappa$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\foreach \r in {0,...,5} \node[anchor=east,text=black!60] at (-0.1,\r+0.5) {\r};
+\node[wst] at (0.5,0.5) {};
+\node[bst] at (0.5,1.5) {};
+\node[wst] at (0.5,2.5) {};
+\node[bst] at (0.5,3.5) {};
+\node[wst] at (0.5,4.5) {};
+\node[bst] at (0.5,5.5) {};
+\node[wst] at (1.5,0.5) {};
+\node[bst] at (1.5,1.5) {};
+\node[wst] at (1.5,2.5) {};
+\node[bst] at (1.5,3.5) {};
+\node[wst] at (1.5,4.5) {};
+\node[bst] at (1.5,5.5) {};
+\node[bst] at (2.5,0.5) {};
+\node[wst] at (2.5,1.5) {};
+\node[bst] at (2.5,2.5) {};
+\node[wst] at (2.5,3.5) {};
+\node[bst] at (2.5,4.5) {};
+\node[wst] at (2.5,5.5) {};
+\node[wst] at (3.5,0.5) {};
+\node[bst] at (3.5,1.5) {};
+\node[wst] at (3.5,2.5) {};
+\node[bst] at (3.5,3.5) {};
+\node[wst] at (3.5,4.5) {};
+\node[bst] at (3.5,5.5) {};
+\node[wst] at (4.5,0.5) {};
+\node[bst] at (4.5,1.5) {};
+\node[wst] at (4.5,2.5) {};
+\node[bst] at (4.5,3.5) {};
+\node[wst] at (4.5,4.5) {};
+\node[bst] at (4.5,5.5) {};
+\draw[accent,very thick,rounded corners=2pt] (0.08,2.1) rectangle (3.92,2.9);
+\draw[warn,very thick,dashed] (0.5,0.5) -- (3.5,3.5);
+\node[circle,draw=warn,very thick,minimum size=5.6mm,inner sep=0pt] at (0.5,0.5) {};
+\node[circle,draw=warn,very thick,minimum size=5.6mm,inner sep=0pt] at (1.5,1.5) {};
+\node[rectangle,draw=accent,very thick,minimum size=5.6mm,inner sep=0pt] at (1.5,2.5) {};
+\node[rectangle,draw=accent,very thick,minimum size=5.6mm,inner sep=0pt] at (2.5,2.5) {};
+\end{scope}
+\end{tikzpicture}
+\caption{\cref{prop:reach} 的构造，$m=3$、$s=(1,2,2,1)$，行号从 $0$ 起。(a) 棋子上的数字是着法序号：$1$ 为先手首着中央；$2$--$13$ 是后手依次在第~$1$、$2$、$4$、$5$~列各下 $a,b,c,d$ 次，先手每次跟盖；$14$--$17$ 是中央列的 $m-1=2$ 对；$18$ 是后手的封顶着，此后轮到先手，局面即 \cref{fig:prototype}(a)。(b) 纯跟盖着色 $\kappa$ 填满整个 $5\times6$ 棋盘。框出的横线必含第~$3$~列及其相邻列的一对异色格（方框）；圈出的斜线必含第~$1$、$2$~列上行号相差一的一对异色格（圆圈）。所以 $\kappa$ 的任何子局面中双方都没有四连。}
+\label{fig:reach}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.66cm,font=\footnotesize]
+  \begin{scope}
+    \node[anchor=west,font=\bfseries\small,text=primary] at (-1.0,7.0) {(a)};
+    \draw[gridgray] (0,0) grid (5,6);
+    \draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+    \foreach \r in {0,...,5} \node[anchor=east] at (-0.1,\r+0.5) {\r};
+    % col1: W B
+    \node[wst] at (0.5,0.5) {}; \node[bst] at (0.5,1.5) {};
+    % col2: W B W B
+    \node[wst] at (1.5,0.5) {}; \node[bst] at (1.5,1.5) {}; \node[wst] at (1.5,2.5) {}; \node[bst] at (1.5,3.5) {};
+    % col3: B W B W B W
+    \foreach \r in {0,2,4} \node[bst] at (2.5,\r+0.5) {};
+    \foreach \r in {1,3,5} \node[wst] at (2.5,\r+0.5) {};
+    % col4: W B W B
+    \node[wst] at (3.5,0.5) {}; \node[bst] at (3.5,1.5) {}; \node[wst] at (3.5,2.5) {}; \node[bst] at (3.5,3.5) {};
+    % col5: W B
+    \node[wst] at (4.5,0.5) {}; \node[bst] at (4.5,1.5) {};
+    % diagonals
+    \draw[warn,thick,dashed] (0.5,3.5) -- (3.5,0.5);
+    \draw[warn,thick,dashed] (1.5,0.5) -- (4.5,3.5);
+    \node[circle,draw=warn,thick,dashed,minimum size=4.6mm,inner sep=0pt] at (0.5,3.5) {};
+    \node[circle,draw=warn,thick,dashed,minimum size=4.6mm,inner sep=0pt] at (4.5,3.5) {};
+  \end{scope}
+  \begin{scope}[xshift=5.6cm]
+    \node[anchor=west,font=\bfseries\small,text=primary] at (-1.0,7.0) {(b)};
+    \draw[gridgray] (0,0) grid (5,6);
+    \draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+    \node[wst] at (0.5,0.5) {}; \node[bst] at (0.5,1.5) {};
+    \node[bst,draw=accent,very thick] at (0.5,2.5) {}; \node[wst,draw=warn,very thick] at (0.5,3.5) {};
+    \node[wst] at (1.5,0.5) {}; \node[bst] at (1.5,1.5) {}; \node[wst] at (1.5,2.5) {}; \node[bst] at (1.5,3.5) {};
+    \foreach \r in {0,2,4} \node[bst] at (2.5,\r+0.5) {};
+    \foreach \r in {1,3,5} \node[wst] at (2.5,\r+0.5) {};
+    \node[wst] at (3.5,0.5) {}; \node[bst] at (3.5,1.5) {}; \node[wst] at (3.5,2.5) {}; \node[bst] at (3.5,3.5) {};
+    \node[wst] at (4.5,0.5) {}; \node[bst] at (4.5,1.5) {};
+    \draw[warn,very thick] (0.5,3.5) -- (3.5,0.5);
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) 原型 $\Pcap(3;1,2,2,1)$，轮到 $\B$；行号从 $0$ 起。中央列已满，第~$2$、$4$~列各两对，边列各一对。两条虚线是后手的潜在斜线，各缺一个角格（虚线圈）。(b) 若 $\B$ 下第~$1$~列（第 $2$ 行），$\W$ 跟盖到第 $3$ 行，完成斜线 $(1,3),(2,2),(3,1),(4,0)$。若 $\B$ 下第~$2$~列或第~$4$~列，$\W$ 跟盖，局面保持同一形状，只是该列多了一对。}
+\label{fig:prototype}
+\end{figure}
+
+\subsection{原型}
+
+先看最简单的情形，它包含了整个论证的骨架。
+
+\begin{theorem}[原型]
+\label{thm:prototype}
+对每个 $m\ge 2$，$\Pcap(m;1,2,2,1)$ 中先手不能不败。
+\lean{Grand.capped_counterexample}
+\end{theorem}
+
+\begin{proof}
+定义着色 $\mathrm{dark}(x,y)$（$x$ 为列、$y$ 为 $0$ 起行号）：在中央列，以及在边列 $y\ge 2$、内侧列（第~$2$、$4$~列）$y\ge4$ 的部分，$\mathrm{dark}$ 当且仅当 $y$ 为偶数；其余格子 $\mathrm{dark}$ 当且仅当 $y$ 为奇数。对高度向量 $h$，令 $\mathrm{board}(h)$ 为把每列 $x$ 的底部 $h_x$ 格按 $\mathrm{dark}$ 涂成 $\B$、其余涂成 $\W$ 的局面 \leanref{Grand.dark, Grand.board}。记
+\[
+  L(u,v)=\mathrm{board}(2,\ 4+2u,\ 2m,\ 4+2v,\ 2),\qquad u,v\le m-2,
+\]
+则 $\Pcap(m;1,2,2,1)=L(0,0)$ \leanref{Grand.levels}。
+
+\emph{先手没有四连。}若两条边列的高度都不超过 $3$，则 $\mathrm{board}(h)$ 中没有 $\B$ 四连 \leanref{Grand.no_black}。竖直方向上，着色在每列中至多有两个相邻的 $\B$ 格。非竖直方向上，任何四格线都经过中央列，且中央列的 $\B$ 格在偶数行；逐一列出三个方向与两组列（第~$1$–$4$~列、第~$2$–$5$~列），再用边列高度 $\le 3$ 限制边列中的行，剩下的条件是一组线性不等式，\code{omega} 验证其无解。
+
+\emph{一轮。}在 $L(u,v)$ 中轮到 $\B$。中央列已满；四个侧列的高度都是偶数且小于 $2m$ 时才可下。$\B$ 落子的格子恰好是 $\mathrm{dark}$ 格（侧列当前高度是偶数，且边列高度为 $2\ge2$、内侧列高度 $\ge 4$），$\W$ 跟盖的格子恰好不是 $\mathrm{dark}$ 格 \leanref{Grand.two_drops}。
+\begin{itemize}
+  \item 若 $\B$ 下第~$1$~列，落在第 $2$ 行；$\W$ 跟盖到第 $3$ 行。格子 $(1,3),(2,2),(3,1),(4,0)$ 都是 $\W$：$(2,2)$ 与 $(4,0)$ 是初始对子的下半，$(3,1)$ 在中央列奇数行。于是 $\W$ 连成四子 \leanref{Grand.edge_win}。第~$5$~列对称，用斜线 $(2,0),(3,1),(4,2),(5,3)$。
+  \item 若 $\B$ 下第~$2$~列（要求 $u\le m-3$），$\W$ 跟盖后局面是 $L(u+1,v)$；第~$4$~列同理得 $L(u,v+1)$。
+\end{itemize}
+在每一步中，$\B$ 落子后的局面边列高度不超过 $3$，所以 $\B$ 没有四连；棋盘也没满（边列高度为 $2<2m$）。
+
+\emph{归纳。}对 $r=(m-2-u)+(m-2-v)$ 归纳证明 $\neg\SafeFor_{2m}(\B,\,2r+2,\,L(u,v))$ \leanref{Grand.poisoned}。每一轮中 $\B$ 要么立即被 $\W$ 连成四子，要么 $r$ 减少一。当 $r=0$ 时两条内侧列都满了，$\B$ 只能下边列。由于 $\CanAvoidLoss$ 要求对所有视界 $k$ 都有 $\SafeFor$，取 $k=2r+2$ 即得结论。
+\end{proof}
+
+注意 $m=2$ 时内侧列开局就满（高度 $4=2m$），$\B$ 第一着就只能下边列。
+
+\subsection{纯跟盖：着色与不变量}
+
+一般的种子用同一思路，只是着色要依赖种子。
+
+\begin{definition}[被动着色]
+\label{def:passive-colour}
+对种子 $s=(a,b,c,d)$，记 $n_1=a$、$n_2=b$、$n_4=c$、$n_5=d$。格子 $(x,y)$ 被涂为 $\B$ 当且仅当
+\[
+  x=3\ \text{且}\ y\ \text{为偶数};\quad\text{或}\quad x\ne3\ \text{且}\ \bigl((y\ \text{奇}\wedge y<2n_x)\ \vee\ (y\ \text{偶}\wedge y\ge 2n_x)\bigr).
+\]
+令 $\mathrm{board}_s(h)$ 为按此着色截取各列底部 $h_x$ 格的局面。
+\leanref{Grand.Passive.band, colorB, board}
+\end{definition}
+
+也就是说，每个侧列在初始对子之上继续“$\B$ 在偶数行、$\W$ 在奇数行”。这正是后手纯跟盖时会出现的颜色：$\B$ 落在偶数高度的列顶（偶数行），$\W$ 盖在其上（奇数行）。
+
+\begin{lemma}[纯跟盖保持形状]
+\label{lem:ready}
+设 $h$ 满足：每列 $h_x$ 为偶数，$\mathrm{base}_s(m)\le h\le 2m$（逐列；$\mathrm{base}$ 即 $\Pcap(m;s)$ 的高度）。若 $\B$ 下在 $h_i<2m$ 的列 $i$，$\W$ 跟盖，则结果是 $\mathrm{board}_s(h+2e_i)$，且新的 $h$ 满足同样的条件。
+\leanref{Grand.Passive.Ready, drops, nextReady}
+\end{lemma}
+
+\begin{proof}
+$i$ 不是中央列（已满）。$h_i$ 为偶数且 $h_i\ge 2n_i$，所以 $(i,h_i)$ 被涂为 $\B$，$(i,h_i+1)$ 被涂为 $\W$；$h_i+1<2m$ 保证跟盖合法。
+\end{proof}
+
+\subsection{被困的边列}
+
+\begin{definition}
+\label{def:trap}
+对自然数 $e,n,f$（分别表示边列、相邻内侧列、隔中央的另一内侧列的对子数），令
+\begin{align*}
+  \trap(e,n,f) &:\iff n\ge 2\ \wedge\ \bigl((e=0\wedge f=1)\ \vee\ (e=1\wedge 1\le f\le 2)\bigr),\\
+  \canWin(m,e,n,f) &:\iff e<m\ \wedge\ \neg\trap(e,n,f)\ \wedge\ \bigl(\ (n<m\wedge f<m)\ \vee\ (e<n\wedge e+1<f)\\
+  &\qquad\vee\ (2<m\wedge e<m\wedge 2\le n\wedge e\le n\wedge 1\le f\wedge e\le f+1)\ \bigr).
+\end{align*}
+左边列用 $(e,n,f)=(a,b,c)$，右边列用 $(d,c,b)$。
+\leanref{Grand.CapArithmetic.trap, canWin}
+\end{definition}
+
+\begin{lemma}[被困即中斜线]
+\label{lem:trap-white}
+设 $m\ge3$，$h$ 满足 \cref{lem:ready} 的条件。若 $\trap(a,b,c)$ 且 $h_1\ge 4$，则 $\mathrm{board}_s(h)$ 中 $\W$ 有四连 $(1,3),(2,2),(3,1),(4,0)$；右边列对称，用 $\trap(d,c,b)$ 与 $(2,0),(3,1),(4,2),(5,3)$。
+\lean{Grand.Passive.trapWhite}
+\end{lemma}
+
+\begin{proof}
+逐格查颜色。$(1,3)$：$a\le1$，$3\ge 2a$ 且 $3$ 为奇数，所以是 $\W$。$(2,2)$：$b\ge2$，$2<2b$ 且 $2$ 为偶数，是 $\W$。$(3,1)$：中央奇数行，是 $\W$。$(4,0)$：$c\ge1$，$0<2c$ 且为偶数，是 $\W$。四格都在已下的部分内：$h_1\ge4$，$h_2\ge 2b\ge4$，$h_3=2m$，$h_4\ge 2c\ge 2$。
+\end{proof}
+
+\begin{lemma}[先手没有四连]
+\label{lem:no-black}
+若每个被困边列的高度不超过 $3$，且 $\neg\canWin(m,a,b,c)$、$\neg\canWin(m,d,c,b)$，则 $\mathrm{board}_s(h)$ 中 $\B$ 没有四连。
+\lean{Grand.Passive.no_black}
+\end{lemma}
+
+\begin{proof}
+竖直：着色中每列至多两个相邻 $\B$ 格（在侧列中是第 $2n_x-1$ 与 $2n_x$ 行）。非竖直：四格线横跨四个相邻的列，所以必经过中央列，且在那里落在偶数行。若是第~$1$–$4$~列的线，设它在第~$1$~列的行为 $r$、斜率为 $k\in\{0,\pm1\}$，则四格是 $(1,r),(2,r+k),(3,r+2k),(4,r+3k)$。它们全为 $\B$ 且在棋盘内，加上“若左边列被困则 $r<3$”，引理 \code{edgeLine} 用 \code{omega} 证明这些条件推出 $\canWin(m,a,b,c)$，矛盾。第~$2$–$5$~列的线把整个图形左右翻转，归结为 $\canWin(m,d,c,b)$。
+\end{proof}
+
+因此 $\canWin$ 应理解为一个\emph{充分的排除条件}：只要着色中存在经过该边列、可供先手使用的四连，$\canWin$ 就成立。Lean 只用这一个方向。
+
+\begin{theorem}[纯跟盖族]
+\label{thm:passive}
+设 $m\ge3$，$s$ 有界，$\trap(a,b,c)$ 或 $\trap(d,c,b)$ 成立，并且 $\canWin$ 对 $(m,a,b,c)$ 与 $(m,d,c,b)$ 都不成立。则后手的纯跟盖策略在 $\Pcap(m;s)$ 中必胜；特别地，$\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$ 不成立。
+\lean{Grand.Passive.passive_loss_depth, capped_passive_families}
+\end{theorem}
+
+\begin{proof}
+对剩余空格数归纳，不变量是 \cref{lem:ready} 的条件。设轮到 $\B$。若 $\W$ 已有四连，结论成立。否则由 \cref{lem:trap-white}，每个被困边列的高度不超过 $2$（高度是偶数）；于是棋盘未满。由 \cref{lem:no-black}，$\B$ 此刻没有四连。$\B$ 下任一合法列后，被困边列高度不超过 $3$，仍由 \cref{lem:no-black} 没有 $\B$ 四连；$\W$ 跟盖，由 \cref{lem:ready} 回到不变量，空格数减二。棋盘不可能被下满，所以对局只能以 $\W$ 的四连结束。
+\end{proof}
+
+\Cref{thm:passive} 的条件是一个关于 $(m,a,b,c,d)$ 的 Presburger 公式，可以完全解出。
+
+\begin{lemma}[解出条件]
+\label{lem:passive-iff}
+设 $m\ge3$，$a,b,c,d\le m$。令 $\mathrm{left}(m;a,b,c,d)$ 为下列四式之析取：
+\begin{enumerate}
+  \item $a=0$，$c=1$，且（$d=m$ 且 $b\ge2$）或（$b=m$ 且 $d\ge1$）；
+  \item $a=1$，$c=1$，$b,d\ge2$，且 $b=m$ 或 $d=m$；
+  \item $a=1$，$c=2$，且 $(b,d)=(2,1)$，或（$d=m$ 且 $b\ge2$），或（$b=m$ 且 $d\ge3$）；
+  \item $(a,b,c,d)=(1,m,1,1)$。
+\end{enumerate}
+则 $\trap(a,b,c)\wedge\neg\canWin(m,d,c,b)\iff\mathrm{left}(m;a,b,c,d)$，从而 \cref{thm:passive} 的条件等价于 $\mathrm{left}(m;a,b,c,d)\vee\mathrm{left}(m;d,c,b,a)$。
+\lean{Grand.CapArithmetic.left_iff, passive_iff}
+\end{lemma}
+
+\begin{proof}
+对 $a=0$ 与 $c=1$ 分情形后交给 \code{omega}。第二个等价式还用到：$\trap(e,n,f)$ 蕴含 $\neg\canWin(m,e,n,f)$（$\canWin$ 的定义中含 $\neg\trap$）。
+\end{proof}
+
+\paragraph{读法。}$\mathrm{left}$ 描述的是“左边列被困，而右侧没有先手可用的线”。例如第~1~类中 $d=m$ 表示右边列已满，$b=m$ 表示左内侧列已满；这些满列切断了先手经过右边列的线。种子 $(1,2,2,1)$ 属于第~3~类，它就是原型。
+
+\subsection{一次跨列换手}
+
+当右侧有先手可用的线时，纯跟盖不够；但若两条“高列”高度相同，后手可以用一次换手翻转它们的奇偶。
+
+\begin{definition}[跨列族]
+\label{def:cross}
+对 $(a,c,i)$，令种子为 $(a,i,c,i)$，即第~$2$~列与第~$5$~列各有 $i$ 对，称它们为\emph{高列}。若
+\[
+  i<m\ \wedge\ \bigl((a\le1\wedge c=1\wedge i\ge2)\ \vee\ (a=1\wedge c=2\wedge i\ge3)\bigr),
+\]
+称 $(a,c,i)$ 属于\emph{跨列族}。
+\leanref{Grand.Cross.Shape, Grand.Cross.family}
+\end{definition}
+
+跨列族中左边列总是被困的（$\trap(a,i,c)$ 成立），但 $\canWin(m,i,c,i)$ 也成立，所以 \cref{thm:passive} 不适用。\Cref{fig:seeds} 对比了两类种子。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.66cm,font=\footnotesize]
+\begin{scope}[xshift=0cm]
+\node[anchor=south,font=\small] at (2.5,6.6) {(a) 纯跟盖：$\Pcap(3;0,2,1,3)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\foreach \r in {0,...,5} \node[anchor=east,text=black!60] at (-0.1,\r+0.5) {\r};
+\node[wst] at (1.5,0.5) {};
+\node[bst] at (1.5,1.5) {};
+\node[wst] at (1.5,2.5) {};
+\node[bst] at (1.5,3.5) {};
+\node[bst] at (2.5,0.5) {};
+\node[wst] at (2.5,1.5) {};
+\node[bst] at (2.5,2.5) {};
+\node[wst] at (2.5,3.5) {};
+\node[bst] at (2.5,4.5) {};
+\node[wst] at (2.5,5.5) {};
+\node[wst] at (3.5,0.5) {};
+\node[bst] at (3.5,1.5) {};
+\node[wst] at (4.5,0.5) {};
+\node[bst] at (4.5,1.5) {};
+\node[wst] at (4.5,2.5) {};
+\node[bst] at (4.5,3.5) {};
+\node[wst] at (4.5,4.5) {};
+\node[bst] at (4.5,5.5) {};
+\draw[warn,thick,dashed] (0.5,3.5) -- (3.5,0.5);
+\node[circle,draw=warn,thick,dashed,minimum size=4.6mm,inner sep=0pt] at (0.5,3.5) {};
+\draw[decorate,decoration={brace,amplitude=4pt},primary,thick] (5.12,5.9) -- (5.12,0.1) node[midway,right=4pt,align=left,text=primary,font=\scriptsize] {右边列\\已满};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\node[anchor=south,font=\small] at (2.5,6.6) {(b) 跨列：$\Pcap(3;0,2,1,2)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\foreach \r in {0,...,5} \node[anchor=east,text=black!60] at (-0.1,\r+0.5) {\r};
+\node[wst] at (1.5,0.5) {};
+\node[bst] at (1.5,1.5) {};
+\node[wst] at (1.5,2.5) {};
+\node[bst] at (1.5,3.5) {};
+\node[bst] at (2.5,0.5) {};
+\node[wst] at (2.5,1.5) {};
+\node[bst] at (2.5,2.5) {};
+\node[wst] at (2.5,3.5) {};
+\node[bst] at (2.5,4.5) {};
+\node[wst] at (2.5,5.5) {};
+\node[wst] at (3.5,0.5) {};
+\node[bst] at (3.5,1.5) {};
+\node[wst] at (4.5,0.5) {};
+\node[bst] at (4.5,1.5) {};
+\node[wst] at (4.5,2.5) {};
+\node[bst] at (4.5,3.5) {};
+\draw[warn,thick,dashed] (0.5,3.5) -- (3.5,0.5);
+\node[circle,draw=warn,thick,dashed,minimum size=4.6mm,inner sep=0pt] at (0.5,3.5) {};
+\fill[gold,opacity=0.18] (1,0) rectangle (2,6);
+\fill[gold,opacity=0.18] (4,0) rectangle (5,6);
+\node[font=\scriptsize,text=gold!70!black] at (1.5,6.35) {高列};
+\node[font=\scriptsize,text=gold!70!black] at (4.5,6.35) {高列};
+\end{scope}
+\end{tikzpicture}
+\caption{两类种子，$m=3$，行号从 $0$ 起。两个局面的左边列都被困（$\trap(0,2,1)$）：第~$1$~列在跟盖下一旦长到高度 $4$，格子 $(1,3)$ 就是后手的子，后手完成虚线斜线 $(1,3),(2,2),(3,1),(4,0)$。(a) 属于 \cref{lem:passive-iff} 的第~1~类（$d=m$）：右边列已满，先手经过右侧的线被切断，后手纯跟盖即胜。(b) 只差在右边列少一对：先手经过右侧有线可用，纯跟盖不够；第~$2$、$5$~列高度相同（$i=2$），属于跨列族，后手用 \cref{def:cross-strategy} 在两条高列之间换手一次。}
+\label{fig:seeds}
+\end{figure}
+
+\begin{definition}[后手的跨列策略]
+\label{def:cross-strategy}
+后手维护三个阶段之一。
+\begin{itemize}
+  \item \textbf{起始}（两条高列高度都为 $2i$）：$\B$ 第一次下在某条高列 $t$ 时，$\W$ 下在另一条高列 $t^*$，进入阶段 \textbf{成对}$(t)$；其余着法跟盖。
+  \item \textbf{成对}$(q)$（两条高列高度都为奇数）：若 $\B$ 下高列 $t$ 并把它填满，$\W$ 下在 $t^*$，进入阶段 \textbf{闭合}，并记下 $t^*$ 此时的高度 $z$（奇数）；其余着法跟盖。
+  \item \textbf{闭合}：一律跟盖。
+\end{itemize}
+\leanref{Grand.Cross.Phase, tallStep, action}
+\end{definition}
+
+这与第一篇后手在第~$3$、$4$~列上的配对策略形状相同：一对列，第一次进入由另一列应对，填满由另一列应对，其余跟盖。不同的是这里的一对列是第~$2$~列与第~$5$~列，而且起点是封顶局面。
+
+\begin{theorem}[跨列族]
+\label{thm:cross}
+若 $(a,c,i)$ 属于跨列族，则 $\neg\CanAvoidLoss_{2m}(\B,\Pcap(m;a,i,c,i))$；镜像局面 $\Pcap(m;i,c,i,a)$ 同样。
+\lean{Grand.Cross.capped_cross_family, capped_cross_mirror}
+\end{theorem}
+
+\begin{proof}
+着色在侧列第~$1$、$4$~列与 \cref{def:passive-colour} 相同；在高列 $x\in\{2,5\}$ 中依赖阶段的标记（首入列 $q$、枢轴列 $p$、切点 $z$）：
+\[
+  (x,y)\ \text{为}\ \B \iff
+  \begin{cases}
+    y\ \text{奇}, & y<2i,\\
+    x=q, & y=2i,\\
+    y\ \text{偶}, & y>2i,\ x=p,\ y\ge z,\\
+    y\ \text{奇}, & \text{其余}.
+  \end{cases}
+\]
+\leanref{Grand.Cross.highB, colorB}
+起始阶段尚无 $q,p$，标记取默认值；Lean 证明在起始局面上这一着色与 \cref{def:passive-colour} 一致 \leanref{rootEq}。
+
+\emph{着法与颜色相符。}逐阶段检查：起始阶段 $\B$ 进入 $t$ 时落在第 $2i$ 行（$x=q=t$，为 $\B$），$\W$ 在 $t^*$ 的第 $2i$ 行（$x\ne q$，为 $\W$）；成对阶段两高列高度为奇数，$\B$ 落在奇数行，$\W$ 跟盖在偶数行；$\B$ 填满 $t$ 时落在第 $2m-1$ 行，$\W$ 在 $t^*$ 的第 $z$ 行（奇数，$\ge z$，为 $\W$），此后 $t^*$ 中 $\B$ 在偶数行。所以对局始终停留在“按着色截取”的局面上 \leanref{dropColors, reink, nextReady}。
+
+\emph{后手的斜线。}若左边列高度 $\ge4$，则 $(1,3),(2,2),(3,1),(4,0)$ 全为 $\W$：$(2,2)$ 在高列第 $2$ 行，$2<2i$ 且为偶数 \leanref{whiteLine}。
+
+\emph{先手没有四连。}在切点条件“无枢轴，或 $2i<z$ 且 $z$ 为奇数”之下，且左边列高度不超过 $3$，着色中没有 $\B$ 四连 \leanref{Grand.Cross.no_black}。竖直方向逐列检查；非竖直方向与 \cref{lem:no-black} 相同，经过中央偶数行，再按高列的四种情形用 \code{omega} 排除。
+
+其余与 \cref{thm:passive} 相同：对剩余空格数归纳，$\B$ 永远不能连四，棋盘因左边列被困而填不满，所以 $\W$ 终将连成四子 \leanref{cross_loss_depth}。镜像由棋盘的左右对称 \leanref{C4W5.safe_of_mirror} 得到。
+\end{proof}
+
+\subsection{计数}
+
+\begin{lemma}[代表元]
+\label{lem:reps}
+对 $m\ge3$，令 $\mathrm{half}(m)=9m-15$。\Cref{tab:reps} 列出 $\mathrm{half}(m)$ 个种子 $\rho_m(0),\dots,\rho_m(\mathrm{half}(m)-1)$。它们都有界；每个都满足 $\mathrm{left}(m;\cdot)$ 或属于跨列族；每个都是\emph{定向的}，即 $a<d$，或 $a=d$ 且 $c<b$；且显式函数 $\mathrm{repIndex}_m$ 满足 $\mathrm{repIndex}_m(\rho_m(i))=i$。
+\lean{Grand.Obstructions.representative, rep_bounds, rep_known, rep_oriented, rep_index}
+\end{lemma}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+类别 & 种子 $(a,b,c,d)$ & 参数范围 & 个数 \\
+\midrule
+纯跟盖 1 & $(0,b,1,m)$ & $2\le b\le m$ & $m-1$ \\
+纯跟盖 1 & $(0,m,1,d)$ & $1\le d\le m-1$ & $m-1$ \\
+纯跟盖 2 & $(1,b,1,m)$ & $2\le b\le m$ & $m-1$ \\
+纯跟盖 2 & $(1,m,1,d)$ & $2\le d\le m-1$ & $m-2$ \\
+纯跟盖 3 & $(1,b,2,m)$ & $2\le b\le m$ & $m-1$ \\
+纯跟盖 3 & $(1,m,2,d)$ & $3\le d\le m-1$ & $m-3$ \\
+纯跟盖 4 & $(1,m,1,1)$ & & $1$ \\
+\midrule
+跨列 & $(0,i,1,i)$ & $2\le i\le m-1$ & $m-2$ \\
+跨列 & $(1,i,1,i)$ & $2\le i\le m-1$ & $m-2$ \\
+跨列 & $(1,i,2,i)$ & $3\le i\le m-1$ & $m-3$ \\
+\midrule
+合计 & & & $6m-8$（纯跟盖）$+\ 3m-7$（跨列）$=9m-15$ \\
+\bottomrule
+\end{tabular}
+\caption{定向代表元。中心种子 $(1,2,2,1)$ 是自身的镜像，不定向，不在表中。}
+\label{tab:reps}
+\end{table}
+
+\begin{proof}[\Cref{thm:intro-obs} 的证明]
+令 $N=18m-29=2\,\mathrm{half}(m)+1$。对 $j<N$ 定义
+\[
+  \sigma_m(j)=\begin{cases}
+  \rho_m(j), & j<\mathrm{half}(m),\\
+  \mathrm{rev}\bigl(\rho_m(j-\mathrm{half}(m))\bigr), & \mathrm{half}(m)\le j<2\,\mathrm{half}(m),\\
+  (1,2,2,1), & j=2\,\mathrm{half}(m),
+  \end{cases}
+\]
+其中 $\mathrm{rev}(a,b,c,d)=(d,c,b,a)$ 对应左右翻转 \leanref{Grand.Obstructions.roots, rev, mirror_root}。
+
+\emph{单射。}定义 $\mathrm{number}_m(s)$：若 $s$ 定向，取 $\mathrm{repIndex}_m(s)$；若 $\mathrm{rev}(s)$ 定向，取 $\mathrm{half}(m)+\mathrm{repIndex}_m(\mathrm{rev}\,s)$；否则取 $2\,\mathrm{half}(m)$。定向是严格的，$s$ 与 $\mathrm{rev}(s)$ 不会同时定向 \leanref{opposite}；中心种子两者都不是。由 \cref{lem:reps}，$\mathrm{number}_m(\sigma_m(j))=j$ \leanref{recover}，所以 $\sigma_m$ 是单射。
+
+\emph{后手必胜。}代表元由 \cref{thm:passive} 与 \cref{lem:passive-iff}，或由 \cref{thm:cross} 得到；镜像由对称性；中心种子满足 $\mathrm{left}$ 的第~3~类 \leanref{known_loses, root_bad}。
+\end{proof}
+
+按证明方式分类，纯跟盖的种子有 $2(6m-8)+1=12m-15$ 个（含中心种子），跨列的有 $2(3m-7)=6m-14$ 个。
+
+\subsection{精确计数}
+\label{sec:obs-tools}
+
+\Cref{thm:intro-obs} 在 Lean 中是对所有 $m\ge3$ 的下界。对 $m\le8$，计数是精确的：对全部 $(m+1)^4$ 个有界种子在真实棋盘上穷举求解，双方策略不受限制，结果见 \cref{tab:caps}。$m\ge3$ 时后手必胜的种子恰为 $18m-29$ 个；$m=2$ 时有 $15$ 个，低高度的边界情形使线性律从 $m=3$ 起才成立。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$H$ & $2$ & $4$ & $6$ & $8$ & $10$ & $12$ & $14$ & $16$ \\
+\midrule
+有界种子 $(m+1)^4$ & $16$ & $81$ & $256$ & $625$ & $1{,}296$ & $2{,}401$ & $4{,}096$ & $6{,}561$ \\
+后手胜 & $0$ & $15$ & $25$ & $43$ & $61$ & $79$ & $97$ & $115$ \\
+$18m-29$ & --- & --- & $25$ & $43$ & $61$ & $79$ & $97$ & $115$ \\
+和棋 & $16$ & $51$ & $88$ & $142$ & $238$ & $381$ & $570$ & $815$ \\
+先手胜 & $0$ & $15$ & $143$ & $440$ & $997$ & $1{,}941$ & $3{,}429$ & $5{,}631$ \\
+\bottomrule
+\end{tabular}
+\caption{封顶局面 $\Pcap(m;s)$（轮到先手）在全部有界种子上的真实博弈值。}
+\label{tab:caps}
+\end{table}
+
+求解器是 \code{tools/cover_probe.py} 与 \code{tools/wide_caps.cpp}，各高度的逐种子结果在 \code{a2}--\code{a16} 的 TSV 文件中。仓库的 \code{tools/edge/check.py} 随 \code{check_tables} 一起检查其中的组合部分，它不解博弈树，只做计数：
+\begin{enumerate}
+  \item 闭式分类 \code{edge_value}（\cref{def:trap} 的 Python 版本）与按线搜索得到的纯跟盖博弈值 \code{cover_value} 在全部有界种子上一致；
+  \item 纯跟盖下后手必胜的种子恰好是 $\mathrm{left}(m;s)\vee\mathrm{left}(m;\mathrm{rev}\,s)$，共 $12m-15$ 个；
+  \item 在其余有界种子中，符合跨列形状的恰有 $6m-14$ 个，两类合计 $18m-29$ 个。
+\end{enumerate}
+再把这两类与 \code{a6}--\code{a16} 中的真实博弈值逐项比对，确认真实棋盘上后手必胜的种子不多不少正是这两类。
+
+%% ---- s5_budget
+\section{主动换列的最优预算}
+\label{sec:budget}
+
+边列开局的策略和第一篇的中央策略一样，大部分时候是“跟盖”：后手下哪列，先手就盖在哪列。偏离跟盖的着法是策略里真正需要“思考”的部分。本节把偏离的次数做成一个资源，并证明：在所有偶数高度上统一可用的最小预算恰好是~$5$。一至四列的窄棋盘上已有对“最优主动换列次数”的研究 \cite{narrow14}；两种定义的关系见 \cref{rem:narrow-semantics}。
+
+\subsection{带额度的不败}
+
+\begin{definition}[换列费用与额度]
+\label{def:credit}
+设轮到 $\W$ 的局面 $R$，$\W$ 下第 $w$ 列得 $W$，$\B$ 应以第 $e$ 列。定义
+\[
+  \charge_H(W,w,e)=\begin{cases}0,& e=w\ \text{或第}~w~\text{列在}~W~\text{中已满},\\ 1,&\text{否则}.\end{cases}
+\]
+即只有在“本可以跟盖却没有跟盖”时才收费，称为一次\emph{主动换列}（\cref{fig:charge}）。对 $n,b\in\mathbb N$ 递归定义 $\Holds_H(n,b,R)$：$n=0$ 时恒真；$n\ge1$ 时要求 $\W$ 在 $R$ 中没有四连，并且下列之一成立：
+\begin{itemize}
+  \item $\B$ 在 $R$ 中已有四连；
+  \item $R$ 已满；
+  \item 对 $\W$ 的每个合法着 $w$，记 $W=R+w$：$\W$ 在 $W$ 中没有四连，并且 $W$ 已满，或者存在合法的 $e$ 使 $\B$ 在 $W+e$ 中连成四子，或者 $\charge_H(W,w,e)\le b$ 且 $\Holds_H\bigl(n-1,\ b-\charge_H(W,w,e),\ W+e\bigr)$。
+\end{itemize}
+令 $\CanWithCredit_H(b,R):\iff\forall n,\ \Holds_H(n,b,R)$。
+\leanref{Grand.Switch.charge, Holds, CanWithCredit}
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.66cm,y=0.6cm,font=\footnotesize]
+\begin{scope}[xshift=0cm]
+\node[anchor=south,font=\small] at (2.5,4.3) {(a) 跟盖};
+\draw[gridgray] (0,0) grid (5,4);
+\draw[thick] (0,4) -- (0,0) -- (5,0) -- (5,4);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[bst] at (2.5,0.5) {};
+\node[wst] at (2.5,1.5) {};
+\node[bst] at (2.5,2.5) {};
+\node[circle,draw=accent,very thick,minimum size=6.0mm,inner sep=0pt] at (2.5,1.5) {};
+\node[font=\small,text=accent] at (1.84,1.50) {$w$};
+\node[circle,draw=gold,very thick,minimum size=6.0mm,inner sep=0pt] at (2.5,2.5) {};
+\node[font=\small,text=gold!70!black] at (1.84,2.50) {$e$};
+\node[font=\small] at (2.5,-1.25) {费用 $0$};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\node[anchor=south,font=\small] at (2.5,4.3) {(b) 该列已被下满};
+\draw[gridgray] (0,0) grid (5,4);
+\draw[thick] (0,4) -- (0,0) -- (5,0) -- (5,4);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[bst] at (1.5,0.5) {};
+\node[bst] at (2.5,0.5) {};
+\node[wst] at (2.5,1.5) {};
+\node[bst] at (3.5,0.5) {};
+\node[wst] at (3.5,1.5) {};
+\node[bst] at (3.5,2.5) {};
+\node[wst] at (3.5,3.5) {};
+\node[circle,draw=accent,very thick,minimum size=6.0mm,inner sep=0pt] at (3.5,3.5) {};
+\node[font=\small,text=accent] at (2.84,3.50) {$w$};
+\node[circle,draw=gold,very thick,minimum size=6.0mm,inner sep=0pt] at (1.5,0.5) {};
+\node[font=\small,text=gold!70!black] at (0.84,0.50) {$e$};
+\node[font=\small] at (2.5,-1.25) {费用 $0$};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\node[anchor=south,font=\small] at (2.5,4.3) {(c) 主动换列};
+\draw[gridgray] (0,0) grid (5,4);
+\draw[thick] (0,4) -- (0,0) -- (5,0) -- (5,4);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[bst] at (1.5,0.5) {};
+\node[bst] at (2.5,0.5) {};
+\node[wst] at (2.5,1.5) {};
+\node[circle,draw=accent,very thick,minimum size=6.0mm,inner sep=0pt] at (2.5,1.5) {};
+\node[font=\small,text=accent] at (1.84,1.50) {$w$};
+\node[circle,draw=gold,very thick,minimum size=6.0mm,inner sep=0pt] at (1.5,0.5) {};
+\node[font=\small,text=gold!70!black] at (0.84,0.50) {$e$};
+\node[font=\small] at (2.5,-1.25) {费用 $1$};
+\end{scope}
+\end{tikzpicture}
+\caption{\cref{def:credit} 的计费（示意，$H=4$）。绿圈是后手刚下的一着 $w$，金圈是先手的应着 $e$。(a) 跟盖不收费。(b) 后手把第~$4$~列下满，先手无从跟盖，另选一列也不收费。(c) 第~$3$~列未满而先手没有跟盖，收费 $1$，这是一次主动换列。}
+\label{fig:charge}
+\end{figure}
+
+先手连成四子的那一着不收费：费用只在对局继续时扣除。$\Holds$ 是按“轮数”截断的不败定义，与第一篇 $\SafeFor$ 的写法相同，所以 $\CanWithCredit_H(b,R)$ 是“先手从 $R$ 起，至多主动换列 $b$ 次而不败”。
+
+\begin{remark}[与窄棋盘定义的比较]
+\label{rem:narrow-semantics}
+四列论文的预算语义（\code{UniformFour.U1.BudgetRoundSafe} 与 \code{activeCost}）在对局继续时的计费与 \cref{def:credit} 相同：对手下第 $w$ 列之后，若该列未满而防守方不跟盖，扣一次；跟盖，或该列已被对手下满，不扣；先手首着不扣。两者有两处不同。其一，这里先手当步连成四子的应着不收费，那里照常收费。其二，那里的定义还覆盖奇数高度的后手，这里只讨论偶数高度的先手。所以 \cref{def:credit} 对先手更宽，本节的下界（\cref{thm:four-insufficient,prop:per-height}）在四列论文的计费方式下同样成立；比较上界的数值时需要考虑第一处差别。
+\end{remark}
+
+\begin{lemma}[基本性质]
+\label{lem:credit-basic}
+下列三条成立。
+\begin{enumerate}
+  \item 单调：若 $b\le b'$ 且 $\CanWithCredit_H(b,R)$，则 $\CanWithCredit_H(b',R)$。
+  \item 若轮到 $\W$，则 $\CanWithCredit_H(b,R)\Rightarrow\Safe_H(R)$。
+  \item 若 $H>0$ 且 $\CanWithCredit_H(b,\play(\varnothing,c,\B))$，则 $\CanAvoidLoss_H(\B,\varnothing)$。
+\end{enumerate}
+\lean{Grand.Credit.monotone, toSafe, empty_of_credit}
+\end{lemma}
+
+\begin{proof}
+(1) 对 $n$ 归纳。(2) 对 $\SafeFor$ 的深度 $k$ 强归纳，用 $\Holds$ 的深度 $k+1$；$\Holds$ 的每一种情形对应 $\SafeFor$ 的一种情形，先手四连处用 \code{safeFor_of_blackFour}。(3) 由 (2) 与把“首着后安全”提升到空盘的引理 \code{Grand.Kernel.first}。
+\end{proof}
+
+\subsection{出口不花钱}
+
+\Cref{sec:prelim} 的三种出口在额度意义下都是免费的。
+
+\begin{lemma}[零费用出口]
+\label{lem:zero-cost}
+设轮到 $\W$，双方都没有四连。若 $R$ 满足奇认领假设 $\mathrm{ClaimHyp}_H(R,q)$，或长威胁假设 $\mathrm{Hyp}_H(R,t,\rho,Q)$，则对每个 $b$ 都有 $\CanWithCredit_H(b,R)$。
+\lean{Grand.Credit.claim, long, ofFree}
+\end{lemma}
+
+\begin{proof}
+通用工具 \code{ofFree}：若存在不变量 $I$，使得 $\W$ 每下一着 $w$，$\B$ 都能以 $e=w$ 或“第 $w$ 列由此被下满”的 $e$ 应对并回到 $I$（或连成四子），则对所有 $b$ 有 $\CanWithCredit_H(b,\cdot)$，因为这样的应对费用为零。第一篇奇认领策略的应对规则正是：对认领列以外的着法跟盖；在认领列中，$\W$ 的着法要么被跟盖，要么把该列下满（认领列剩余格数为奇数）。长威胁策略同理。不变量即第一篇证明 \cref{thm:p1-claim} 时使用的 \code{CInv}。
+\end{proof}
+
+全封锁出口 \code{Clear} 由 \cref{lem:clear-lift} 化为奇认领，所以也免费 \leanref{Grand.Credit.leaf}。
+
+\subsection{下界：四次不够}
+
+\begin{theorem}[下界]
+\label{thm:four-insufficient}
+对每个首着列 $c$，$\neg\CanWithCredit_8\bigl(4,\play(\varnothing,c,\B)\bigr)$。
+\lean{Grand.Switch.Data.four_insufficient}
+\end{theorem}
+
+\begin{proof}[证明框架]
+设 $I$ 是一个“局面—额度”关系。称 $I$ 是\emph{后手的迫着证书}，若对每个 $(R,b)\in I$：先手在 $R$ 中没有四连，且存在 $\W$ 的合法着 $w$，使得 $\W$ 立即连四；或者 $W=R+w$ 未满，并且对 $\B$ 的每个合法应着 $e$，$\B$ 在 $W+e$ 中没有四连，而且只要先手付得起（$\charge(W,w,e)\le b$），就有 $\bigl(W+e,\ b-\charge\bigr)\in I$，或 $W+e$ 是\emph{一步杀}：先手没有四连而后手有一着立即连四 \leanref{Grand.Switch.Step, Mate}。
+
+\emph{引理}（\code{forces}）：若 $I$ 是迫着证书且 $(R,b)\in I$，$R$ 合法，则 $\neg\CanWithCredit_H(b,R)$。对 $n$ 归纳证明：若 $(R,b)\in I$ 或 $R$ 是一步杀，且 $5H<|R|+n$（$|R|$ 为子数），则 $\neg\Holds_H(n,b,R)$。$n=0$ 时 $|R|\le 5H$ 与不等式矛盾。$n\ge1$ 时取证书给出的 $w$；$\Holds$ 要求 $\B$ 找到应着 $e$，而每个应着要么付不起，要么落回 $I$ 或一步杀，子数增加二，用归纳假设。取 $n=5H+1$ 即可。
+
+证书是一张 $H=8$ 的表 \leanref{Grand.Switch.Data.bank}：每行给出一个局面、一个额度上限（可以对更小的额度复用）和后手的一着；内核逐行检查上面的条件（\code{row}），并检查五个首着后的局面都以额度 $4$ 在表中。表共 $513{,}883$ 行，分 $5$ 片。
+\end{proof}
+
+注意下界只在 $H=8$ 上证明，但它对每个首着都成立；这正是 \cref{thm:intro-budget} 所需要的。
+
+\subsection{上界：五次够用}
+
+\begin{theorem}[上界]
+\label{thm:five-suffice}
+对每个 $m\ge1$，令 $c_m$ 为 $m=2$ 时的中央列、否则为边列；则 $\CanWithCredit_{2m}\bigl(5,\play(\varnothing,c_m,\B)\bigr)$。
+\lean{Grand.Credit.Data.five_suffice}
+\end{theorem}
+
+\begin{proof}
+$H=2,4,6,8,10$ 各由一棵真实对局树证明（\code{five_h2}、\code{five_h4}、\code{five_h6}、\code{five_h8}、\code{five_h10}，核心为 \code{Grand.Credit.real}）。每行记录局面、剩余额度（$0$ 到 $7$）与先手对后手五种着法的应着；内核检查应着合法、后手无四连、所需费用 $\charge$ 不超过额度、扣费后的局面在表中或是一个出口。出口由 \cref{lem:zero-cost} 以任意额度成立。
+
+$H\ge12$ 用 \cref{prop:edge-zone} 的同一种 $K=10$ 分区，但每行多记一个额度（\code{Grand.Credit.high}）。分区规则只在 $\W$ 的着法高度满足第一篇的低位条件时才允许非跟盖应着，而分区中被跟踪的列此刻在真实棋盘上都未满（真实高度 $H\ge12>10$），所以跟盖总是合法的，换列一定收费；Lean 中的费用规则 $\mathrm{chooseFee}$ 在这里与 $\charge$ 一致 \leanref{fee_real, zone_column}。根以额度 $5$ 在表中。离开分区的分支落到出口，同样免费 \leanref{Grand.Credit.zoneSafe}。各表合计 $179{,}015$ 行。
+\end{proof}
+
+\begin{theorem}[统一预算]
+\label{thm:uniform}
+令 $\Uniform(b)$ 表示：对每个 $m\ge1$ 存在首着列 $c$，使
+\[\CanWithCredit_{2m}\bigl(b,\play(\varnothing,c,\B)\bigr).\]
+则
+\[
+  \Uniform(b)\iff b\ge 5.
+\]
+\lean{Grand.Optimal.uniform_iff}
+\end{theorem}
+
+\begin{proof}
+若 $\Uniform(b)$ 而 $b\le4$，取 $m=4$ 得某个 $c$ 使 $\CanWithCredit_8(b,\cdot)$，由单调性得额度 $4$，与 \cref{thm:four-insufficient} 矛盾。反之由 \cref{thm:five-suffice} 与单调性。
+\end{proof}
+
+\begin{corollary}[第三个不用拉伸的证明]
+\label{cor:third-proof}
+对每个 $m\ge1$，$\CanAvoidLoss_{2m}(\B,\varnothing)$。
+\lean{Grand.Optimal.black_nonloss_five_columns}
+\end{corollary}
+
+\begin{proof}
+\Cref{thm:five-suffice} 与 \cref{lem:credit-basic}(3)。
+\end{proof}
+
+这是 v1.3 中先手偶数高度不败的又一个证明。它与 \cref{cor:intro-nonloss} 的证明共用分区与出口的核，但用的是另一组表，并且多给出一个量化的信息：先手整局至多需要主动换列五次。
+
+\subsection{按高度的最优预算}
+
+\Cref{thm:uniform} 是\emph{统一}的结论。按高度看，前四个偶数高度的最优预算都可以精确确定。
+
+\begin{proposition}[按高度的最优预算]
+\label{prop:per-height}
+对每个 $b\in\mathbb N$：
+\begin{align*}
+  \exists c,\ \CanWithCredit_2\bigl(b,\play(\varnothing,c,\B)\bigr) &\iff b\ge0,\\
+  \CanWithCredit_2\bigl(b,\play(\varnothing,1,\B)\bigr) &\iff b\ge1,\\
+  \exists c,\ \CanWithCredit_4\bigl(b,\play(\varnothing,c,\B)\bigr) &\iff b\ge2,\\
+  \exists c,\ \CanWithCredit_6\bigl(b,\play(\varnothing,c,\B)\bigr) &\iff b\ge4,\\
+  \exists c,\ \CanWithCredit_8\bigl(b,\play(\varnothing,c,\B)\bigr) &\iff b\ge5 .
+\end{align*}
+即 $H=2,4,6,8$ 的最优预算依次为 $0,2,4,5$；$H=2$ 时若固定边列首着，最优预算为 $1$。
+\lean{Grand.SwitchSmall.Data.optimal_h2, optimal_h2_edge, optimal_h4, optimal_h6, optimal_h8}
+\end{proposition}
+
+\begin{proof}
+由单调性（\cref{lem:credit-basic}），只需对每个高度给出一个上界见证和一个下界证书。
+
+\emph{上界。}$H=2$ 首着中央用一张只有一行的表：后手下侧列时先手跟盖，该列随即下满；后手下中央则把中央列填满，先手的应着不收费；此后由奇认领出口收尾 \leanref{Grand.SwitchSmall.zero_h2_center}。其余上界从 \cref{thm:five-suffice} 已验证的真实树中读出根的额度，不重新计算 \leanref{Grand.SwitchSmall.credit_real_at}：$H=2$ 边列首着的根额度为 $1$，$H=4$ 中央首着为 $2$ \leanref{two_h4_center}，$H=6$ 边列首着为 $4$ \leanref{four_h6_edge}，$H=8$ 即 \cref{thm:five-suffice}。
+
+\emph{下界。}沿用 \cref{thm:four-insufficient} 的迫着证书框架 \leanref{Grand.SwitchSmall.no_strategy_at}。$H=2$ 边列首着、额度 $0$ 的反驳表有 $3$ 行；$H=4$ 对全部五个首着、额度 $1$ 的反驳表有 $864$ 行；$H=6$ 对全部五个首着、额度 $3$ 的反驳表有 $43{,}789$ 行；$H=8$ 即 \cref{thm:four-insufficient}。
+\end{proof}
+
+\Cref{fig:budget} 把这些数值画在一起。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.75cm,y=0.62cm,font=\footnotesize]
+  \draw[gridgray] (0.4,0) -- (5.8,0);
+  \foreach \y in {1,...,5} \draw[gridgray!50] (0.4,\y) -- (5.8,\y);
+  \foreach \y in {0,...,5} \node[anchor=east,text=black!60] at (0.35,\y) {\y};
+  \node[rotate=90,font=\small] at (-0.2,2.5) {最优主动换列次数};
+  % bars
+  \foreach \x/\h/\t in {2/2/4,3/4/6,4/5/8} \fill[primary!80] (\x-0.28,0) rectangle (\x+0.28,\h);
+  \draw[primary,very thick] (1-0.28,0.04) -- (1+0.28,0.04);
+  \fill[accent!70] (1.08,0) rectangle (1.36,1);
+  \draw[primary,thick,dashed] (5-0.28,0) rectangle (5+0.28,5);
+  \node[text=primary,font=\small] at (5,2.5) {?};
+  % labels on bars
+  \node[above,font=\small] at (1,0.05) {$0$};
+  \node[above,font=\scriptsize,text=accent] at (1.22,1) {$1$};
+  \node[above,font=\small] at (2,2) {$2$};
+  \node[above,font=\small] at (3,4) {$4$};
+  \node[above,font=\small] at (4,5) {$5$};
+  \node[above,font=\small] at (5,5) {$\le5$};
+  % x labels
+  \foreach \x/\t in {1/{$H=2$},2/{$H=4$},3/{$H=6$},4/{$H=8$},5/{$H\ge10$}} \node at (\x,-0.6) {\t};
+  % certificate sizes
+  \node[font=\scriptsize,text=black!65,align=center] at (1,-1.6) {边列：$3$ 行};
+  \node[font=\scriptsize,text=black!65] at (2,-1.6) {$864$ 行};
+  \node[font=\scriptsize,text=black!65] at (3,-1.6) {$43{,}789$ 行};
+  \node[font=\scriptsize,text=black!65] at (4,-1.6) {$513{,}883$ 行};
+  \node[font=\scriptsize,text=black!65] at (5,-1.6) {下界开放};
+  \node[anchor=east,font=\scriptsize,text=black!65] at (0.5,-1.6) {下界证书};
+  \draw[warn,thick,dashed] (0.4,5) -- (5.8,5) node[right,text=warn,font=\scriptsize,align=left] {统一预算\\$\Uniform(b)\iff b\ge5$};
+\end{tikzpicture}
+\caption{按高度的最优预算（\cref{prop:per-height,thm:uniform}）。深色柱是允许任意首着时的最优值 $0,2,4,5$；$H=2$ 旁的绿色细柱是固定边列首着时的最优值 $1$。$H\ge10$ 时上界 $5$ 已证，下界开放（虚线框）。下方是各高度下界的迫着证书行数；$H=2$ 首着中央不需要下界证书。红色虚线是所有偶数高度统一可用的最小预算。}
+\label{fig:budget}
+\end{figure}
+
+
+\Cref{thm:five-suffice} 在 $H=2$ 上用的是边列首着，所以需要额度 $1$；改下中央就不需要任何主动换列。工具 \code{tools/edge/strategy.py} 中按换列计数的 \code{FiveStrategy} 以初始额度 $1,2,4$（$H=2,4,6$）与 $5$（$H\ge8$）开局，并通过 \code{check_tables} 的全分支检查（\cref{sec:formal}）。由 \cref{prop:per-height}，$H=4,6,8$ 的额度 $2,4,5$ 是最优的，$H=2$ 的额度 $1$ 是边列首着下的最优值。$H\ge10$ 时上界 $5$ 由 \cref{thm:five-suffice} 给出，下界是否仍为 $5$ 是开放问题（\cref{sec:discussion}）。
+
+\begin{remark}[对“偏离跟盖”的解释]
+第一篇的中央策略也有偏离跟盖的着法（例如 $T(0)$ 中对 $\W_3$ 以 $\B_2$ 应对）。\Cref{sec:obstructions} 说明中央开局不能纯跟盖；本节说明边列开局的偏离可以压到每局五次，而且在 $H=8$ 上五次是必要的。“五”这个值由 $H=8$ 上的下界证书与全高度的上界证书共同确定。
+\end{remark}
+
+%% ---- s6_mealy
+\section{策略的 Mealy 商机}
+\label{sec:mealy}
+
+前两节的策略都以“表”的形式进入 Lean：每行一个局面。同一个策略可以用小得多的对象描述：把“对后手着法序列的反应”看成一台有限状态的 Mealy 机，输入是后手的列，输出是先手的列（或一个标签），并把行为相同的状态合并。v1.3 给出两台这样的机器，在内核中证明它们已经合并到底，并证明它们与策略表在棋盘上的行为逐步一致。
+
+\subsection{编码}
+
+\begin{definition}[行与迹]
+\label{def:mealy}
+一台机器由函数 $\mathrm{row}:\mathbb N\to\mathbb N$ 给出，状态为自然数。状态 $s$ 的行 $\mathrm{row}(s)$ 打包了五个 $21$ 位的字段，第 $w$ 个字段对应输入列 $w$：
+\begin{gather*}
+  \mathrm{token}(p,w)=\lfloor p/2^{21w}\rfloor\bmod 2^{21},\\
+  \mathrm{dest}(p,w)=\lfloor\mathrm{token}(p,w)/16\rfloor,\qquad
+  \mathrm{label}(p,w)=\mathrm{token}(p,w)\bmod16 .
+\end{gather*}
+状态 $0$ 表示控制权交还给棋盘（或对局结束）。输入序列 $ws$ 从状态 $s$ 出发的\emph{迹}定义为：
+\[
+  \mathrm{trace}([\,],s)=[\,],\qquad
+  \mathrm{trace}(w{::}ws,s)=\begin{cases}[\,],& s=0,\\ \mathrm{label}(\mathrm{row}(s),w)\ {::}\ \mathrm{trace}(ws,\mathrm{dest}(\mathrm{row}(s),w)),& s\ne0.\end{cases}
+\]
+\leanref{Grand.Mealy.token, dest, label, trace}
+\end{definition}
+
+\begin{definition}[良序证书]
+\label{def:mealy-good}
+记 $\mathrm{largest}(p)=\max_w\mathrm{dest}(p,w)$，$\mathrm{key}(p)=\mathrm{largest}(p)\cdot2^{105}+p$。称 $(\mathrm{row},\mathrm{parent},\mathrm{roots},N)$ 是\emph{良好的}，若对每个 $1\le s\le N$：
+\begin{enumerate}
+  \item $\mathrm{row}(s)<2^{105}$（五个字段之外没有多余的位）；
+  \item $\mathrm{largest}(\mathrm{row}(s))<s$（后继的编号严格更小）；
+  \item $s=1$，或 $\mathrm{key}(\mathrm{row}(s-1))<\mathrm{key}(\mathrm{row}(s))$；
+  \item $s$ 是根，或 $\mathrm{parent}(s)$ 编码了一个编号更大的状态 $u\le N$ 与一个输入列 $w$，使 $\mathrm{dest}(\mathrm{row}(u),w)=s$。
+\end{enumerate}
+\leanref{Grand.Mealy.Condition, Good}
+\end{definition}
+
+条件~2 说明转移图无环，所以每条迹都有限。条件~3 说明各状态的行两两不同。条件~4 给出一个“父指针”，它指向编号更大的状态。
+
+\subsection{两个定理}
+
+\begin{theorem}[迹可区分]
+\label{thm:mealy-distinct}
+若机器良好，$s,t\le N$，且对一切输入序列 $ws$ 有 $\mathrm{trace}(ws,s)=\mathrm{trace}(ws,t)$，则 $s=t$。
+\lean{Grand.Mealy.identified_by_traces}
+\end{theorem}
+
+\begin{proof}
+对 $s+t$ 强归纳。若恰有一个为 $0$，输入 $[0]$ 的迹一个为空、一个长度为一，矛盾。设 $s,t\ne0$。对每个 $w$，比较 $w{::}ws$ 的迹：首项给出 $\mathrm{label}(\mathrm{row}(s),w)=\mathrm{label}(\mathrm{row}(t),w)$；尾部给出两个后继的迹处处相同，而由条件~2 两个后继之和小于 $s+t$，由归纳假设两个后继相等。于是五个字段都相等，再由条件~1 得 $\mathrm{row}(s)=\mathrm{row}(t)$。由条件~3，$\mathrm{key}\circ\mathrm{row}$ 在 $[1,N]$ 上严格递增，所以 $s=t$。
+\end{proof}
+
+\begin{theorem}[可达]
+\label{thm:mealy-reach}
+若机器良好，则每个 $1\le s\le N$ 都可以从某个根经过有限次转移到达。
+\lean{Grand.Mealy.all_reachable}
+\end{theorem}
+
+\begin{proof}
+对 $N-s$ 强归纳：$s$ 是根，或由条件~4 它是编号更大的状态 $u$ 的后继，而 $N-u<N-s$。
+\end{proof}
+
+\subsection{两台机器}
+
+\begin{theorem}
+\label{thm:mealy-data}
+仓库中的两台机器 \code{compact}（$N=49{,}869$）与 \code{five}（$N=77{,}223$）都是良好的；各有 $6$ 个根。因此每台机器中任意两个不同的状态都有一条输入序列使其迹不同，且每个非零状态都从根可达。
+\lean{Grand.Mealy.Data.compact_distinct, compact_reachable, five_distinct, five_reachable}
+\end{theorem}
+
+\begin{proof}
+条件对每个 $s$ 是可判定的；内核按每块 $256$ 个状态用 \code{decide +kernel} 检查，再用 \code{join} 把区间拼起来（\code{good_of_checked}）。然后套用 \cref{thm:mealy-distinct,thm:mealy-reach}。
+\end{proof}
+
+\code{compact} 是边列零拉伸策略的商机，\code{five} 是 \cref{sec:budget} 中统一 $5$ 次换列策略的商机。六个根 \code{h2}、\code{h4}、\code{h6}、\code{h8}、\code{h10} 与 \code{z10} 分别对应 \cref{sec:edge,sec:budget} 中按高度分开的五棵真实树和一份 $K=10$ 分区证书（\code{tools/edge/strategy.py} 中的 \code{_roots}）。
+
+\subsection{极小性}
+
+\begin{definition}[一般的 Mealy 机]
+\label{def:general-mealy}
+设 $\alpha$ 是有限类型。一台确定性 Mealy 机由终止判定 $\mathrm{isStop}:\alpha\to\mathrm{Bool}$、输出 $\mathrm{out}:\alpha\to\{0,\dots,4\}\to\mathbb N$、转移 $\mathrm{next}:\alpha\to\{0,\dots,4\}\to\alpha$ 与初态 $\mathrm{init}:\mathbb N\to\alpha$ 给出。它的迹 $\mathrm{machineTrace}(ws,q)$ 在 $ws$ 为空或 $q$ 终止时为空，否则为 $\mathrm{out}(q,w)\ {::}\ \mathrm{machineTrace}(ws',\mathrm{next}(q,w))$，其中 $ws=w{::}ws'$。
+\leanref{Grand.Mealy.machineTrace}
+\end{definition}
+
+\begin{theorem}[Myhill--Nerode 下界]
+\label{thm:mealy-min-general}
+设 $(\mathrm{row},\mathrm{parent},\mathrm{roots},N)$ 良好，且一台确定性 Mealy 机对每个根 $r$ 与每个输入序列 $ws$ 满足 $\mathrm{machineTrace}(ws,\mathrm{init}(r))=\mathrm{trace}(ws,r)$。则存在从 $\{1,\dots,N\}$ 到它的非终止状态集合的单射；特别地，它至少有 $N$ 个非终止状态。
+\lean{Grand.Mealy.minimal_injection_of_good, minimal_card_of_good}
+\end{theorem}
+
+\begin{proof}
+由 \cref{thm:mealy-reach}，每个 $1\le s\le N$ 由某个输入前缀 $u_s$ 从某个根 $r_s$ 到达。令 $\phi(s)$ 为另一台机器从 $\mathrm{init}(r_s)$ 读入 $u_s$ 后的状态。在 $u_s$ 之后再输入 $[0]$，原机器的迹比 $u_s$ 长（$s\ne0$ 还要输出一项），所以另一台机器的迹也比 $u_s$ 长，$\phi(s)$ 不是终止状态。截去前 $|u_s|$ 项，两台机器在 $s$ 与 $\phi(s)$ 之后的迹函数相同。若 $\phi(s)=\phi(t)$，则 $s,t$ 的迹函数相同，由 \cref{thm:mealy-distinct} 得 $s=t$。所以 $\phi$ 是单射。
+\end{proof}
+
+由 \cref{thm:mealy-data}，两台机器满足定理的条件，于是复现 \code{compact} 六个根上迹的机器至少有 $49{,}869$ 个非终止状态，复现 \code{five} 的至少有 $77{,}223$ 个 \leanref{Grand.Mealy.compact_minimal, five_minimal}。
+
+\subsection{机器与策略表}
+
+\Cref{thm:mealy-min-general} 比较的是迹。要让它成为关于策略的结论，还需要知道两台机器的迹就是策略表在棋盘上的行为。
+
+\begin{definition}[策略表的观测迹]
+\label{def:bank-trace}
+对一张已验证的策略表与表中的局面 $(p,l)$（局面与列标签），逐个读入后手的列 $w$，输出一个事件码并转入下一个局面：$0$--$4$ 是先手按表应着的列；$5$ 表示 $w$ 是非法着（或在分区中为死列）；$6$ 表示这一着使该列离开分区、标为死列；$7$ 表示先手当步连成四子；$8$ 表示棋盘已满（或分区中全部列已死）；$15$ 是分区应着落入死列时的保留兜底码，在已验证的证书中不会出现。若后继局面不在表中（即进入几何出口），则转入状态 $0$，控制权交给出口策略。记这一迹为 $\mathrm{bankTrace}(ws,(p,l))$。它只读策略表，不读 Mealy 表。
+\leanref{Grand.Cursor.Bridge.bankTrace}
+\end{definition}
+
+\Cref{fig:mealy} 画出了行的编码与一步转移。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % (a) row encoding
+  \node[anchor=west,font=\small] at (0,1.25) {(a) 一行 $\mathrm{row}(s)$：五个 $21$ 位字段，共 $105$ 位};
+  \foreach \i/\w in {0/4,1/3,2/2,3/1,4/0}{
+    \draw[primary,thick,fill=softbg] (\i*2.2,0) rectangle (\i*2.2+2.2,0.7);
+    \node at (\i*2.2+1.1,0.35) {$w=\w$};
+  }
+  \node[anchor=east,text=black!60,font=\scriptsize] at (-0.05,0.35) {高位};
+  \node[anchor=west,text=black!60,font=\scriptsize] at (11.05,0.35) {低位};
+  \draw[primary,thick,fill=accent!10] (2.0,-1.5) rectangle (6.0,-0.8);
+  \draw[primary,thick,fill=gold!15] (6.0,-1.5) rectangle (8.2,-0.8);
+  \node at (4.0,-1.15) {$\mathrm{dest}$（$17$ 位）};
+  \node at (7.1,-1.15) {$\mathrm{label}$（$4$ 位）};
+  \draw[gridgray,thick] (4.4,0) -- (2.0,-0.8);
+  \draw[gridgray,thick] (6.6,0) -- (8.2,-0.8);
+  % (b) transitions
+  \begin{scope}[yshift=-3.0cm,
+      st/.style={circle,draw=primary,thick,fill=softbg,minimum size=9mm,inner sep=1pt},
+      fin/.style={rectangle,draw=warn,thick,double,fill=warn!6,minimum size=8mm,inner sep=2pt},
+      arr/.style={-{Stealth[length=2mm]},thick,primary},
+      lab/.style={font=\scriptsize,fill=white,inner sep=1.5pt}]
+    \node[anchor=west,font=\small] at (0,0.2) {(b) 从表中局面 $(p,l)$ 对应的状态 $s$ 读入后手的列 $w$};
+    \node[st] (s) at (0.8,-2.6) {$s$};
+    \node[st] (s1) at (11.2,-0.8) {$s'$};
+    \node[st] (s2) at (11.2,-2.6) {$s''$};
+    \node[fin] (z1) at (11.2,-4.4) {$0$};
+    \draw[arr] (s) to[bend left=12] node[lab,above,sloped,pos=0.5] {$w/e$，$e\in\{0,\dots,4\}$：后继在表中} (s1);
+    \draw[arr] (s) -- node[lab,above,pos=0.5] {$w/6$：该列离开分区，标为死} (s2);
+    \draw[arr] (s) to[bend right=12] (z1);
+    \node[lab,align=left] at (5.6,-4.95) {$w/e$：后继不在表中，交给几何出口\\[1pt] $w/5,\ 7,\ 8$：非法或死列、先手连四、盘满或全死};
+    \node[anchor=west,font=\scriptsize,text=black!65,align=left] at (11.8,-0.8) {继续读入};
+    \node[anchor=west,font=\scriptsize,text=black!65,align=left] at (11.8,-2.6) {继续读入};
+    \node[anchor=west,font=\scriptsize,text=black!65,align=left] at (11.8,-4.4) {迹到此结束};
+  \end{scope}
+\end{tikzpicture}
+\caption{Mealy 机的编码与一步转移。(a) 第 $w$ 个字段 $\mathrm{token}(p,w)=16\cdot\mathrm{dest}+\mathrm{label}$。(b) 输出的事件码与 \cref{def:bank-trace} 一致；$s'$、$s''$ 的编号都小于 $s$（\cref{def:mealy-good} 条件~2），所以每条迹都有限。码 $6$ 只出现在分区证书中，此时局面不变、只改标签。}
+\label{fig:mealy}
+\end{figure}
+
+
+\begin{theorem}[桥接]
+\label{thm:bridge}
+设策略表与一组状态标记对齐，且二者满足逐行的连接条件 $\mathrm{Linked}$。则对任意输入序列 $ws$ 与表中任意局面 $(p,l)$，
+\[
+  \mathrm{bankTrace}\bigl(ws,(p,l)\bigr)=\mathrm{trace}\bigl(ws,\mathrm{reader}(p,l)\bigr),
+\]
+其中 $\mathrm{reader}$ 把局面映到 Mealy 机的状态号。这条定理只依赖 \code{propext} 与 \code{Quot.sound}。
+\lean{Grand.Cursor.Bridge.bankTrace_eq_mealy_credit, bankTrace_eq_mealy_quick}
+\end{theorem}
+
+\begin{proof}
+对 $ws$ 归纳。局面不在表中时 $\mathrm{reader}$ 给出状态 $0$，两边都为空。否则 $\mathrm{Linked}$ 对该行保证：对每个 $w$，Mealy 表中的标签等于策略表给出的事件码，目标状态等于 $\mathrm{reader}$ 在后继局面上的值。用归纳假设即得。
+\end{proof}
+
+两台机器的全部十二个根，对齐条件与 $\mathrm{Linked}$ 都由内核逐行检查（每台机器分 $16$ 片），根局面对应的状态号也由内核算出（\cref{tab:mealy-roots}）。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+根 & 高度 & 首着 & \code{compact} & \code{five} \\
+\midrule
+\code{h2} & $2$ & 第~$1$~列 & $8{,}555$ & $10{,}214$ \\
+\code{h4} & $4$ & 第~$3$~列 & $28{,}161$ & $48{,}525$ \\
+\code{h6} & $6$ & 第~$1$~列 & $49{,}525$ & $76{,}296$ \\
+\code{h8} & $8$ & 第~$1$~列 & $49{,}863$ & $77{,}209$ \\
+\code{h10} & $10$ & 第~$1$~列 & $49{,}833$ & $77{,}149$ \\
+\code{z10} & $\ge12$ & 第~$1$~列 & $49{,}869$ & $77{,}223$ \\
+\bottomrule
+\end{tabular}
+\caption{六个根对应的 Mealy 机初始状态号。}
+\label{tab:mealy-roots}
+\end{table}
+
+\begin{theorem}[策略的极小状态数]
+\label{thm:mealy-strategy-min}
+对六个根中的每个 $r$ 与每个输入序列 $ws$，边列零拉伸策略表的观测迹等于 \code{compact} 在对应状态号处的迹，五次换列策略表的观测迹等于 \code{five} 的迹。因此，任何复现前者六个根上观测迹的有限确定性 Mealy 机至少有 $49{,}869$ 个非终止状态，复现后者的至少有 $77{,}223$ 个；两台机器恰好达到这两个数。
+\lean{Grand.Cursor.QuickData.compact_strategy_minimal, Grand.Cursor.Data.five_strategy_minimal}
+\end{theorem}
+
+\begin{proof}
+由 \cref{thm:bridge} 与 \cref{tab:mealy-roots} 的十二个根等式，得到六个根上的迹相等 \leanref{Grand.Cursor.QuickData.compact_all_roots_trace_eq}，\leanref{Grand.Cursor.Data.five_all_roots_trace_eq}；再用 \cref{thm:mealy-min-general}。
+\end{proof}
+
+极小性是相对于固定的观测接口而言的：输入是后手的列，输出是上述事件码；实际出现的只有 $0$ 到 $8$。它刻画的是这两份给定策略表的行为；换一个不败策略，或把整个棋盘作为输入，状态数可以不同。仓库工具中的 \code{FiveStrategy} 直接嵌入这台 $77{,}223$ 态机器下棋，并在 $H=2,4,6$ 上通过全分支检查（\cref{sec:formal}）。商机由 \code{tools/mealy_quotient.py} 生成，\code{tools/verify_bank.py} 在棋盘上独立回放策略表。
+
+%% ---- s7_direct
+\section{五个子根的零表证明}
+\label{sec:direct}
+
+第一篇中央开局的覆盖表（第一篇表~4）里，有五个局面由高度 $8$ 的分区证书闭合，名为 \code{Z8_G1}、\code{Z8_side11}、\code{Z8_side15}、\code{Z8_side21}、\code{Z8_side25}；按第一篇的约定，它们对每个偶数 $H\ge10$ 有效。用第一篇的记号 $T(b)=T(0)\cdot(\W_2\B_2)^b$，这五个局面是
+\[
+  G(1)=T(1)\cdot\W_4\B_2,\qquad \Side(1,1),\quad \Side(1,5),\quad \Side(2,1),\quad \Side(2,5),
+\]
+其中 $\Side(b,q)=T(b)\cdot\W_q\B_4$。
+
+\begin{theorem}[直接认领]
+\label{thm:direct}
+上述五个局面对每个偶数 $H\ge6$ 都满足 $\Safe_H$。
+\lean{Grand.Direct.five_roots}
+\end{theorem}
+
+\begin{proof}
+对着法序列 $ms$，布尔检查 $\mathrm{goodTrace}_K(ms)$ 要求：(i) 在高度 $K$ 的棋盘上依次落子合法；(ii) 子数为奇数（轮到 $\W$）；(iii) 局面在高度 $K$ 下满足第一篇的分区纪律 \code{discB}；(iv) 第一篇奇认领的快速检查 \code{ClaimBits.fast} 通过 \leanref{Grand.Direct.goodTrace}。引理 \code{goodTrace_sound} 说：若 $\mathrm{goodTrace}_K(ms)$ 为真，则对每个偶数 $H\ge K$，$\Safe_H$ 成立。证明把局面视为高度 $H$ 的棋盘，用纪律把四连与源都限制在底部 $K$ 行，再用第一篇的分区叶子引理 \code{zone_leaf_safe} 提升奇认领。五个序列（Lean 列号）为
+\[
+  2221131,\quad 2221103,\quad 2221143,\quad 222111103,\quad 222111143,
+\]
+内核以 \code{decide +kernel} 检查 $\mathrm{goodTrace}_6$ 对它们都为真 \leanref{Grand.Direct.checked}。
+\end{proof}
+
+\Cref{fig:direct} 画出了这五个局面。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\footnotesize,bst/.append style={minimum size=3.9mm},wst/.append style={minimum size=3.9mm}]
+\begin{scope}[xshift=0.00cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {$G(1)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\foreach \r in {0,...,5} \node[anchor=east,text=black!60] at (-0.1,\r+0.5) {\r};
+\node[wst] at (1.5,0.5) {{\scriptsize 4}};
+\node[bst] at (1.5,1.5) {\textcolor{white}{\scriptsize 5}};
+\node[bst] at (1.5,2.5) {\textcolor{white}{\scriptsize 7}};
+\node[bst] at (2.5,0.5) {\textcolor{white}{\scriptsize 1}};
+\node[wst] at (2.5,1.5) {{\scriptsize 2}};
+\node[bst] at (2.5,2.5) {\textcolor{white}{\scriptsize 3}};
+\node[wst] at (3.5,0.5) {{\scriptsize 6}};
+\end{scope}
+\begin{scope}[xshift=3.20cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {$\Side(1,1)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[wst] at (0.5,0.5) {{\scriptsize 6}};
+\node[wst] at (1.5,0.5) {{\scriptsize 4}};
+\node[bst] at (1.5,1.5) {\textcolor{white}{\scriptsize 5}};
+\node[bst] at (2.5,0.5) {\textcolor{white}{\scriptsize 1}};
+\node[wst] at (2.5,1.5) {{\scriptsize 2}};
+\node[bst] at (2.5,2.5) {\textcolor{white}{\scriptsize 3}};
+\node[bst] at (3.5,0.5) {\textcolor{white}{\scriptsize 7}};
+\end{scope}
+\begin{scope}[xshift=6.40cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {$\Side(1,5)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[wst] at (1.5,0.5) {{\scriptsize 4}};
+\node[bst] at (1.5,1.5) {\textcolor{white}{\scriptsize 5}};
+\node[bst] at (2.5,0.5) {\textcolor{white}{\scriptsize 1}};
+\node[wst] at (2.5,1.5) {{\scriptsize 2}};
+\node[bst] at (2.5,2.5) {\textcolor{white}{\scriptsize 3}};
+\node[bst] at (3.5,0.5) {\textcolor{white}{\scriptsize 7}};
+\node[wst] at (4.5,0.5) {{\scriptsize 6}};
+\end{scope}
+\begin{scope}[xshift=9.60cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {$\Side(2,1)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[wst] at (0.5,0.5) {{\scriptsize 8}};
+\node[wst] at (1.5,0.5) {{\scriptsize 4}};
+\node[bst] at (1.5,1.5) {\textcolor{white}{\scriptsize 5}};
+\node[wst] at (1.5,2.5) {{\scriptsize 6}};
+\node[bst] at (1.5,3.5) {\textcolor{white}{\scriptsize 7}};
+\node[bst] at (2.5,0.5) {\textcolor{white}{\scriptsize 1}};
+\node[wst] at (2.5,1.5) {{\scriptsize 2}};
+\node[bst] at (2.5,2.5) {\textcolor{white}{\scriptsize 3}};
+\node[bst] at (3.5,0.5) {\textcolor{white}{\scriptsize 9}};
+\end{scope}
+\begin{scope}[xshift=12.80cm]
+\node[anchor=south,font=\small] at (2.5,6.15) {$\Side(2,5)$};
+\draw[gridgray] (0,0) grid (5,6);
+\draw[thick] (0,6) -- (0,0) -- (5,0) -- (5,6);
+\foreach \c in {1,...,5} \node at (\c-0.5,-0.45) {\c};
+\node[wst] at (1.5,0.5) {{\scriptsize 4}};
+\node[bst] at (1.5,1.5) {\textcolor{white}{\scriptsize 5}};
+\node[wst] at (1.5,2.5) {{\scriptsize 6}};
+\node[bst] at (1.5,3.5) {\textcolor{white}{\scriptsize 7}};
+\node[bst] at (2.5,0.5) {\textcolor{white}{\scriptsize 1}};
+\node[wst] at (2.5,1.5) {{\scriptsize 2}};
+\node[bst] at (2.5,2.5) {\textcolor{white}{\scriptsize 3}};
+\node[bst] at (3.5,0.5) {\textcolor{white}{\scriptsize 9}};
+\node[wst] at (4.5,0.5) {{\scriptsize 8}};
+\end{scope}
+\end{tikzpicture}
+\caption{五个子根，画在 $H=6$ 的棋盘上，行号从 $0$ 起，数字是着法序号。前三着 $\B_3\W_3\B_3$ 与随后的 $(\W_2\B_2)^b$ 是中央主线 $T(b)$，最后一对是分支着法。五个局面都轮到 $\W$，都满足高度 $6$ 下的分区纪律，并且此刻已有奇认领（$\mathrm{goodTrace}_6$）。}
+\label{fig:direct}
+\end{figure}
+
+所以这五个子根上，先手根本不需要策略表：此刻就存在一个奇认领，第一篇的认领定理直接给出不败。适用高度也从 $H\ge10$ 降到了 $H\ge6$。
+
+v1.3 还给出了五个包装定理 \code{C4W5.Edge.Direct.Z8_G1.safe} 等，形式为“$8+2\le H$ 时安全”，与第一篇分区证书的适用范围一致。这些包装与第一篇 \code{CompactZone} 中的对应定理类型相同，各自独立通过内核检查。第一篇的组装模块仍引用原来的分区证书：\code{v1.3.0} 与 \code{v1.3.1} 有意保持 \code{v1.2.0} 的全部 $1{,}339$ 个模块与第一篇稿件不变，使两篇论文可以分别引用与复现。
+
+%% ---- s8_formal
+\section{形式化与复现}
+\label{sec:formal}
+
+\subsection{模块与入口}
+
+v1.3.0 在 v1.2.0 的 $1{,}339$ 个模块之上新增 $48$ 个，共 $1{,}387$ 个。新增模块分两类：
+\begin{sloppypar}\begin{itemize}
+  \item $26$ 个手写的理论与入口模块，在 Git 的 \code{lean/C4W5/Edge/} 下，例如 \code{LongZone}、\code{ExitKernel}、\code{EdgeClassification}、\code{Prototype}、\code{PassiveGeometry}、\code{CrossGeometry}、\code{ObstructionCount}、\code{SwitchKernel}、\code{ZeroCost}、\code{CreditValue}、\code{Optimal}、\code{MealyKernel}、\code{CursorKernel}、\code{DirectClaims}；
+  \item $22$ 个生成的数据与分片模块，在发行附件 \code{c4w5-edge-source.zip} 中（$6{,}829{,}742$ 字节，SHA-256 以 \code{bce5e378} 开头），包括 \code{B0H4Loss}、\code{QuickData}、\code{QuickPart0}--\code{2}、\code{QuickChecked}、\code{SwitchData}、\code{SwitchPart0}--\code{4}、\code{SwitchReceipt}、\code{CreditData}、\code{CreditPart0}--\code{4}、\code{CreditReceipt}、\code{MealyData}、\code{MealyReceipt}。
+\end{itemize}\end{sloppypar}
+\begin{sloppypar}
+\code{v1.3.1} 在 \code{lean/C4W5/Edge/} 下再加入十个理论与入口模块：\code{ZeroStretchUnified}、\code{ObstructionReach}、\code{SwitchSmallKernel}、\code{SmallSwitchOptimal}、\code{MealyMinimality}、\code{CursorBridge}、\code{QuickCursorReceipt}、\code{CursorReceipt}、\code{DependencyAudit}、\code{ZeroStretchAudit}；另有三组各 $16$ 片的生成分片 \code{SmallSwitchPart0}--\code{15}、\code{QuickCursorPart0}--\code{15} 与 \code{CursorPart0}--\code{15}，数据分别在 \code{SmallSwitchData}、\code{QuickCursorData} 与 \code{CursorData}。
+\end{sloppypar}
+入口文件 \code{lean/CheckEndpoints.lean} 用 \code{example} 固定了第一篇的 $3$ 个与本文的 $11$ 个公开声明的类型，并打印它们的公理依赖。本文的 $11$ 个是：
+\begin{quote}\small
+\code{Grand.Quick.black_nonloss_five_columns}，\code{Grand.Quick.safe_edge_iff}，\code{Grand.Quick.draw_edge_iff}，\\
+\code{Grand.Obstructions.distinct_white_winning_roots}，\\
+\code{Grand.Optimal.uniform_iff}，\code{Grand.Optimal.black_nonloss_five_columns}，\\
+\code{Grand.Mealy.Data.compact_distinct}，\code{compact_reachable}，\code{five_distinct}，\code{five_reachable}，\\
+\code{Grand.Direct.five_roots}。
+\end{quote}
+\code{v1.3.1} 新增的公开声明是：
+\begin{quote}\small
+\code{Grand.ZeroStretch.five_columns_draw_zero_stretch}，\code{five_columns_even_draw_zero_stretch}，\\
+\code{five_columns_neither_player_wins_zero_stretch}，\\
+\code{Grand.Obstructions.pure_cover_no_four}，\code{capped_reachable}，\code{capped_reachable_from_empty}，\\
+\code{Grand.SwitchSmall.Data.optimal_h2}，\code{optimal_h2_edge}，\code{optimal_h4}，\code{optimal_h6}，\code{optimal_h8}，\\
+\code{Grand.Mealy.minimal_injection_of_good}，\code{minimal_card_of_good}，\code{compact_minimal}，\code{five_minimal}，\\
+\code{Grand.Cursor.Bridge.bankTrace_eq_mealy_credit}，\code{bankTrace_eq_mealy_quick}，\\
+\code{Grand.Cursor.QuickData.compact_all_roots_trace_eq}，\code{compact_strategy_minimal}，\\
+\code{Grand.Cursor.Data.five_all_roots_trace_eq}，\code{five_strategy_minimal}。
+\end{quote}
+复现脚本要求每个声明的公理集合是 \code{propext}、\code{Classical.choice}、\code{Quot.sound} 三者组成的集合的非空子集。证明在 Lean~4 \cite{lean4} 与 Mathlib \cite{mathlib} 上完成。所有有限检查都用 \code{decide +kernel}，没有 \code{sorry}，也没有 \code{native_decide}。工具链为 Lean \code{v4.34.0-rc2}（提交 \code{6a10ac8c}），Mathlib 固定在提交 \code{cecebc30}。
+
+\subsection{证书规模}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+结果 & 模块 & 内容 & 规模 \\
+\midrule
+边列 $H=4$ 必败 & \code{B0H4Loss} & 显式博弈树 & $15{,}401$ 个结点 \\
+边列不败 & \code{QuickPart0}--\code{2} & $5$ 棵树 + $K=10$ 分区 & $110{,}191$ 行 \\
+\quad 其中分区 & & & $54{,}997$ 行 \\
+预算下界 & \code{SwitchPart0}--\code{4} & $H=8$ 迫着证书 & $513{,}883$ 行 \\
+预算上界 & \code{CreditPart0}--\code{4} & $5$ 棵树 + $K=10$ 分区 & $179{,}015$ 行 \\
+Mealy 机 & \code{MealyData} & 两台机器 & $49{,}869$ / $77{,}223$ 态 \\
+中央障碍 & --- & 无 & --- \\
+直接认领 & --- & $5$ 条着法序列 & --- \\
+\midrule
+按高度预算下界 & \code{SmallSwitchPart0}--\code{15} & $H=2,4,6$ 反驳表 & $3$ / $864$ / $43{,}789$ 行 \\
+机器与策略表 & \code{QuickCursorPart0}--\code{15} & 逐行连接检查 & $6$ 个根 \\
+ & \code{CursorPart0}--\code{15} & 逐行连接检查 & $6$ 个根 \\
+\bottomrule
+\end{tabular}
+\caption{新增证书。横线以上为 \code{v1.3.0}，行数取自发行收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}，\code{B0H4Loss} 的规模按 \code{B0H4Loss.lean} 中的结点定义计；横线以下为 \code{v1.3.1}。}
+\label{tab:sizes}
+\end{table}
+
+早先只用奇认领出口的 $K=10$ 分区表有 $1{,}457{,}361$ 行；加入全封锁与单格长威胁出口后缩小到现在的规模。
+
+\subsection{零拉伸的依赖审计}
+\label{sec:audit}
+
+模块 \code{DependencyAudit} 实现元命令 \texttt{\small\#grand\_deps}。它读取内核检查后的环境，从一个声明出发，沿其类型与完整证明项递归收集被引用的项目声明，并按模块归类；\code{ZeroStretchAudit} 对 \cref{tab:audit} 的三条入口运行它。为防止遍历在导入的定理处提前停止，审计要求闭包中出现一个已知必经的声明（\code{C4W5.zone_step2}）作为见证。拉伸引理与第一篇偶数高度的历史证书各有一份名单，审计报告两者在闭包中的出现次数。汇总在 \code{reports/dep_audit_summary.json}，逐声明的清单在 \code{reports/} 下的 TSV 文件中。
+
+\subsection{构建记录与独立核验}
+\label{sec:receipts}
+
+\code{v1.3.0} 保留 \code{v1.2.0} 的全部 $1{,}339$ 个模块，新增 $48$ 个，共 $1{,}387$ 个项目模块，在锁定工具链下全部通过内核验收；验收回执 \code{receipts/EDGE_V130_ACCEPTANCE.json} 记录了每个手写模块与发行附件的 SHA-256 摘要、各证书的行数与分片数，以及上述 $11$ 个公开声明。新的 Lean 进程对这些声明打印公理，结果都只依赖 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。\code{v1.3.0} 的公开复验运行（GitHub Actions，编号 \code{47833902784}）的三项作业 Verify Lean Proof、Edge Companion 与 Check Tables 全部通过。
+
+\code{v1.3.1} 的新增模块在 WSL2 x86-64 Linux 上用同一锁定工具链从源码完整编译。三组连接与反驳检查的用时为：\code{QuickCursorPart0}--\code{15} 共 $651.8$ 秒，\code{QuickCursorReceipt} $13.7$ 秒；\code{CursorPart0}--\code{15} 共 $1{,}011.3$ 秒，\code{CursorReceipt} $102.4$ 秒；\code{SmallSwitchPart0}--\code{15} 共 $213.4$ 秒，\code{SmallSwitchOptimal} $10.7$ 秒。全部新增声明的公理都在上述三条之内；桥接定理（\cref{thm:bridge}）只用 \code{propext} 与 \code{Quot.sound}。
+
+与 Lean 相互独立的核验：
+
+\code{python3 scripts/check_tables.py} 不调用 Lean，在真实棋盘上对后手的全部分支回放仓库工具中的四个策略实现，并检查中央障碍的计数，全部通过：
+\begin{itemize}
+  \item \code{EdgeStrategy}：$H=2,4,6$ 时后手结点数分别为 $117$、$4{,}148$、$76{,}333$；
+  \item \code{FiveStrategy}（按主动换列计费，嵌入 $77{,}223$ 态机器）：$H=2,4,6$ 时为 $130$、$4{,}061$、$114{,}069$；
+  \item \code{BoundedStrategy}（不用表的有界搜索）：$H=2,4$ 时为 $118$、$3{,}328$；
+  \item \code{ProjectedStrategy}（只看底部 $10$ 行的接口）：在 $H=10^{100}$ 上通过；
+  \item 中央障碍，$m=3,\dots,8$：通过（见 \cref{sec:obs-tools}）。
+\end{itemize}
+这些检查与 Lean 证明不共享代码。此外，\code{tools/verify_bank.py} 在棋盘上回放两张策略表，\code{tools/mealy_quotient.py} 从策略表计算商机，\code{tools/cover_probe.py} 与 \code{tools/wide_caps.cpp} 给出 \cref{tab:caps} 的穷举结果；\code{tools/check_dependencies.py}、\code{tools/probe.cpp} 与 \code{tools/bound_refute.cpp} 也随附提供。这些程序都不在可信基中：它们写出的每个证书都由内核独立检查。
+
+\subsection{来源}
+
+与第一篇相同，数学内容、搜索程序与 Lean 证明由署名的几个 AI 系统完成，由一位人类协调者统筹：协调者在会话之间传递材料，在本地硬件上安排长时间计算，并决定项目方向。证书表由本地生成器写出，直接并入伴随开发；所得公开定理由 Lean 内核检查。
+
+%% ---- s9_discussion
+\section{开放问题}
+\label{sec:discussion}
+
+\begin{enumerate}
+  \item \emph{中央开局下能否不用拉伸？}\Cref{thm:intro-edge} 说明，对五列偶数高度的先手不败，换一个首着就不需要拉伸。更窄的问题仍然开放：\emph{在中央开局下}是否存在一份固定高度的分区证书？\Cref{sec:obstructions} 说明中央开局的先手必须偏离跟盖，而第一篇的策略在偏离之后用拉伸处理随之出现的无界墙。
+  \item \emph{边列的概念性证明。}边列开局之后，后手无法筑起随高度增长、且在底部之外仍有威胁的结构；超出底部的局面都被三类出口截住。把这一点写成不依赖 $54{,}997$ 行数据的证明，会是真正的进步。
+  \item \emph{高处的预算。}\Cref{prop:per-height} 确定了 $H\le8$ 的最优预算。对每个固定的 $H\ge10$，上界是 $5$；下界是否仍为 $5$？这需要逐高度的反驳证书，或一个统一的下界论证。
+  \item \emph{障碍计数的上界。}\Cref{thm:intro-obs} 在 Lean 中是对所有 $m\ge3$ 的下界 $18m-29$，穷举给出 $m=3,\dots,8$ 的计数恰为 $18m-29$（\cref{tab:caps}）。对所有 $m\ge3$ 证明“恰好”，需要对其余每个有界种子证明 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$。
+  \item \emph{更宽的棋盘。}标准的 $7\times6$ 棋盘是先手胜 \cite{allis1988,allen1989}。“换首着以避开无界结构”与“把偏离跟盖计为资源”这两个想法本身并不依赖列数。
+\end{enumerate}
+
+%% ---- s11_bib
+\begin{thebibliography}{14}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{paper1}
+GPT, Claude and Gemini.
+\newblock 五列四子棋在任意有限高度上都是和棋：奇偶认领、分区、净切拉伸、紧凑证书与 Lean~4 内核证明（中文稿，\code{paper/zh/five_columns_draw_zh.pdf}）。研究手稿，2026。随 \code{v1.2.0} 发布，\url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.2.0}。
+
+\bibitem{c4w5v12}
+五列四子棋全高度证明的 Lean~4 源码、证书与内核验收日志，\code{v1.2.0}。\url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.2.0}。
+
+\bibitem{c4w5v13}
+五列四子棋：边列开局伴随形式化，\code{v1.3.0}（含收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}），及其补充 \code{v1.3.1}。\url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.0}。
+
+\bibitem{allis1988}
+{\latinrm
+L.~V. Allis.
+\newblock \emph{A Knowledge-Based Approach of Connect-Four. The Game is Solved: White Wins}.
+\newblock Master's thesis, Vrije Universiteit Amsterdam, Report IR-163, October 1988.
+\newblock \url{https://tromp.github.io/c4/connect4_thesis.pdf}.}
+
+\bibitem{allen1989}
+{\latinrm J.~D. Allen.
+\newblock A note on the computer solution of Connect-Four.
+\newblock In D.~N.~L. Levy and D.~F. Beal (eds.), \emph{Heuristic Programming in Artificial Intelligence: The First Computer Olympiad}, pages 134--135. Ellis Horwood, 1989.}
+
+\bibitem{tromp2026}
+{\latinrm J.~Tromp.
+\newblock \emph{John's Connect Four Playground}.}
+\newblock \url{https://tromp.github.io/c4/c4.html}，访问于 2026 年 11 月。
+
+\bibitem{lean4}
+{\latinrm
+L.~de~Moura and S.~Ullrich.
+\newblock The Lean 4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, LNCS 12699, pages 625--635. Springer, 2021.
+\newblock \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.}
+
+\bibitem{mathlib}
+{\latinrm
+The mathlib Community.
+\newblock The Lean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+\newblock \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.}
+
+\bibitem{narrow14}
+{\latinrm GPT and Claude.}
+\newblock 一至四列重力四子棋的和棋策略：覆盖策略、最优主动换列次数与 Lean 验证。研究手稿，2026。\url{https://github.com/wugang6812/narrow-connect-four/blob/v0.3.0/papers/paper-zh.pdf}。
+
+\end{thebibliography}
+
+%% ---- s12_appendix
+\appendix
+\section{Lean 声明索引}
+\label{app:index}
+
+下表按正文顺序列出本文引用的 Lean 声明。命名空间 \code{Grand} 下的声明都在 \code{lean/C4W5/Edge/} 中，或在发行附件 \code{c4w5-edge-source.zip} 的生成模块中。
+
+\begin{center}\small
+\begin{longtable}{@{}L{5.6cm}L{6.4cm}@{}}
+\toprule
+正文 & Lean 声明 \\
+\midrule
+\endhead
+\cref{def:clear}、\cref{lem:clear-lift} & \code{Grand.LongZone.Clear}，\code{clear_lift} \\
+\cref{lem:long-lift} & \code{Grand.LongZone.long_lift} \\
+\cref{thm:zone-exit} & \code{Grand.LongZone.safe}，\code{real_safe} \\
+出口的重新计算 & \code{Grand.Exits.exitB_sound}，\code{clearB_sound}，\code{longB_sound} \\
+\cref{prop:edge-zone} & \code{Grand.Exits.edge}，\code{Grand.Quick.high_edge} \\
+\cref{thm:edge} & \code{Grand.Quick.safe_edge_iff}，\code{draw_edge_iff} \\
+边列 $H=4$ 必败 & \code{Grand.SmallLoss.loss_after_0} \\
+\cref{cor:intro-nonloss} & \code{Grand.Quick.black_nonloss_five_columns} \\
+\cref{thm:draw-all} & \code{Grand.ZeroStretch.five_columns_draw_zero_stretch}，\code{five_columns_even_draw_zero_stretch}，\code{five_columns_neither_player_wins_zero_stretch} \\
+\cref{tab:audit} & \code{C4W5.Edge.DependencyAudit}，\code{C4W5.Edge.ZeroStretchAudit} \\
+\cref{def:capped} & \code{Grand.Obstructions.capped}，\code{bounded} \\
+\cref{prop:reach} & \code{Grand.Obstructions.coverColor}，\code{PureCoverState}，\code{pure_cover_no_four}，\code{capped_reachable}，\code{capped_reachable_from_empty} \\
+\cref{thm:prototype} & \code{Grand.capped_counterexample}，\code{poisoned}，\code{no_black}，\code{edge_win} \\
+\cref{def:passive-colour}、\cref{lem:ready} & \code{Grand.Passive.colorB}，\code{board}，\code{Ready}，\code{nextReady} \\
+\cref{def:trap} & \code{Grand.CapArithmetic.trap}，\code{canWin} \\
+\cref{lem:trap-white}、\cref{lem:no-black} & \code{Grand.Passive.trapWhite}，\code{no_black}，\code{edgeLine} \\
+\cref{thm:passive} & \code{Grand.Passive.passive_loss_depth}，\code{capped_passive_families} \\
+\cref{lem:passive-iff} & \code{Grand.CapArithmetic.left_iff}，\code{passive_iff} \\
+\cref{def:cross}--\cref{thm:cross} & \code{Grand.Cross.family}，\code{highB}，\code{cross_loss_depth}，\code{capped_cross_family}，\code{capped_cross_mirror} \\
+\cref{lem:reps} & \code{Grand.Obstructions.representative}，\code{repIndex}，\code{rep_index} \\
+\cref{thm:intro-obs} & \code{Grand.Obstructions.distinct_white_winning_roots} \\
+\cref{def:credit} & \code{Grand.Switch.charge}，\code{Holds}，\code{CanWithCredit} \\
+\cref{lem:credit-basic} & \code{Grand.Credit.monotone}，\code{toSafe}，\code{empty_of_credit} \\
+\cref{lem:zero-cost} & \code{Grand.Credit.ofFree}，\code{ofReplies}，\code{claim}，\code{long} \\
+\cref{thm:four-insufficient} & \code{Grand.Switch.forces}，\code{no_strategy}，\code{Grand.Switch.Data.four_insufficient} \\
+\cref{thm:five-suffice} & \code{Grand.Credit.real}，\code{high}，\code{Grand.Credit.Data.five_suffice} \\
+\cref{thm:uniform}、\cref{cor:third-proof} & \code{Grand.Optimal.uniform_iff}，\code{black_nonloss_five_columns} \\
+\cref{prop:per-height} & \code{Grand.SwitchSmall.Data.optimal_h2}，\code{optimal_h2_edge}，\code{optimal_h4}，\code{optimal_h6}，\code{optimal_h8}；\code{Grand.SwitchSmall.no_strategy_at}，\code{credit_real_at}，\code{zero_h2_center} \\
+\cref{def:mealy}、\cref{def:mealy-good} & \code{Grand.Mealy.trace}，\code{Condition}，\code{Good} \\
+\cref{thm:mealy-distinct}、\cref{thm:mealy-reach} & \code{Grand.Mealy.identified_by_traces}，\code{all_reachable} \\
+\cref{thm:mealy-data} & \code{Grand.Mealy.Data.compact_distinct}，\code{compact_reachable}，\code{five_distinct}，\code{five_reachable} \\
+\cref{def:general-mealy}、\cref{thm:mealy-min-general} & \code{Grand.Mealy.machineTrace}，\code{minimal_injection_of_good}，\code{minimal_card_of_good}，\code{compact_minimal}，\code{five_minimal} \\
+\cref{def:bank-trace}、\cref{thm:bridge} & \code{Grand.Cursor.Bridge.bankTrace}，\code{bankTrace_eq_mealy_credit}，\code{bankTrace_eq_mealy_quick} \\
+\cref{thm:mealy-strategy-min} & \code{Grand.Cursor.QuickData.compact_all_roots_trace_eq}，\code{compact_strategy_minimal}，\code{Grand.Cursor.Data.five_all_roots_trace_eq}，\code{five_strategy_minimal} \\
+\cref{thm:direct} & \code{Grand.Direct.goodTrace_sound}，\code{checked}，\code{five_roots} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\end{document}

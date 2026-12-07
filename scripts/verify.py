@@ -28,6 +28,27 @@ ENDPOINTS = (
     "Grand.Mealy.Data.five_distinct",
     "Grand.Mealy.Data.five_reachable",
     "Grand.Direct.five_roots",
+    "Grand.ZeroStretch.five_columns_draw_zero_stretch",
+    "Grand.ZeroStretch.five_columns_even_draw_zero_stretch",
+    "Grand.ZeroStretch.five_columns_neither_player_wins_zero_stretch",
+    "Grand.Obstructions.pure_cover_no_four",
+    "Grand.Obstructions.capped_reachable",
+    "Grand.Obstructions.capped_reachable_from_empty",
+    "Grand.SwitchSmall.Data.optimal_h2",
+    "Grand.SwitchSmall.Data.optimal_h2_edge",
+    "Grand.SwitchSmall.Data.optimal_h4",
+    "Grand.SwitchSmall.Data.optimal_h6",
+    "Grand.SwitchSmall.Data.optimal_h8",
+    "Grand.Mealy.minimal_injection_of_good",
+    "Grand.Mealy.minimal_card_of_good",
+    "Grand.Mealy.compact_minimal",
+    "Grand.Mealy.five_minimal",
+    "Grand.Cursor.Bridge.bankTrace_eq_mealy_credit",
+    "Grand.Cursor.Bridge.bankTrace_eq_mealy_quick",
+    "Grand.Cursor.QuickData.compact_all_roots_trace_eq",
+    "Grand.Cursor.QuickData.compact_strategy_minimal",
+    "Grand.Cursor.Data.five_all_roots_trace_eq",
+    "Grand.Cursor.Data.five_strategy_minimal",
 )
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 MATHLIB = (
@@ -112,6 +133,11 @@ def build(args, files):
             "C4W5.Edge.ChargedZone", "C4W5.Edge.CreditExits", "C4W5.Edge.CreditValue",
             "C4W5.Edge.CreditRules", "C4W5.Edge.CreditKernel", "C4W5.Edge.Optimal",
             "C4W5.Edge.MealyKernel", "C4W5.Edge.CursorKernel", "C4W5.Edge.DirectClaims",
+            "C4W5.Edge.ZeroStretchUnified", "C4W5.Edge.ObstructionReach",
+            "C4W5.Edge.SwitchSmallKernel", "C4W5.Edge.SmallSwitchOptimal",
+            "C4W5.Edge.MealyMinimality", "C4W5.Edge.CursorBridge",
+            "C4W5.Edge.QuickCursorReceipt", "C4W5.Edge.CursorReceipt",
+            "C4W5.Edge.DependencyAudit", "C4W5.Edge.ZeroStretchAudit",
         )
         if (
             cached - graph.keys()

@@ -1,9 +1,9 @@
-# Reproducing version 1.3.0
+# Reproducing version 1.3.1
 
 Use Git, Python 3.11 or later, and the Lean toolchain selected by `lean/lean-toolchain`. The released toolchain is Lean 4.34.0-rc2, commit `6a10ac8c22beadecabdbb0919c2b50214762f91d`. Mathlib is pinned at `cecebc3014fd27da46b2899d7639ea643a444a51`. Run the following commands from the clone's root.
 
 ```sh
-git clone --branch v1.3.0 https://github.com/wugang6812/five-column-connect-four.git
+git clone --branch v1.3.1 https://github.com/wugang6812/five-column-connect-four.git
 cd five-column-connect-four
 python3 scripts/verify.py deps
 python3 scripts/verify.py quick --jobs 2
@@ -13,22 +13,22 @@ python3 scripts/verify.py quick --jobs 2
 
 | Command | Work done on your machine |
 | --- | --- |
-| `sources` | Download six source archives (`edge`, `finite`, `odd`, `sg3`, `sg5zero`, `sgzzero`). Verify all 1,387 Lean files against the per-module SHA-256 inventory. Requires only Python. |
-| `quick` | On x86-64 Linux, also verify and import 1,313 pinned Lean objects. Cold-build all 74 remaining modules from the released sources — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero`/`SGZZero` theory/entry modules, all 26 hand-written `C4W5.Edge` companion theory/entry modules (`EdgeClassification`, `ObstructionCount`, `Prototype`, `Optimal`, `MealyKernel`, `CursorKernel`, `DirectClaims`, etc.), the game rules, `Contracts`, `SG3LongPacked.Main`, the compact even-height proof, the odd-height assembly, the no-ceiling proof, and the unified theorem. |
-| `full` | Compile all 1,387 project modules in a fresh object directory from the verified sources. The external Lean distribution and locked Mathlib dependencies are shared with the quick replay. No project object is imported from the release cache. |
+| `sources` | Download seven source archives (`edge`, `edge_v131`, `finite`, `odd`, `sg3`, `sg5zero`, `sgzzero`). Verify all 1,448 Lean files against the per-module SHA-256 inventory. Requires only Python. |
+| `quick` | On x86-64 Linux, also verify and import 1,364 pinned Lean objects. Cold-build all 84 remaining modules from the released sources — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero`/`SGZZero` theory/entry modules, all 36 `C4W5.Edge` companion theory/entry modules (`EdgeClassification`, `ZeroStretchUnified`, `ObstructionCount`, `ObstructionReach`, `Prototype`, `Optimal`, `SwitchSmallKernel`, `SmallSwitchOptimal`, `MealyKernel`, `MealyMinimality`, `CursorKernel`, `CursorBridge`, `QuickCursorReceipt`, `CursorReceipt`, `DirectClaims`, `DependencyAudit`, `ZeroStretchAudit`, etc.), the game rules, `Contracts`, `SG3LongPacked.Main`, the compact even-height proof, the odd-height assembly, the no-ceiling proof, and the unified theorem. |
+| `full` | Compile all 1,448 project modules in a fresh object directory from the verified sources. The external Lean distribution and locked Mathlib dependencies are shared with the quick replay. No project object is imported from the release cache. |
 
-Both Lean modes end by starting another Lean process on `CheckEndpoints.lean`. It type-checks the exact mathematical statements and reports the transitive axiom dependencies of all 14 public declarations (3 Paper 1 unified draw declarations plus 11 `v1.3.0` companion declarations). The checker requires every axiom set to be a non-empty subset of `{propext, Classical.choice, Quot.sound}`. Source and binary hashes establish byte identity. The Lean runs establish the corresponding proof claims.
+Both Lean modes end by starting another Lean process on `CheckEndpoints.lean`. It type-checks the exact mathematical statements and reports the transitive axiom dependencies of all 35 public declarations (3 Paper 1 unified draw declarations, 11 `v1.3.0` companion declarations, and 21 `v1.3.1` declarations). The checker requires every axiom set to be a non-empty subset of `{propext, Classical.choice, Quot.sound}`. Source and binary hashes establish byte identity. The Lean runs establish the corresponding proof claims.
 
 For a cold project build use `python3 scripts/verify.py full --jobs 2` (or `--jobs 4` on machines with >=16 GB RAM). Each process uses the logical cores visible to it. Lower the process count to 1 if memory is tight. Each run writes its own build directory, logs, and a machine-readable `acceptance.json` under `.replay/`. That directory can be removed after saving any receipts you want to keep.
 
 ### Offline verification
 
-Prepare the pinned Lean toolchain and Mathlib packages once with `deps`. Download the six `c4w5-*-source.zip` files from the tagged Release. For quick replay also download `c4w5-linux-x86_64-replay-cache.zip`. Place the files in one directory and run:
+Prepare the pinned Lean toolchain and Mathlib packages once with `deps`. Download the seven `c4w5-*-source.zip` files from the tagged Release. For quick replay also download `c4w5-linux-x86_64-replay-cache.zip`. Place the files in one directory and run:
 
 ```sh
 python3 scripts/verify.py sources --assets /path/to/files
 python3 scripts/verify.py quick --assets /path/to/files
-# Or compile every project module using only the six source archives.
+# Or compile every project module using only the seven source archives.
 python3 scripts/verify.py full --assets /path/to/files
 ```
 
@@ -40,9 +40,9 @@ In `v1.2.0`, both remaining giant long-range tables from `v1.0.0`/`v1.1.0` (`SG5
 
 - Run `python3 scripts/check_tables.py` (no external archives needed) to independently verify full finite closure of `SG5Zero` and `SGZZero`, exhaustive real-board replays of `EdgeStrategy`/`FiveStrategy`/`BoundedStrategy`, high-board `ProjectedStrategy` at $H = 10^{100}$, and the exact $18m - 29$ centre-obstruction counts for $m = 3 \dots 8$.
 - Run `python3 tools/tables/sg5zero/export_lean_banks.py` and `python3 tools/tables/sgzzero/export_lean_banks.py` to deterministically regenerate all 149 `SG5Zero`/`SGZZero` Lean bank/shard/main files from pure Python.
-- Run `python3 scripts/pack_sources.py --out _build/source-archives` to recreate all six public Lean source archives bit-for-bit after materializing them.
+- Run `python3 scripts/pack_sources.py --out _build/source-archives` to recreate all seven public Lean source archives bit-for-bit after materializing them.
 
-Releases `v1.0.0`, `v1.1.0`, and `v1.2.0` remain preserved unchanged for citation of the earlier builds. Historical receipts are retained alongside [`receipts/STOP_ZERO_ACCEPTANCE.json`](../receipts/STOP_ZERO_ACCEPTANCE.json), [`receipts/SG5_SGZ_ZERO_ACCEPTANCE.json`](../receipts/SG5_SGZ_ZERO_ACCEPTANCE.json), and [`receipts/EDGE_V130_ACCEPTANCE.json`](../receipts/EDGE_V130_ACCEPTANCE.json). [Companion notes](edge-companion.md) · [Source inventory](../certificates/modules.json) · [Receipts](../receipts/) · [Tagged assets](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.0)
+Releases `v1.0.0`, `v1.1.0`, `v1.2.0`, and `v1.3.0` remain preserved unchanged for citation of the earlier builds. Historical receipts are retained alongside [`receipts/STOP_ZERO_ACCEPTANCE.json`](../receipts/STOP_ZERO_ACCEPTANCE.json), [`receipts/SG5_SGZ_ZERO_ACCEPTANCE.json`](../receipts/SG5_SGZ_ZERO_ACCEPTANCE.json), [`receipts/EDGE_V130_ACCEPTANCE.json`](../receipts/EDGE_V130_ACCEPTANCE.json), and [`receipts/EDGE_V131_ACCEPTANCE.json`](../receipts/EDGE_V131_ACCEPTANCE.json). [Companion notes](edge-companion.md) · [Source inventory](../certificates/modules.json) · [Receipts](../receipts/) · [Tagged assets](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.1)
 
 ### Solver and generator tools
 
@@ -53,10 +53,10 @@ g++ -std=c++17 -O2 tools/certgen.cpp -o /tmp/c4w5-certgen
 /tmp/c4w5-certgen 2 3 > /tmp/c4w5-h2.txt
 ```
 
-Independent C++ full-branch real-board replayers for `SG5Zero` and `SGZZero` are also shipped in `tools/tables/sg5zero/replay.cpp` (C++17) and `tools/tables/sgzzero/replay.cpp` (C++20 with `-fopenmp`). Checking the mathematical theorem uses only the published Lean sources and requires no search.
+Additional companion solvers (`tools/wide_caps.cpp`, `tools/probe.cpp`, `tools/bound_refute.cpp`, `tools/grand.cpp`, `tools/constrained_zone.cpp`) compile with `g++ -std=c++17 -O2 -pthread` (add `-fopenmp` for multithreaded OpenMP search), alongside companion Python scripts (`tools/verify_bank.py`, `tools/mealy_quotient.py`, `tools/cover_probe.py`, `tools/check_dependencies.py`) and exhaustive real-board centre-capped tables (`tools/exact_cap_tsvs/`). Independent C++ full-branch real-board replayers for `SG5Zero` and `SGZZero` are also shipped in `tools/tables/sg5zero/replay.cpp` (C++17) and `tools/tables/sgzzero/replay.cpp` (C++20 with `-fopenmp`). Checking the mathematical theorem uses only the published Lean sources and requires no search.
 
 ### Papers and subsequent releases
 
-The two LaTeX sources are standalone. For Ubuntu, install `texlive-latex-extra`, `texlive-xetex`, `texlive-lang-chinese`, `texlive-fonts-recommended`, `lmodern`, `fonts-noto-cjk` and `fonts-linuxlibertine`. Run `python3 scripts/build_paper.py --out _build/paper`. This makes three passes per language and checks for unresolved references and missing characters. PDF bytes can differ between TeX installations.
+All three LaTeX sources (`paper/en/five_columns_draw_en.tex`, `paper/zh/five_columns_draw_zh.tex`, and `paper/zh/five_columns_edge_zh.tex`) are standalone. For Ubuntu, install `texlive-latex-extra`, `texlive-xetex`, `texlive-lang-chinese`, `texlive-fonts-recommended`, `lmodern`, `fonts-noto-cjk` and `fonts-linuxlibertine`. Run `python3 scripts/build_paper.py --out _build/paper`. This makes three passes per manuscript and checks for unresolved references and missing characters. PDF bytes can differ between TeX installations.
 
-For a new proof release, regenerate the source and dependency inventories, archive hashes and cache bindings for the new tag. Replay the corresponding mathematical statements, publish the matching assets under the tag, and preserve the preceding releases for citation. The hosted workflow checks the proof and both manuscripts on pushes, pull requests and published releases. A DOI can be added to the citation metadata after archival deposit.
+For a new proof release, regenerate the source and dependency inventories, archive hashes and cache bindings for the new tag. Replay the corresponding mathematical statements, publish the matching assets under the tag, and preserve the preceding releases for citation. The hosted workflow checks the proof and all manuscripts on pushes, pull requests and published releases. A DOI can be added to the citation metadata after archival deposit.

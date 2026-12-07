@@ -1,5 +1,10 @@
 import C4W5.FiveColumnsUnified
 import C4W5.Edge.All
+import C4W5.Edge.ZeroStretchUnified
+import C4W5.Edge.ObstructionReach
+import C4W5.Edge.SmallSwitchOptimal
+import C4W5.Edge.QuickCursorReceipt
+import C4W5.Edge.CursorReceipt
 
 open Connect4.NarrowBoards
 
@@ -43,6 +48,126 @@ example : ∀ {H : Nat}, H % 2 = 0 → 6 ≤ H → ∀ i : Fin 5,
     C4W5.Safe H (C4W5.playList (emptyBoard 5) .black (Grand.Direct.roots i)) :=
   @Grand.Direct.five_roots
 
+-- v1.3.1 upgrades: zero-stretch unified draw, pure-cover reachability, per-height switch optima,
+-- formal Myhill-Nerode minimality, and end-to-end strategy-bank <-> Mealy simulation bridge
+example : ∀ {h : Nat}, 2 ≤ h → h % 2 = 0 → IsDraw h (emptyBoard 5) :=
+  @Grand.ZeroStretch.five_columns_even_draw_zero_stretch
+
+example : ∀ h : Nat, IsDraw h (emptyBoard 5) :=
+  Grand.ZeroStretch.five_columns_draw_zero_stretch
+
+example : ∀ h : Nat,
+    (¬ ∃ k, WinFor h Connect4.Player.black k (emptyBoard 5)) ∧
+    (¬ ∃ k, WinFor h Connect4.Player.white k (emptyBoard 5)) :=
+  Grand.ZeroStretch.five_columns_neither_player_wins_zero_stretch
+
+example : ∀ {m : Nat} {B : Board 5},
+    Grand.Obstructions.PureCoverState m B → ∀ p : Connect4.Player, ¬ HasFour (2 * m) B p :=
+  @Grand.Obstructions.pure_cover_no_four
+
+example : ∀ (m : Nat), 1 ≤ m → ∀ (s : Grand.Passive.Seed), Grand.Obstructions.bounded m s →
+    ∃ moves : List (Fin 5),
+      Grand.Obstructions.PureCoverPlay (2 * m) (play (emptyBoard 5) 2 .black) moves
+        (Grand.Obstructions.capped m s) :=
+  Grand.Obstructions.capped_reachable
+
+example : ∀ (m : Nat), 1 ≤ m → ∀ (s : Grand.Passive.Seed), Grand.Obstructions.bounded m s →
+    ∃ moves : List (Fin 5),
+      Grand.Obstructions.LegalPlay (2 * m) (emptyBoard 5) (2 :: moves) (Grand.Obstructions.capped m s) ∧
+      Valid (2 * m) (Grand.Obstructions.capped m s) ∧
+      toMove (Grand.Obstructions.capped m s) = .black ∧
+      ¬ HasFour (2 * m) (Grand.Obstructions.capped m s) .white ∧
+      ¬ HasFour (2 * m) (Grand.Obstructions.capped m s) .black :=
+  Grand.Obstructions.capped_reachable_from_empty
+
+example : ∀ b : Nat,
+    (∃ c : Fin 5, Grand.Switch.CanWithCredit 2 b (play (emptyBoard 5) c .black)) ↔ 0 ≤ b :=
+  Grand.SwitchSmall.Data.optimal_h2
+
+example : ∀ b : Nat,
+    Grand.Switch.CanWithCredit 2 b (play (emptyBoard 5) 0 .black) ↔ 1 ≤ b :=
+  Grand.SwitchSmall.Data.optimal_h2_edge
+
+example : ∀ b : Nat,
+    (∃ c : Fin 5, Grand.Switch.CanWithCredit 4 b (play (emptyBoard 5) c .black)) ↔ 2 ≤ b :=
+  Grand.SwitchSmall.Data.optimal_h4
+
+example : ∀ b : Nat,
+    (∃ c : Fin 5, Grand.Switch.CanWithCredit 6 b (play (emptyBoard 5) c .black)) ↔ 4 ≤ b :=
+  Grand.SwitchSmall.Data.optimal_h6
+
+example : ∀ b : Nat,
+    (∃ c : Fin 5, Grand.Switch.CanWithCredit 8 b (play (emptyBoard 5) c .black)) ↔ 5 ≤ b :=
+  Grand.SwitchSmall.Data.optimal_h8
+
+example : ∀ {row parent : Nat → Nat} {roots : List Nat} {N : Nat},
+    Grand.Mealy.Good row parent roots N →
+    ∀ {α : Type _} (isStop : α → Bool) (out : α → Fin 5 → Nat) (next : α → Fin 5 → α) (init : Nat → α),
+    (∀ r ∈ roots, ∀ ws, Grand.Mealy.machineTrace isStop out next ws (init r) = Grand.Mealy.trace row ws r) →
+    ∃ f : Fin N → {q : α // isStop q = false}, Function.Injective f :=
+  @Grand.Mealy.minimal_injection_of_good
+
+example : ∀ {row parent : Nat → Nat} {roots : List Nat} {N : Nat},
+    Grand.Mealy.Good row parent roots N →
+    ∀ {α : Type _} [Fintype α] (isStop : α → Bool) (out : α → Fin 5 → Nat) (next : α → Fin 5 → α) (init : Nat → α),
+    (∀ r ∈ roots, ∀ ws, Grand.Mealy.machineTrace isStop out next ws (init r) = Grand.Mealy.trace row ws r) →
+    N ≤ Fintype.card {q : α // isStop q = false} :=
+  @Grand.Mealy.minimal_card_of_good
+
+example : ∀ {α : Type _} [Fintype α]
+    (isStop : α → Bool) (out : α → Fin 5 → Nat) (next : α → Fin 5 → α) (init : Nat → α),
+    (∀ r ∈ Grand.Mealy.Data.compactRoots, ∀ ws,
+      Grand.Mealy.machineTrace isStop out next ws (init r) = Grand.Mealy.trace Grand.Mealy.Data.compactRow ws r) →
+    49869 ≤ Fintype.card {q : α // isStop q = false} :=
+  @Grand.Mealy.compact_minimal
+
+example : ∀ {α : Type _} [Fintype α]
+    (isStop : α → Bool) (out : α → Fin 5 → Nat) (next : α → Fin 5 → α) (init : Nat → α),
+    (∀ r ∈ Grand.Mealy.Data.fiveRoots, ∀ ws,
+      Grand.Mealy.machineTrace isStop out next ws (init r) = Grand.Mealy.trace Grand.Mealy.Data.fiveRow ws r) →
+    77223 ≤ Fintype.card {q : α // isStop q = false} :=
+  @Grand.Mealy.five_minimal
+
+example : ∀ {k width : Nat} {high : Bool} {bank : C4W5.PackedBank.Bank} {marks : Grand.Cursor.Marks}
+    {row : Nat → Nat} {N : Nat},
+    Grand.Cursor.Bridge.alignedB bank marks = true →
+    Grand.Cursor.Linked k width high bank marks row N →
+    ∀ (ws : List (Fin 5)) (p : C4W5.Pos) (l : C4W5.Lab5),
+      Grand.Cursor.Bridge.bankTrace k width high true bank ws (p, l) =
+      Grand.Mealy.trace row ws (Grand.Cursor.reader k width bank marks p l) :=
+  @Grand.Cursor.Bridge.bankTrace_eq_mealy_credit
+
+example : ∀ {k width : Nat} {high : Bool} {bank : C4W5.PackedBank.Bank} {marks : Grand.Cursor.Marks}
+    {row : Nat → Nat} {N : Nat},
+    Grand.Cursor.Bridge.alignedB bank marks = true →
+    Grand.Cursor.Bridge.LinkedQuick k width high bank marks row N →
+    ∀ (ws : List (Fin 5)) (p : C4W5.Pos) (l : C4W5.Lab5),
+      Grand.Cursor.Bridge.bankTrace k width high false bank ws (p, l) =
+      Grand.Mealy.trace row ws (Grand.Cursor.Bridge.readerQuick k width bank marks p l) :=
+  @Grand.Cursor.Bridge.bankTrace_eq_mealy_quick
+
+example : ∀ r ∈ Grand.Mealy.Data.compactRoots, ∀ ws,
+    Grand.Cursor.QuickData.compactBankTrace r ws = Grand.Mealy.trace Grand.Mealy.Data.compactRow ws r :=
+  Grand.Cursor.QuickData.compact_all_roots_trace_eq
+
+example : ∀ {α : Type _} [Fintype α]
+    (isStop : α → Bool) (out : α → Fin 5 → Nat) (next : α → Fin 5 → α) (init : Nat → α),
+    (∀ r ∈ Grand.Mealy.Data.compactRoots, ∀ ws,
+      Grand.Mealy.machineTrace isStop out next ws (init r) = Grand.Cursor.QuickData.compactBankTrace r ws) →
+    49869 ≤ Fintype.card {q : α // isStop q = false} :=
+  @Grand.Cursor.QuickData.compact_strategy_minimal
+
+example : ∀ r ∈ Grand.Mealy.Data.fiveRoots, ∀ ws,
+    Grand.Cursor.Data.fiveBankTrace r ws = Grand.Mealy.trace Grand.Mealy.Data.fiveRow ws r :=
+  Grand.Cursor.Data.five_all_roots_trace_eq
+
+example : ∀ {α : Type _} [Fintype α]
+    (isStop : α → Bool) (out : α → Fin 5 → Nat) (next : α → Fin 5 → α) (init : Nat → α),
+    (∀ r ∈ Grand.Mealy.Data.fiveRoots, ∀ ws,
+      Grand.Mealy.machineTrace isStop out next ws (init r) = Grand.Cursor.Data.fiveBankTrace r ws) →
+    77223 ≤ Fintype.card {q : α // isStop q = false} :=
+  @Grand.Cursor.Data.five_strategy_minimal
+
 #print axioms C4W5.five_columns_even_draw
 #print axioms C4W5.five_columns_draw
 #print axioms C4W5.five_columns_neither_player_wins
@@ -57,3 +182,24 @@ example : ∀ {H : Nat}, H % 2 = 0 → 6 ≤ H → ∀ i : Fin 5,
 #print axioms Grand.Mealy.Data.five_distinct
 #print axioms Grand.Mealy.Data.five_reachable
 #print axioms Grand.Direct.five_roots
+#print axioms Grand.ZeroStretch.five_columns_draw_zero_stretch
+#print axioms Grand.ZeroStretch.five_columns_even_draw_zero_stretch
+#print axioms Grand.ZeroStretch.five_columns_neither_player_wins_zero_stretch
+#print axioms Grand.Obstructions.pure_cover_no_four
+#print axioms Grand.Obstructions.capped_reachable
+#print axioms Grand.Obstructions.capped_reachable_from_empty
+#print axioms Grand.SwitchSmall.Data.optimal_h2
+#print axioms Grand.SwitchSmall.Data.optimal_h2_edge
+#print axioms Grand.SwitchSmall.Data.optimal_h4
+#print axioms Grand.SwitchSmall.Data.optimal_h6
+#print axioms Grand.SwitchSmall.Data.optimal_h8
+#print axioms Grand.Mealy.minimal_injection_of_good
+#print axioms Grand.Mealy.minimal_card_of_good
+#print axioms Grand.Mealy.compact_minimal
+#print axioms Grand.Mealy.five_minimal
+#print axioms Grand.Cursor.Bridge.bankTrace_eq_mealy_credit
+#print axioms Grand.Cursor.Bridge.bankTrace_eq_mealy_quick
+#print axioms Grand.Cursor.QuickData.compact_all_roots_trace_eq
+#print axioms Grand.Cursor.QuickData.compact_strategy_minimal
+#print axioms Grand.Cursor.Data.five_all_roots_trace_eq
+#print axioms Grand.Cursor.Data.five_strategy_minimal

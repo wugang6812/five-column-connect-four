@@ -2461,9 +2461,119 @@
  "C4W5.Edge.CrossTransitions": [
   "C4W5.Edge.CrossGeometry"
  ],
+ "C4W5.Edge.CursorBridge": [
+  "C4W5.Edge.CursorKernel",
+  "C4W5.Edge.MealyMinimality"
+ ],
+ "C4W5.Edge.CursorData": [
+  "C4W5.Edge.CursorKernel",
+  "C4W5.Edge.MealyData"
+ ],
  "C4W5.Edge.CursorKernel": [
   "C4W5.Edge.MealyKernel",
   "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.CursorPart0": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart1": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart10": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart11": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart12": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart13": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart14": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart15": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart2": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart3": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart4": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart5": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart6": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart7": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart8": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorPart9": [
+  "C4W5.Edge.CursorData",
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.CursorReceipt": [
+  "C4W5.Edge.CursorPart0",
+  "C4W5.Edge.CursorPart1",
+  "C4W5.Edge.CursorPart2",
+  "C4W5.Edge.CursorPart3",
+  "C4W5.Edge.CursorPart4",
+  "C4W5.Edge.CursorPart5",
+  "C4W5.Edge.CursorPart6",
+  "C4W5.Edge.CursorPart7",
+  "C4W5.Edge.CursorPart8",
+  "C4W5.Edge.CursorPart9",
+  "C4W5.Edge.CursorPart10",
+  "C4W5.Edge.CursorPart11",
+  "C4W5.Edge.CursorPart12",
+  "C4W5.Edge.CursorPart13",
+  "C4W5.Edge.CursorPart14",
+  "C4W5.Edge.CursorPart15",
+  "C4W5.Edge.CursorBridge"
+ ],
+ "C4W5.Edge.DependencyAudit": [
+  "Lean"
  ],
  "C4W5.Edge.DirectClaims": [
   "C4W5.Theory.ZoneL",
@@ -2493,12 +2603,21 @@
  "C4W5.Edge.MealyKernel": [
   "C4W5.Edge.UnifiedKernel"
  ],
+ "C4W5.Edge.MealyMinimality": [
+  "C4W5.Edge.MealyReceipt",
+  "Mathlib.Data.Fintype.BigOperators",
+  "Mathlib.Tactic.Choose"
+ ],
  "C4W5.Edge.MealyReceipt": [
   "C4W5.Edge.MealyData"
  ],
  "C4W5.Edge.ObstructionCount": [
   "C4W5.Edge.PassiveReceipt",
   "C4W5.Edge.CrossReceipt"
+ ],
+ "C4W5.Edge.ObstructionReach": [
+  "C4W5.Edge.ObstructionCount",
+  "Mathlib.Tactic.FinCases"
  ],
  "C4W5.Edge.OpeningKernel": [
   "C4W5.Edge.UnifiedKernel",
@@ -2530,6 +2649,108 @@
   "C4W5.Edge.QuickPart1",
   "C4W5.Edge.QuickPart2"
  ],
+ "C4W5.Edge.QuickCursorData": [
+  "C4W5.Edge.CursorBridge",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart0": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart1": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart10": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart11": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart12": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart13": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart14": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart15": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart2": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart3": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart4": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart5": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart6": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart7": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart8": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorPart9": [
+  "C4W5.Edge.QuickCursorData",
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.QuickCursorReceipt": [
+  "C4W5.Edge.QuickCursorPart0",
+  "C4W5.Edge.QuickCursorPart1",
+  "C4W5.Edge.QuickCursorPart2",
+  "C4W5.Edge.QuickCursorPart3",
+  "C4W5.Edge.QuickCursorPart4",
+  "C4W5.Edge.QuickCursorPart5",
+  "C4W5.Edge.QuickCursorPart6",
+  "C4W5.Edge.QuickCursorPart7",
+  "C4W5.Edge.QuickCursorPart8",
+  "C4W5.Edge.QuickCursorPart9",
+  "C4W5.Edge.QuickCursorPart10",
+  "C4W5.Edge.QuickCursorPart11",
+  "C4W5.Edge.QuickCursorPart12",
+  "C4W5.Edge.QuickCursorPart13",
+  "C4W5.Edge.QuickCursorPart14",
+  "C4W5.Edge.QuickCursorPart15"
+ ],
  "C4W5.Edge.QuickData": [
   "C4W5.Edge.UnifiedKernel"
  ],
@@ -2544,6 +2765,93 @@
  "C4W5.Edge.QuickPart2": [
   "C4W5.Edge.QuickData",
   "C4W5.Edge.ExitKernel"
+ ],
+ "C4W5.Edge.SmallSwitchData": [
+  "C4W5.Edge.UnifiedKernel"
+ ],
+ "C4W5.Edge.SmallSwitchOptimal": [
+  "C4W5.Edge.SmallSwitchPart0",
+  "C4W5.Edge.SmallSwitchPart1",
+  "C4W5.Edge.SmallSwitchPart2",
+  "C4W5.Edge.SmallSwitchPart3",
+  "C4W5.Edge.SmallSwitchPart4",
+  "C4W5.Edge.SmallSwitchPart5",
+  "C4W5.Edge.SmallSwitchPart6",
+  "C4W5.Edge.SmallSwitchPart7",
+  "C4W5.Edge.SmallSwitchPart8",
+  "C4W5.Edge.SmallSwitchPart9",
+  "C4W5.Edge.SmallSwitchPart10",
+  "C4W5.Edge.SmallSwitchPart11",
+  "C4W5.Edge.SmallSwitchPart12",
+  "C4W5.Edge.SmallSwitchPart13",
+  "C4W5.Edge.SmallSwitchPart14",
+  "C4W5.Edge.SmallSwitchPart15",
+  "C4W5.Edge.CreditReceipt",
+  "C4W5.Edge.Optimal"
+ ],
+ "C4W5.Edge.SmallSwitchPart0": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart1": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart10": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart11": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart12": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart13": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart14": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart15": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart2": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart3": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart4": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart5": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart6": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart7": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart8": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
+ ],
+ "C4W5.Edge.SmallSwitchPart9": [
+  "C4W5.Edge.SwitchSmallKernel",
+  "C4W5.Edge.SmallSwitchData"
  ],
  "C4W5.Edge.SwitchData": [
   "C4W5.Edge.UnifiedKernel"
@@ -2578,6 +2886,10 @@
   "C4W5.Edge.SwitchPart3",
   "C4W5.Edge.SwitchPart4"
  ],
+ "C4W5.Edge.SwitchSmallKernel": [
+  "C4W5.Edge.CreditKernel",
+  "C4W5.Edge.CreditValue"
+ ],
  "C4W5.Edge.UnifiedKernel": [
   "C4W5.CompactZone.ClaimBank",
   "C4W5.Odd.RealGen"
@@ -2585,6 +2897,15 @@
  "C4W5.Edge.ZeroCost": [
   "C4W5.Edge.SwitchKernel",
   "C4W5.Edge.LongZone"
+ ],
+ "C4W5.Edge.ZeroStretchAudit": [
+  "C4W5.Edge.DependencyAudit",
+  "C4W5.Edge.ZeroStretchUnified"
+ ],
+ "C4W5.Edge.ZeroStretchUnified": [
+  "C4W5.Edge.QuickChecked",
+  "C4W5.Allis.Strategy",
+  "C4W5.Odd.Main"
  ],
  "C4W5.Even": [
   "C4W5.Compact.SmallComplete",

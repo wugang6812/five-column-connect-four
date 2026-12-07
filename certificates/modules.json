@@ -2351,8 +2351,88 @@
     "d0f433156531e74cba1d8029c80b29161ce12bc2361a9a4313355bed8eef2237",
     null
   ],
+  "C4W5/Edge/CursorBridge.lean": [
+    "2b099e3c8b8b84375c7c926a62f8d055229ac55c34d9d4e563d6a5cb1d226b7c",
+    null
+  ],
+  "C4W5/Edge/CursorData.lean": [
+    "84f41bacee1787678c13724b385fa358831c5bd8ec12a4f2925b01498f0fd866",
+    "edge_v131"
+  ],
   "C4W5/Edge/CursorKernel.lean": [
     "05f6d601048997e876b977301dd40243f44e2a601818cc5685e408b3bd432b6f",
+    null
+  ],
+  "C4W5/Edge/CursorPart0.lean": [
+    "7d9a8d13853f86465d2bc5dc8b00bd53f29b8f4e4e08fa906c25e712f286efb2",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart1.lean": [
+    "116a997d2f27843ef24a0398424400b964f1ff1384fd0e5905015745fa5f4277",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart10.lean": [
+    "0622c2ec72ae3afa1b62c4e6eff7213222c3be531582763ca3982f694d7752b0",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart11.lean": [
+    "d3160d71497e8a68a0dd654ad7285fb572ef00b1dd36d88493f5bc845887a61f",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart12.lean": [
+    "2b2ad7ebc3bcb909b2012430854858fcf380c4f1c3237f15f89088c54fb1e6a5",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart13.lean": [
+    "0ab76a6c9f6d1b25a6ec2ba07d23602434573864d48c577a271baafab7d6d100",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart14.lean": [
+    "0a1b143bac430eacb6dd9474bdba3dead9f963209ff902f009ea2f2aafa214e5",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart15.lean": [
+    "1ab50c13869c4e35d34b8e9495d10d489349ae55f447e886042d586976e6e1f7",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart2.lean": [
+    "d80b1044924c1e47e0fc4e2322ca5f37cc23f677b943bf090c343cf2d486c0f2",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart3.lean": [
+    "e1962b7bbb95a3c241223879de878f473cfc5b4a2a1567448ac79625a9768c3f",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart4.lean": [
+    "655aea04fd6d82dfa4957ae59edea53a851cdb216b1e69d9bc6611bb997af064",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart5.lean": [
+    "fdce7c94cba497b24275f789e679038e518ddcd248bbcb2295bbd2a70c9d9f6e",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart6.lean": [
+    "fe44a07c0697cf6596ed8d2276752961c93a10a2d8b316bb1a89518e9e6c5c30",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart7.lean": [
+    "3779b00e2c7fe4d7d71f6196f6d52cf8bec67b6acd3224080184f23a2a2f0fea",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart8.lean": [
+    "d9d58000863beaab89ebee328c41392dab28764db391d1ba2e2b32419f754a90",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorPart9.lean": [
+    "844c14f3f4be8751efc70d00d965d5ef4d7fc9e959da7095702c163ca8655fd5",
+    "edge_v131"
+  ],
+  "C4W5/Edge/CursorReceipt.lean": [
+    "9b4d59189384f4e311f92dcd49181fd17baefda1ecdcba02f75100bf928e89d7",
+    null
+  ],
+  "C4W5/Edge/DependencyAudit.lean": [
+    "94a8454629b2c6b0fee8e8731aa3a61887f7c45193b26e5dc56411873d25d297",
     null
   ],
   "C4W5/Edge/DirectClaims.lean": [
@@ -2383,12 +2463,20 @@
     "1a3a1a2aa3af9e7cada65e2fd00c87669152625eb0dda02a7ae7721c50abb9c3",
     null
   ],
+  "C4W5/Edge/MealyMinimality.lean": [
+    "a9c23d5daad954a20f54c5aa6a122b8cf4291bd45177062c44dcdb0d32258fb2",
+    null
+  ],
   "C4W5/Edge/MealyReceipt.lean": [
     "c350c6adaad9d4bb8ea8020edd2caec964d043387927f0707b32e28db5289b1c",
     "edge"
   ],
   "C4W5/Edge/ObstructionCount.lean": [
     "7cba3583e7bccdbcd208e24f0c434531fcb991ed0e54e0ebf26b1f4ac192254d",
+    null
+  ],
+  "C4W5/Edge/ObstructionReach.lean": [
+    "bf057b06e417ca019c7ecffc6557637aae0a4e033c021fa77dcdd5139062885c",
     null
   ],
   "C4W5/Edge/OpeningKernel.lean": [
@@ -2415,6 +2503,78 @@
     "deee30d83402972c8e06d6ff59c4037213be30a4d5a8ba590a77ac7ee9d64be7",
     "edge"
   ],
+  "C4W5/Edge/QuickCursorData.lean": [
+    "0d3587ded17a8eb5945b7a696567ea93cda759237e15a27dc9c24bce68d74522",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart0.lean": [
+    "2f5c6bf9126c0973698309e70ffd18dc95df01ed7824b664efa8f910bfe0a644",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart1.lean": [
+    "4e09c5c86ec7bac123278e9f8bd2e40edaa4635665f37ada34e9a1af3779a138",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart10.lean": [
+    "8bb5a49fbf0ca90f168b1547c80649905c5d75fe3eff211988697132752aec50",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart11.lean": [
+    "d5cc39ec91b528c69bd873e655592ef9f0dac4cab5fcd1b41479759f3298715f",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart12.lean": [
+    "cb30834143a183209c15d50f97fb8d0c00dfe596bb19d4b0f1b01ddafcf9c414",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart13.lean": [
+    "13b404fa7579b971a3ae437bbc57386710956e0d22be26e42cad4f2866365cb8",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart14.lean": [
+    "454b0d050a0ee8dc49293db887768b0fe612259a6046b9300b43b6607c0aa35e",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart15.lean": [
+    "fe7059690cf7b8a3c5ab27ecc92257624718e966b8154dde530859ff54426898",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart2.lean": [
+    "2dd61356bda53194c627cc5b12887c6dba8f0ee9ec59cda5b2ea757cbefaae6e",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart3.lean": [
+    "680a6231836e2af989cedc6faf87865629e2fb29c4dbc8ebbe60459a2b64eadb",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart4.lean": [
+    "0d3cddfa07bc8e93da6b7cc4489850568503ac3e752d656412f860c9184cd482",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart5.lean": [
+    "6b27cd8d3dd19d3a7a709982d5b45ff74027d71dd3aed8e500fd6f2a3a639603",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart6.lean": [
+    "7bf1bf885392e3c1b68b6d7cec6710300f56f27dae6d638c9189d52fa7533d8c",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart7.lean": [
+    "944f384bb30bcd2590d2533ae9127bbc4139949830f9bbd2e7ec7465f58061f5",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart8.lean": [
+    "e95123fdef101661e74e0ebf4d99983950384bc663979d06267b10dd66c664a2",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorPart9.lean": [
+    "30e49de4dc65f0bda5db260013e4cc72dd567083b4392e4ecc385f91a1f4fa8a",
+    "edge_v131"
+  ],
+  "C4W5/Edge/QuickCursorReceipt.lean": [
+    "6351b54339c04960f5d4c20c1e25c9a6d13847a09a3eb7dd739cf4bddf38b509",
+    null
+  ],
   "C4W5/Edge/QuickData.lean": [
     "5d82e38747e5e734df4b255df078bc40ab30043716c1be47c6023cdae1a62d19",
     "edge"
@@ -2430,6 +2590,78 @@
   "C4W5/Edge/QuickPart2.lean": [
     "a8703d2af79c7a4b47ea5dfac18a0c9ed7914d5ebdbb2b5d443e292a3d720572",
     "edge"
+  ],
+  "C4W5/Edge/SmallSwitchData.lean": [
+    "149c1614cc3edfc078c2c9628e0df0f23df954a4e1e6779e66a00fb0333754ca",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchOptimal.lean": [
+    "84dc26aa2a6356b69a346cb4feaf335044582ebbb8b129de5b63d0569dec7715",
+    null
+  ],
+  "C4W5/Edge/SmallSwitchPart0.lean": [
+    "16bdc0c647cc81f846f88356e63e0bca3a42479070ab94867d029e52d104402e",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart1.lean": [
+    "0579a41258d283333dea56140b52e8cd8c6e8dadb2b4a0b72d8fd305396b0f6e",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart10.lean": [
+    "5474e348557dcf0ffbeaa3b268630e007bf9792715f3a3e7ab379180c9925c91",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart11.lean": [
+    "200f28df6c94e2e2ceba2e9f4ea4f39dfa13d8436c7ba3075a98a18815ad34f1",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart12.lean": [
+    "fe05a857f689b2458d57b3296d3226f36dbcb5bb46a60c45a6edb7a8bf7636ef",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart13.lean": [
+    "f59b11d22eacb3c4bfad1717e54026b8f14b692ce7fdad9c3f24db11bf1b5c90",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart14.lean": [
+    "b3817bc933c50731e6d5e5df36559bd8d3b6f4e2ee2f2b2afed16fec32d031ec",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart15.lean": [
+    "c1b41f3f100a8149405b0c2a8ad5633b2f72195061e384fecabccef97d22aa36",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart2.lean": [
+    "9224821dcef33677cb8e219d3fc3c58a8e1d58e05374eb79c27eff700af9e04d",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart3.lean": [
+    "e4e84c39ae6ed7301b01561eb08b51e8e8c018d85b94c8859d7f3053489a8b50",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart4.lean": [
+    "e96b8e4633140ea174f8f3c23f510f884721d20902db580ef0b08a6eca54558d",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart5.lean": [
+    "46aa0a85fc238f5cb18682d8b68e64383f894a74c64e73d8bcefdb3a59a3f60f",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart6.lean": [
+    "4782f2c3e9707b01e9fe1629e22b3402e2f30809371dc9fad24a734915250e0c",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart7.lean": [
+    "9aec5d5ee7419f7889a6410a14d3faecc56d9860de1b6a0017de40f5cc2ac02d",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart8.lean": [
+    "cb84f47e7043b727294a8537818057480a9d9ae9222e9c7d0abf5c3521775391",
+    "edge_v131"
+  ],
+  "C4W5/Edge/SmallSwitchPart9.lean": [
+    "fb24f877a7ebe2eaa83d370a1fd37a887d99ce955af146a10d2f97d3906f1e9d",
+    "edge_v131"
   ],
   "C4W5/Edge/SwitchData.lean": [
     "ebf0accc6850f6f325182d36b6987b10c300659bb73719d2874ea1636722a6be",
@@ -2463,12 +2695,24 @@
     "8747dee16ca5c58d9589b79aa30dc8b73668895297d223d43bd31e76b20ef620",
     "edge"
   ],
+  "C4W5/Edge/SwitchSmallKernel.lean": [
+    "4cbab50c2df74fc5cc656005a61745dae18dadce985ba254190fe62ce35124dc",
+    null
+  ],
   "C4W5/Edge/UnifiedKernel.lean": [
     "f8dfb4f60f419a3b9a8a990c526da4cda3d0aae4f4c876de36eb01e4f2130622",
     null
   ],
   "C4W5/Edge/ZeroCost.lean": [
     "649c6cb6718506ae4b025dda3a6d1ce5bd2ed30f6fbb9eed14f152f4892ce2a7",
+    null
+  ],
+  "C4W5/Edge/ZeroStretchAudit.lean": [
+    "23bf4c70e2c4f9783ba48a64b1134a922b8735a42626b99b78a497b3a04d8770",
+    null
+  ],
+  "C4W5/Edge/ZeroStretchUnified.lean": [
+    "1c58db5e99d32f53d1e1abc5ab2b59bf41249d5f3f5a6e4e7589212155f06a44",
     null
   ],
   "C4W5/Even.lean": [
