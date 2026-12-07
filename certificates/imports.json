@@ -2387,6 +2387,205 @@
  "C4W5.CompactZone.Z8_side25.Data0": [
   "C4W5.CompactZone.PackedBank"
  ],
+ "C4W5.Edge.All": [
+  "C4W5.Edge.EdgeClassification",
+  "C4W5.Edge.ObstructionCount",
+  "C4W5.Edge.Prototype",
+  "C4W5.Edge.Optimal",
+  "C4W5.Edge.MealyReceipt",
+  "C4W5.Edge.CursorKernel",
+  "C4W5.Edge.DirectClaims"
+ ],
+ "C4W5.Edge.B0H4Loss": [
+  "C4W5.Edge.LossKernel",
+  "C4W5.Cert.Tree"
+ ],
+ "C4W5.Edge.CapArithmetic": [
+  "Lean.Elab.Tactic.Omega"
+ ],
+ "C4W5.Edge.ChargedZone": [
+  "C4W5.Edge.ZeroCost"
+ ],
+ "C4W5.Edge.CreditData": [
+  "C4W5.Edge.UnifiedKernel"
+ ],
+ "C4W5.Edge.CreditExits": [
+  "C4W5.Edge.ChargedZone"
+ ],
+ "C4W5.Edge.CreditKernel": [
+  "C4W5.Edge.CreditRules",
+  "C4W5.Edge.CreditExits"
+ ],
+ "C4W5.Edge.CreditPart0": [
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.CreditPart1": [
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.CreditPart2": [
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.CreditPart3": [
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.CreditPart4": [
+  "C4W5.Edge.CreditData",
+  "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.CreditReceipt": [
+  "C4W5.Edge.CreditPart0",
+  "C4W5.Edge.CreditPart1",
+  "C4W5.Edge.CreditPart2",
+  "C4W5.Edge.CreditPart3",
+  "C4W5.Edge.CreditPart4",
+  "C4W5.Edge.CreditKernel"
+ ],
+ "C4W5.Edge.CreditRules": [
+  "C4W5.Edge.ExitKernel",
+  "C4W5.Edge.SwitchKernel"
+ ],
+ "C4W5.Edge.CreditValue": [
+  "C4W5.Edge.ZeroCost"
+ ],
+ "C4W5.Edge.CrossGeometry": [
+  "C4W5.Edge.PassiveGeometry"
+ ],
+ "C4W5.Edge.CrossReceipt": [
+  "C4W5.Edge.CrossTransitions",
+  "C4W5.Base.Mirror"
+ ],
+ "C4W5.Edge.CrossTransitions": [
+  "C4W5.Edge.CrossGeometry"
+ ],
+ "C4W5.Edge.CursorKernel": [
+  "C4W5.Edge.MealyKernel",
+  "C4W5.Edge.CreditRules"
+ ],
+ "C4W5.Edge.DirectClaims": [
+  "C4W5.Theory.ZoneL",
+  "C4W5.Cert.ClaimBits",
+  "C4W5.Cert.ZoneC"
+ ],
+ "C4W5.Edge.EdgeClassification": [
+  "C4W5.Edge.QuickChecked",
+  "C4W5.Edge.B0H4Loss",
+  "C4W5.Edge.OpeningKernel"
+ ],
+ "C4W5.Edge.ExitKernel": [
+  "C4W5.Edge.LongZone"
+ ],
+ "C4W5.Edge.LongZone": [
+  "C4W5.Edge.UnifiedKernel",
+  "LongThreat",
+  "LongThreatBits"
+ ],
+ "C4W5.Edge.LossKernel": [
+  "C4W5.Cert.Real",
+  "C4W5.Cert.ZoneC"
+ ],
+ "C4W5.Edge.MealyData": [
+  "C4W5.Edge.MealyKernel"
+ ],
+ "C4W5.Edge.MealyKernel": [
+  "C4W5.Edge.UnifiedKernel"
+ ],
+ "C4W5.Edge.MealyReceipt": [
+  "C4W5.Edge.MealyData"
+ ],
+ "C4W5.Edge.ObstructionCount": [
+  "C4W5.Edge.PassiveReceipt",
+  "C4W5.Edge.CrossReceipt"
+ ],
+ "C4W5.Edge.OpeningKernel": [
+  "C4W5.Edge.UnifiedKernel",
+  "C4W5.Allis.Strategy"
+ ],
+ "C4W5.Edge.Optimal": [
+  "C4W5.Edge.CreditValue",
+  "C4W5.Edge.CreditReceipt",
+  "C4W5.Edge.SwitchReceipt"
+ ],
+ "C4W5.Edge.PassiveGeometry": [
+  "C4W5.Edge.CapArithmetic",
+  "experiments.NarrowBoards",
+  "Mathlib.Tactic.IntervalCases",
+  "Mathlib.Tactic.FinCases",
+  "Mathlib.Algebra.BigOperators.Fin"
+ ],
+ "C4W5.Edge.PassiveReceipt": [
+  "C4W5.Edge.PassiveGeometry"
+ ],
+ "C4W5.Edge.Prototype": [
+  "experiments.NarrowBoards",
+  "Mathlib.Tactic.IntervalCases",
+  "Mathlib.Tactic.FinCases",
+  "Mathlib.Algebra.BigOperators.Fin"
+ ],
+ "C4W5.Edge.QuickChecked": [
+  "C4W5.Edge.QuickPart0",
+  "C4W5.Edge.QuickPart1",
+  "C4W5.Edge.QuickPart2"
+ ],
+ "C4W5.Edge.QuickData": [
+  "C4W5.Edge.UnifiedKernel"
+ ],
+ "C4W5.Edge.QuickPart0": [
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.ExitKernel"
+ ],
+ "C4W5.Edge.QuickPart1": [
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.ExitKernel"
+ ],
+ "C4W5.Edge.QuickPart2": [
+  "C4W5.Edge.QuickData",
+  "C4W5.Edge.ExitKernel"
+ ],
+ "C4W5.Edge.SwitchData": [
+  "C4W5.Edge.UnifiedKernel"
+ ],
+ "C4W5.Edge.SwitchKernel": [
+  "C4W5.Edge.UnifiedKernel"
+ ],
+ "C4W5.Edge.SwitchPart0": [
+  "C4W5.Edge.SwitchKernel",
+  "C4W5.Edge.SwitchData"
+ ],
+ "C4W5.Edge.SwitchPart1": [
+  "C4W5.Edge.SwitchKernel",
+  "C4W5.Edge.SwitchData"
+ ],
+ "C4W5.Edge.SwitchPart2": [
+  "C4W5.Edge.SwitchKernel",
+  "C4W5.Edge.SwitchData"
+ ],
+ "C4W5.Edge.SwitchPart3": [
+  "C4W5.Edge.SwitchKernel",
+  "C4W5.Edge.SwitchData"
+ ],
+ "C4W5.Edge.SwitchPart4": [
+  "C4W5.Edge.SwitchKernel",
+  "C4W5.Edge.SwitchData"
+ ],
+ "C4W5.Edge.SwitchReceipt": [
+  "C4W5.Edge.SwitchPart0",
+  "C4W5.Edge.SwitchPart1",
+  "C4W5.Edge.SwitchPart2",
+  "C4W5.Edge.SwitchPart3",
+  "C4W5.Edge.SwitchPart4"
+ ],
+ "C4W5.Edge.UnifiedKernel": [
+  "C4W5.CompactZone.ClaimBank",
+  "C4W5.Odd.RealGen"
+ ],
+ "C4W5.Edge.ZeroCost": [
+  "C4W5.Edge.SwitchKernel",
+  "C4W5.Edge.LongZone"
+ ],
  "C4W5.Even": [
   "C4W5.Compact.SmallComplete",
   "C4W5.Compact.FiniteCandidate",

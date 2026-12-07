@@ -1,0 +1,185 @@
+{
+  "release": "v1.3.0",
+  "preserves_v120_modules": 1339,
+  "added_companion_modules": 48,
+  "total_project_modules": 1387,
+  "edge_companion": {
+    "theory_modules_in_git": {
+      "C4W5/Edge/All.lean": {
+        "sha256": "acb49fd01e1679ec069e8d5bb8d065a4fdd9582c406b04f45d48725239ac9bfb",
+        "bytes": 2050
+      },
+      "C4W5/Edge/CapArithmetic.lean": {
+        "sha256": "0fba6c544502cf633c159b2d1a9bfa19ab50ae277fd2e13e3cc1c99af34209f9",
+        "bytes": 1695
+      },
+      "C4W5/Edge/ChargedZone.lean": {
+        "sha256": "8ed807c3d3e243416e17a6c0cbc286f5e983a47c9137354b2fa4d3b9e6a79b99",
+        "bytes": 9139
+      },
+      "C4W5/Edge/CreditExits.lean": {
+        "sha256": "b36b98f650f503e0753f04eaf97e9315c3f3039481d113c5b8fe4af1d3661663",
+        "bytes": 4203
+      },
+      "C4W5/Edge/CreditKernel.lean": {
+        "sha256": "1bd3b4d6f575fb80ab50fb4cb9a63e579f0febc4e5cf2e193f19b68b3cfcb303",
+        "bytes": 10250
+      },
+      "C4W5/Edge/CreditRules.lean": {
+        "sha256": "ef860c8916bcb74dda47d4d3a8d866cbb097b4a7d622c47527ecb1379f8d6ca2",
+        "bytes": 2531
+      },
+      "C4W5/Edge/CreditValue.lean": {
+        "sha256": "df6da4d1cb74f7f4c5d4832a073ded7c451f30ea5a0e3403ee65729e978ece86",
+        "bytes": 2875
+      },
+      "C4W5/Edge/CrossGeometry.lean": {
+        "sha256": "d6e47a2d7a67aef7887bdda750265e02a32db5448c565c22bdbab7ab3fa2dd59",
+        "bytes": 6559
+      },
+      "C4W5/Edge/CrossReceipt.lean": {
+        "sha256": "79e46c5c0f4393f0fc574331e6305f49e9259148994990797f198b8530066f6b",
+        "bytes": 6895
+      },
+      "C4W5/Edge/CrossTransitions.lean": {
+        "sha256": "d0f433156531e74cba1d8029c80b29161ce12bc2361a9a4313355bed8eef2237",
+        "bytes": 8216
+      },
+      "C4W5/Edge/CursorKernel.lean": {
+        "sha256": "05f6d601048997e876b977301dd40243f44e2a601818cc5685e408b3bd432b6f",
+        "bytes": 4299
+      },
+      "C4W5/Edge/DirectClaims.lean": {
+        "sha256": "19972dd715369115f956bb63880be7cf937e4474719b27e6367759714f7603cd",
+        "bytes": 3050
+      },
+      "C4W5/Edge/EdgeClassification.lean": {
+        "sha256": "4d8fbc78f3bde69c5e54797763a1d7ed0ba12cb95e71032a2daf19925246c9ed",
+        "bytes": 722
+      },
+      "C4W5/Edge/ExitKernel.lean": {
+        "sha256": "05ce134ad65eca1f89be0f556e4ae4c2b8e651cf0952ad36d2dd2818206b8a2d",
+        "bytes": 7159
+      },
+      "C4W5/Edge/LongZone.lean": {
+        "sha256": "bc993b0a311ab5996b856174fad7a61c764af710bad84a9c109b4f9acba08bf8",
+        "bytes": 7973
+      },
+      "C4W5/Edge/LossKernel.lean": {
+        "sha256": "89cf39d141c36d9a64772c90b0e6f95ad5071063e3131a559739d62cbf831217",
+        "bytes": 2600
+      },
+      "C4W5/Edge/MealyKernel.lean": {
+        "sha256": "1a3a1a2aa3af9e7cada65e2fd00c87669152625eb0dda02a7ae7721c50abb9c3",
+        "bytes": 6600
+      },
+      "C4W5/Edge/ObstructionCount.lean": {
+        "sha256": "7cba3583e7bccdbcd208e24f0c434531fcb991ed0e54e0ebf26b1f4ac192254d",
+        "bytes": 5412
+      },
+      "C4W5/Edge/OpeningKernel.lean": {
+        "sha256": "a43a36a4f523ee21d4ab09f847fdd68ac812562457873a58e594f30e27cabe21",
+        "bytes": 2598
+      },
+      "C4W5/Edge/Optimal.lean": {
+        "sha256": "8ad7303d82a718cb0e4ab3451d87555d1e2ba97b38aeccd0d3b6d8f0d09e1e5b",
+        "bytes": 864
+      },
+      "C4W5/Edge/PassiveGeometry.lean": {
+        "sha256": "d0a0a3c07f0531f544508fee788893fc94b01e9e606ede0c629ae1efed2bb9b7",
+        "bytes": 4770
+      },
+      "C4W5/Edge/PassiveReceipt.lean": {
+        "sha256": "d4d63b4ce34497c2c86c3a04d40ccf62ded93bb672a0bc1b20e693cd58afe43f",
+        "bytes": 7828
+      },
+      "C4W5/Edge/Prototype.lean": {
+        "sha256": "827495cec7a281442125780b962fad6d169c305cedaf2ab85921d40ac6d73200",
+        "bytes": 9335
+      },
+      "C4W5/Edge/SwitchKernel.lean": {
+        "sha256": "c5a829838024bb4f36830c65cfb512110a659e4f91e5ff9e29b8ba80faa0ce0f",
+        "bytes": 7960
+      },
+      "C4W5/Edge/UnifiedKernel.lean": {
+        "sha256": "f8dfb4f60f419a3b9a8a990c526da4cda3d0aae4f4c876de36eb01e4f2130622",
+        "bytes": 4941
+      },
+      "C4W5/Edge/ZeroCost.lean": {
+        "sha256": "649c6cb6718506ae4b025dda3a6d1ce5bd2ed30f6fbb9eed14f152f4892ce2a7",
+        "bytes": 6354
+      }
+    },
+    "generated_archive": {
+      "name": "c4w5-edge-source.zip",
+      "size": 6829742,
+      "sha256": "bce5e378a622948f9906bb88232935d702cdee559155d8268b77007a3d8fbf0f",
+      "members": 22
+    },
+    "pillars": {
+      "zero_stretch_edge_proof": {
+        "rows_total": 110191,
+        "high_zone_k10_rows": 54997,
+        "shards": 3,
+        "endpoints": [
+          "Grand.Quick.black_nonloss_five_columns",
+          "Grand.Quick.safe_edge_iff",
+          "Grand.Quick.draw_edge_iff"
+        ]
+      },
+      "centre_opening_obstructions": {
+        "tables": 0,
+        "passive_family_count": "12*m - 15",
+        "cross_family_count": "6*m - 14",
+        "total_white_winning_roots_lower_bound": "18*m - 29 (for all m >= 3)",
+        "endpoints": [
+          "Grand.Obstructions.distinct_white_winning_roots"
+        ]
+      },
+      "optimal_uniform_active_switch_budget": {
+        "exact_optimum": 5,
+        "lower_bound_height": 8,
+        "lower_bound_rows": 513883,
+        "lower_bound_shards": 5,
+        "upper_bound_rows": 179015,
+        "upper_bound_shards": 5,
+        "endpoints": [
+          "Grand.Optimal.uniform_iff",
+          "Grand.Optimal.black_nonloss_five_columns"
+        ]
+      },
+      "minimal_mealy_quotients": {
+        "compact_states": 49869,
+        "five_switch_states": 77223,
+        "endpoints": [
+          "Grand.Mealy.Data.compact_distinct",
+          "Grand.Mealy.Data.compact_reachable",
+          "Grand.Mealy.Data.five_distinct",
+          "Grand.Mealy.Data.five_reachable"
+        ]
+      },
+      "direct_zone_root_claims": {
+        "tables": 0,
+        "roots": [
+          "Z8_G1",
+          "Z8_side11",
+          "Z8_side15",
+          "Z8_side21",
+          "Z8_side25"
+        ],
+        "valid_from_height": 6,
+        "endpoints": [
+          "Grand.Direct.five_roots"
+        ]
+      }
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "toolchain_commit": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification_method": "pure Lean 4 kernel decide +kernel (zero sorry, zero native_decide)"
+}

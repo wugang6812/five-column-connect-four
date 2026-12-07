@@ -1,6 +1,12 @@
 {
-  "release": "v1.2.0",
+  "release": "v1.3.0",
   "assets": {
+    "edge": {
+      "name": "c4w5-edge-source.zip",
+      "size": 6829742,
+      "sha256": "bce5e378a622948f9906bb88232935d702cdee559155d8268b77007a3d8fbf0f",
+      "members": 22
+    },
     "finite": {
       "name": "c4w5-finite-source.zip",
       "size": 6258741,

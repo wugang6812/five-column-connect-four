@@ -1,4 +1,4 @@
-"""Independently check the self-contained SG5Zero and SGZZero finite-closure strategies without invoking Lean."""
+"""Independently check the self-contained SG5Zero, SGZZero, and edge-opening strategies without invoking Lean."""
 import argparse
 import subprocess
 import sys
@@ -15,6 +15,7 @@ def main():
     commands = [
         ("SG5Zero (g5_tight / g5_mid)", [checks / "sg5zero" / "check.py"]),
         ("SGZZero (g5_wide)", [checks / "sgzzero" / "check.py"]),
+        ("Edge-opening strategies & centre obstructions (v1.3.0)", [ROOT / "tools" / "edge" / "check.py"]),
     ]
     for label, cmd in commands:
         print(f"=== Checking {label} ===", flush=True)

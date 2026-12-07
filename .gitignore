@@ -24,3 +24,15 @@ __pycache__/
 /lean/C4W5/Compact/SGZZero/Z[0-1]Bank.lean
 /lean/C4W5/Compact/SGZZero/Z[0-1]Main.lean
 /lean/C4W5/Compact/SGZZero/Z[0-1]S*.lean
+/lean/C4W5/Edge/QuickData.lean
+/lean/C4W5/Edge/QuickPart*.lean
+/lean/C4W5/Edge/QuickChecked.lean
+/lean/C4W5/Edge/B0H4Loss.lean
+/lean/C4W5/Edge/SwitchData.lean
+/lean/C4W5/Edge/SwitchPart*.lean
+/lean/C4W5/Edge/SwitchReceipt.lean
+/lean/C4W5/Edge/CreditData.lean
+/lean/C4W5/Edge/CreditPart*.lean
+/lean/C4W5/Edge/CreditReceipt.lean
+/lean/C4W5/Edge/MealyData.lean
+/lean/C4W5/Edge/MealyReceipt.lean

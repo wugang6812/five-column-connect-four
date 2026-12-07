@@ -2279,6 +2279,198 @@
     "409e9d273f6d51c17ca4598839df234872b2f3fa5a069b6bbf6d146c55f742e6",
     "finite"
   ],
+  "C4W5/Edge/All.lean": [
+    "acb49fd01e1679ec069e8d5bb8d065a4fdd9582c406b04f45d48725239ac9bfb",
+    null
+  ],
+  "C4W5/Edge/B0H4Loss.lean": [
+    "4d3b6e18ef5a4a06ca16fe03610ec5d2d61d1e5750bcacb90bc16569ef7a24a5",
+    "edge"
+  ],
+  "C4W5/Edge/CapArithmetic.lean": [
+    "0fba6c544502cf633c159b2d1a9bfa19ab50ae277fd2e13e3cc1c99af34209f9",
+    null
+  ],
+  "C4W5/Edge/ChargedZone.lean": [
+    "8ed807c3d3e243416e17a6c0cbc286f5e983a47c9137354b2fa4d3b9e6a79b99",
+    null
+  ],
+  "C4W5/Edge/CreditData.lean": [
+    "c131adb3ad93879cf9dfd18e90b44cd9f822c67cd0f4763f993bb17ae3ef9b7f",
+    "edge"
+  ],
+  "C4W5/Edge/CreditExits.lean": [
+    "b36b98f650f503e0753f04eaf97e9315c3f3039481d113c5b8fe4af1d3661663",
+    null
+  ],
+  "C4W5/Edge/CreditKernel.lean": [
+    "1bd3b4d6f575fb80ab50fb4cb9a63e579f0febc4e5cf2e193f19b68b3cfcb303",
+    null
+  ],
+  "C4W5/Edge/CreditPart0.lean": [
+    "c9a7b02c55fd392e9ee9c08f690ed5fb9e890ac4fb3c9045ffc7b25088354373",
+    "edge"
+  ],
+  "C4W5/Edge/CreditPart1.lean": [
+    "22cb05304fb46eea8f6caa4d1ccaa03babe0912d7cbf40a6dadf720cc71fef9f",
+    "edge"
+  ],
+  "C4W5/Edge/CreditPart2.lean": [
+    "2cc346af031b37b65630f6bfc6b8d2e6bf85186747cd7861a4e6b69095e1b36d",
+    "edge"
+  ],
+  "C4W5/Edge/CreditPart3.lean": [
+    "022c5a806f4286bfee5da20226de3aae830dd7ab9f2f438afa7b293159c4990f",
+    "edge"
+  ],
+  "C4W5/Edge/CreditPart4.lean": [
+    "d9008779dcb186abe307a2759844b971035615f4e11f33e230a9edf3892e248a",
+    "edge"
+  ],
+  "C4W5/Edge/CreditReceipt.lean": [
+    "900cd7d026bb3bdd59fd5fd1d5fa301a268da704b85d397db947b64569e04d0c",
+    "edge"
+  ],
+  "C4W5/Edge/CreditRules.lean": [
+    "ef860c8916bcb74dda47d4d3a8d866cbb097b4a7d622c47527ecb1379f8d6ca2",
+    null
+  ],
+  "C4W5/Edge/CreditValue.lean": [
+    "df6da4d1cb74f7f4c5d4832a073ded7c451f30ea5a0e3403ee65729e978ece86",
+    null
+  ],
+  "C4W5/Edge/CrossGeometry.lean": [
+    "d6e47a2d7a67aef7887bdda750265e02a32db5448c565c22bdbab7ab3fa2dd59",
+    null
+  ],
+  "C4W5/Edge/CrossReceipt.lean": [
+    "79e46c5c0f4393f0fc574331e6305f49e9259148994990797f198b8530066f6b",
+    null
+  ],
+  "C4W5/Edge/CrossTransitions.lean": [
+    "d0f433156531e74cba1d8029c80b29161ce12bc2361a9a4313355bed8eef2237",
+    null
+  ],
+  "C4W5/Edge/CursorKernel.lean": [
+    "05f6d601048997e876b977301dd40243f44e2a601818cc5685e408b3bd432b6f",
+    null
+  ],
+  "C4W5/Edge/DirectClaims.lean": [
+    "19972dd715369115f956bb63880be7cf937e4474719b27e6367759714f7603cd",
+    null
+  ],
+  "C4W5/Edge/EdgeClassification.lean": [
+    "4d8fbc78f3bde69c5e54797763a1d7ed0ba12cb95e71032a2daf19925246c9ed",
+    null
+  ],
+  "C4W5/Edge/ExitKernel.lean": [
+    "05ce134ad65eca1f89be0f556e4ae4c2b8e651cf0952ad36d2dd2818206b8a2d",
+    null
+  ],
+  "C4W5/Edge/LongZone.lean": [
+    "bc993b0a311ab5996b856174fad7a61c764af710bad84a9c109b4f9acba08bf8",
+    null
+  ],
+  "C4W5/Edge/LossKernel.lean": [
+    "89cf39d141c36d9a64772c90b0e6f95ad5071063e3131a559739d62cbf831217",
+    null
+  ],
+  "C4W5/Edge/MealyData.lean": [
+    "724309089214bbc660084ca44d98cbc007b705aa30a65903ad6344f68127ffac",
+    "edge"
+  ],
+  "C4W5/Edge/MealyKernel.lean": [
+    "1a3a1a2aa3af9e7cada65e2fd00c87669152625eb0dda02a7ae7721c50abb9c3",
+    null
+  ],
+  "C4W5/Edge/MealyReceipt.lean": [
+    "c350c6adaad9d4bb8ea8020edd2caec964d043387927f0707b32e28db5289b1c",
+    "edge"
+  ],
+  "C4W5/Edge/ObstructionCount.lean": [
+    "7cba3583e7bccdbcd208e24f0c434531fcb991ed0e54e0ebf26b1f4ac192254d",
+    null
+  ],
+  "C4W5/Edge/OpeningKernel.lean": [
+    "a43a36a4f523ee21d4ab09f847fdd68ac812562457873a58e594f30e27cabe21",
+    null
+  ],
+  "C4W5/Edge/Optimal.lean": [
+    "8ad7303d82a718cb0e4ab3451d87555d1e2ba97b38aeccd0d3b6d8f0d09e1e5b",
+    null
+  ],
+  "C4W5/Edge/PassiveGeometry.lean": [
+    "d0a0a3c07f0531f544508fee788893fc94b01e9e606ede0c629ae1efed2bb9b7",
+    null
+  ],
+  "C4W5/Edge/PassiveReceipt.lean": [
+    "d4d63b4ce34497c2c86c3a04d40ccf62ded93bb672a0bc1b20e693cd58afe43f",
+    null
+  ],
+  "C4W5/Edge/Prototype.lean": [
+    "827495cec7a281442125780b962fad6d169c305cedaf2ab85921d40ac6d73200",
+    null
+  ],
+  "C4W5/Edge/QuickChecked.lean": [
+    "deee30d83402972c8e06d6ff59c4037213be30a4d5a8ba590a77ac7ee9d64be7",
+    "edge"
+  ],
+  "C4W5/Edge/QuickData.lean": [
+    "5d82e38747e5e734df4b255df078bc40ab30043716c1be47c6023cdae1a62d19",
+    "edge"
+  ],
+  "C4W5/Edge/QuickPart0.lean": [
+    "9a99b699b5b787a91ef2b9c2910d5b3ac8a157f8502982ca46e784a1025a9beb",
+    "edge"
+  ],
+  "C4W5/Edge/QuickPart1.lean": [
+    "2ab23b204f6e3f282f0d7d422451d9d97183f6f7ba5dd25223cb1da13593f1a0",
+    "edge"
+  ],
+  "C4W5/Edge/QuickPart2.lean": [
+    "a8703d2af79c7a4b47ea5dfac18a0c9ed7914d5ebdbb2b5d443e292a3d720572",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchData.lean": [
+    "ebf0accc6850f6f325182d36b6987b10c300659bb73719d2874ea1636722a6be",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchKernel.lean": [
+    "c5a829838024bb4f36830c65cfb512110a659e4f91e5ff9e29b8ba80faa0ce0f",
+    null
+  ],
+  "C4W5/Edge/SwitchPart0.lean": [
+    "be3e74dc11d2c5b7b77b59f0852a00812ac9d1129c99cd4d9b265b31baa829c1",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchPart1.lean": [
+    "7c902e51bb7bfe568a4dcae64d3b9797b1270e8ca0d3a371b78e282243f2a070",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchPart2.lean": [
+    "b24af0e1f291c258b487adac5addc59e0c39d53380698380d8ef90a89f314d3d",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchPart3.lean": [
+    "5142f43731377b7a0337c8b4f40ad75feea83cb1ec8f1273f37619365100c33f",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchPart4.lean": [
+    "1b7b8346edd8ffce7b40d455e68c191dbdfdc2440ae3c2287aa70e20b74af8c0",
+    "edge"
+  ],
+  "C4W5/Edge/SwitchReceipt.lean": [
+    "8747dee16ca5c58d9589b79aa30dc8b73668895297d223d43bd31e76b20ef620",
+    "edge"
+  ],
+  "C4W5/Edge/UnifiedKernel.lean": [
+    "f8dfb4f60f419a3b9a8a990c526da4cda3d0aae4f4c876de36eb01e4f2130622",
+    null
+  ],
+  "C4W5/Edge/ZeroCost.lean": [
+    "649c6cb6718506ae4b025dda3a6d1ce5bd2ed30f6fbb9eed14f152f4892ce2a7",
+    null
+  ],
   "C4W5/Even.lean": [
     "e79e25129a40a8f1e0aa4cb1b3a081b4c903fe0c538cabfe718f0dd45d178f70",
     null

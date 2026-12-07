@@ -13,12 +13,28 @@ from pathlib import Path
 from artifacts import LEAN, ROOT, STATE, manifest, replay_cache, sources
 
 COMMIT = "6a10ac8c22beadecabdbb0919c2b50214762f91d"
-ENDPOINTS = ("five_columns_even_draw", "five_columns_draw", "five_columns_neither_player_wins")
+ENDPOINTS = (
+    "C4W5.five_columns_even_draw",
+    "C4W5.five_columns_draw",
+    "C4W5.five_columns_neither_player_wins",
+    "Grand.Quick.black_nonloss_five_columns",
+    "Grand.Quick.safe_edge_iff",
+    "Grand.Quick.draw_edge_iff",
+    "Grand.Obstructions.distinct_white_winning_roots",
+    "Grand.Optimal.uniform_iff",
+    "Grand.Optimal.black_nonloss_five_columns",
+    "Grand.Mealy.Data.compact_distinct",
+    "Grand.Mealy.Data.compact_reachable",
+    "Grand.Mealy.Data.five_distinct",
+    "Grand.Mealy.Data.five_reachable",
+    "Grand.Direct.five_roots",
+)
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 MATHLIB = (
     "Mathlib.Algebra.BigOperators.Fin", "Mathlib.Algebra.Order.BigOperators.Group.Finset",
     "Mathlib.Data.Fin.VecNotation", "Mathlib.Data.Fintype.BigOperators",
-    "Mathlib.Tactic.Choose", "Mathlib.Tactic.FinCases", "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Push",
+    "Mathlib.Tactic.Choose", "Mathlib.Tactic.FinCases", "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Push",
 )
 
 
@@ -46,12 +62,12 @@ def environment(obj):
 def axiom_check(output):
     reports = {}
     for name in ENDPOINTS:
-        pat = r"'C4W5\." + name + r"' depends on axioms:\s*\[([^\]]*)\]"
+        pat = r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]"
         matches = re.findall(pat, output)
         if len(matches) != 1:
             raise ValueError(f"Missing or repeated axiom report for {name}")
-        axioms = {s.strip() for s in matches[0].split(",")}
-        if axioms != AXIOMS:
+        axioms = {s.strip() for s in matches[0].split(",") if s.strip()}
+        if not axioms or not axioms.issubset(AXIOMS):
             raise ValueError(f"Unexpected axioms for {name}: {axioms}")
         reports[name] = sorted(axioms)
     return reports
@@ -86,6 +102,16 @@ def build(args, files):
             "C4W5.Compact.SGZZero.CfgSpecs", "C4W5.Compact.SGZZero.BoardBridge",
             "C4W5.Compact.SGZZero.Exits", "C4W5.Compact.SGZZero.Stops",
             "C4W5.Compact.SGZZero.Soundness",
+            "C4W5.Edge.All", "C4W5.Edge.UnifiedKernel", "C4W5.Edge.LongZone",
+            "C4W5.Edge.ExitKernel", "C4W5.Edge.OpeningKernel", "C4W5.Edge.LossKernel",
+            "C4W5.Edge.EdgeClassification", "C4W5.Edge.CapArithmetic",
+            "C4W5.Edge.PassiveGeometry", "C4W5.Edge.PassiveReceipt",
+            "C4W5.Edge.CrossGeometry", "C4W5.Edge.CrossTransitions",
+            "C4W5.Edge.CrossReceipt", "C4W5.Edge.ObstructionCount",
+            "C4W5.Edge.Prototype", "C4W5.Edge.SwitchKernel", "C4W5.Edge.ZeroCost",
+            "C4W5.Edge.ChargedZone", "C4W5.Edge.CreditExits", "C4W5.Edge.CreditValue",
+            "C4W5.Edge.CreditRules", "C4W5.Edge.CreditKernel", "C4W5.Edge.Optimal",
+            "C4W5.Edge.MealyKernel", "C4W5.Edge.CursorKernel", "C4W5.Edge.DirectClaims",
         )
         if (
             cached - graph.keys()

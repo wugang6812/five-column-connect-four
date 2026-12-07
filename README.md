@@ -2,7 +2,7 @@
 
 On an empty board with **five columns and any finite number of rows**, both players can prevent a loss. This includes height zero. Gravity makes every move fall to the lowest free cell in its column. Four consecutive stones of one colour win horizontally, vertically or diagonally.
 
-[English paper (PDF)](paper/en/five_columns_draw_en.pdf) · [中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.2.0 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.2.0)
+[English paper (PDF)](paper/en/five_columns_draw_en.pdf) · [中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.3.0 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.0) · [Edge-opening & obstruction companion notes](docs/edge-companion.md)
 
 ## The theorem
 
@@ -23,7 +23,21 @@ python3 scripts/verify.py deps
 python3 scripts/verify.py quick
 ```
 
-The quick replay verifies all 1,339 source hashes and 1,291 cached Linux objects, compiles all 48 core/theory modules fresh from source — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero` and `SGZZero` soundness/checker modules, the game rules, `SG3LongPacked.Main`, and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations (~2 min on 4 parallel jobs). The full replay compiles all 1,339 project modules from source with zero cache. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Hosted v1.2.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/47757590414)
+The quick replay verifies all 1,387 source hashes and 1,313 cached Linux objects, compiles all 74 core/theory modules fresh from source — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero` and `SGZZero` modules, all 26 hand-written `C4W5.Edge` companion theory modules (`EdgeClassification`, `ObstructionCount`, `Optimal`, `MealyKernel`, `DirectClaims`, etc.), the game rules, `SG3LongPacked.Main`, and the unified theorem — and checks the exact types and axiom dependencies of all 14 public declarations (3 Paper 1 finite-height endpoints + 11 `v1.3.0` companion endpoints). The full replay compiles all 1,387 project modules from source with zero cache. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Prior v1.2.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/47757590414)
+
+## Edge-opening zero-stretch proof, centre obstructions, and optimal 5-switch budget (`v1.3.0`)
+
+While preserving the entire `v1.2.0` centre-opening and stretching proof intact (`1,339` modules, unchanged Paper 1 manuscripts focused on the stretching pathway toward wider boards), release `v1.3.0` adds **48 kernel-verified companion modules** under [`lean/C4W5/Edge/`](lean/C4W5/Edge/) (`26` hand-written theory modules in Git + `22` generated data/shard modules in `c4w5-edge-source.zip`), forming the formal basis of a standalone companion paper:
+
+| Companion result | Entry module | Key Lean theorem(s) | Scope / size |
+| --- | --- | --- | --- |
+| **Zero-stretch edge-opening proof & exact `B0` classification** | [`C4W5.Edge.EdgeClassification`](lean/C4W5/Edge/EdgeClassification.lean) | `Grand.Quick.black_nonloss_five_columns`, `Grand.Quick.draw_edge_iff` | Single $K = 10$ zone (`54,997` rows; `110,191` rows across 6 roots, 3 shards), **zero stretching**; `IsDraw (2*m) (play (emptyBoard 5) 0 .black) ↔ m ≠ 2` |
+| **Infinite centre-opening obstruction families** | [`C4W5.Edge.ObstructionCount`](lean/C4W5/Edge/ObstructionCount.lean) | `Grand.Obstructions.distinct_white_winning_roots` | **0 tables**: $\forall m \ge 3$, at least $18m - 29$ distinct White-winning centre-capped roots ($12m - 15$ passive + $6m - 14$ single-cross-switch) |
+| **Exact optimal uniform active-switch budget** | [`C4W5.Edge.Optimal`](lean/C4W5/Edge/Optimal.lean) | `Grand.Optimal.uniform_iff` | `Uniform b ↔ 5 ≤ b` across all even heights ($H = 8$ all-openings 4-switch refutation + all-heights 5-switch proof) |
+| **Minimal Mealy quotient machines** | [`C4W5.Edge.MealyKernel`](lean/C4W5/Edge/MealyKernel.lean) | `compact_distinct`, `five_distinct` | Trace-distinguishability & reachability for `49,869`-state compact and `77,223`-state 5-switch machines |
+| **Zero-table direct root claims** | [`C4W5.Edge.DirectClaims`](lean/C4W5/Edge/DirectClaims.lean) | `Grand.Direct.five_roots` | Direct table-free claim proofs for 5 former `CompactZone` roots down to $H \ge 6$ |
+
+Self-contained pure-stdlib Python strategy implementations (`EdgeStrategy`, `FiveStrategy`, `BoundedStrategy`, `ProjectedStrategy`) and algebraic obstruction verifiers live under [`tools/edge/`](tools/edge/) and run automatically in `python3 scripts/check_tables.py`. [Companion technical notes](docs/edge-companion.md) · [v1.3.0 acceptance receipt](receipts/EDGE_V130_ACCEPTANCE.json)
 
 ## Compact unbounded proofs (`v1.2.0`)
 
