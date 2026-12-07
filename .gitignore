@@ -18,3 +18,9 @@ __pycache__/
 !/lean/*LongPacked/Main.lean
 !/lean/*LongPacked/Top.lean
 !/lean/*LongPacked/Layout.lean
+/lean/C4W5/Compact/SG5Zero/C[0-3]Bank.lean
+/lean/C4W5/Compact/SG5Zero/C[0-3]Main.lean
+/lean/C4W5/Compact/SG5Zero/C[0-3]S*.lean
+/lean/C4W5/Compact/SGZZero/Z[0-1]Bank.lean
+/lean/C4W5/Compact/SGZZero/Z[0-1]Main.lean
+/lean/C4W5/Compact/SGZZero/Z[0-1]S*.lean

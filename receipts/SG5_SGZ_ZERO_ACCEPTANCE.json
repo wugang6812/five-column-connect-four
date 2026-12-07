@@ -1,0 +1,129 @@
+{
+  "release": "v1.2.0",
+  "replaces": {
+    "SG5LongPacked": {
+      "retired_shards": 697,
+      "retired_strategy_rows": 802510,
+      "retired_terminal_witnesses": 220630,
+      "retired_source_zip_bytes": 20796132,
+      "retired_upstream_zip_bytes": 29561784
+    },
+    "SGZLongPacked": {
+      "retired_shards": 787,
+      "retired_strategy_rows": 905511,
+      "retired_terminal_witnesses": 272542,
+      "retired_source_zip_bytes": 24673681,
+      "retired_upstream_zip_bytes": 44436019
+    },
+    "retired_modules_total": 1829
+  },
+  "replacements": {
+    "SG5Zero": {
+      "theory_modules": {
+        "C4W5/Compact/SG5Zero.lean": {
+          "sha256": "7b3fa06ce26fc9861d51c909bec1b4e091ef21e7abb757aca890d17613ccd383",
+          "bytes": 2017
+        },
+        "C4W5/Compact/SG5Zero/BoardBridge.lean": {
+          "sha256": "05432e99c5d84cc9c294eb161a639a7eb0ecacdacc054c0330ad952e743b8600",
+          "bytes": 39797
+        },
+        "C4W5/Compact/SG5Zero/CfgSpecs.lean": {
+          "sha256": "9b9527d55a20c505df7f424557233a96aa560981ee474076270cc6dc1aeea879",
+          "bytes": 589
+        },
+        "C4W5/Compact/SG5Zero/Check.lean": {
+          "sha256": "5bae1c61795a7a0568785f77d6ec3852cc56efd18d2e7a718d30480b92e13278",
+          "bytes": 26187
+        },
+        "C4W5/Compact/SG5Zero/Exits.lean": {
+          "sha256": "c774f45ac668d662ad1d49d20bfcb625f412b23e3e338f5ef43095d964a0d9cc",
+          "bytes": 79258
+        },
+        "C4W5/Compact/SG5Zero/Geometry.lean": {
+          "sha256": "a2e2f23d4de5867bc95a06cb58290e476ec8e66bf59d3857f84ca31f95ea0868",
+          "bytes": 32199
+        },
+        "C4W5/Compact/SG5Zero/LongThreat.lean": {
+          "sha256": "62cd6c1ec739eb1abc4d1e6d2bf6f77f362c2a24dbc2d8f90b2ee2f0159f3206",
+          "bytes": 22725
+        },
+        "C4W5/Compact/SG5Zero/Soundness.lean": {
+          "sha256": "065b0ee4cb5121b498366ab846fe67470da0c68616ca45f2c0c34514e900acea",
+          "bytes": 95509
+        },
+        "C4W5/Compact/SG5Zero/Stops.lean": {
+          "sha256": "e6fd154d75ac8a7cde2f87e0608855fb06c99ba04ae82933077cc365602784bf",
+          "bytes": 79235
+        }
+      },
+      "generated_archive": {
+        "name": "c4w5-sg5zero-source.zip",
+        "size": 4031075,
+        "sha256": "517ccd638219b2f6d91355c0b127df915468f4e6d9a7dddf01519e82eb1d8297",
+        "members": 68
+      },
+      "shards": 60,
+      "projected_records": 112900,
+      "endpoints": {
+        "C4W5.Compact.SG5Zero.g5_tight": "∀ b : Nat, 5 ≤ b → C4W5.Safe (2 * b + 2) (C4W5.G b)",
+        "C4W5.Compact.SG5Zero.g5_mid": "∀ b : Nat, 5 ≤ b → C4W5.Safe (2 * b + 4) (C4W5.G b)"
+      }
+    },
+    "SGZZero": {
+      "theory_modules": {
+        "C4W5/Compact/SGZZero.lean": {
+          "sha256": "b1c3d684395735eb77f1c63937d04f0c234a25fd7927fe4c317fbadd206062ac",
+          "bytes": 1262
+        },
+        "C4W5/Compact/SGZZero/BoardBridge.lean": {
+          "sha256": "5e9a0e1a480933387ca0b77ca7a99214dcf1d050fde6f32f86884ba35e275b84",
+          "bytes": 41558
+        },
+        "C4W5/Compact/SGZZero/CfgSpecs.lean": {
+          "sha256": "235facf601eb738233d7b443df79fd2acf3c3916fbb8064e6628ac9b7be7cf56",
+          "bytes": 686
+        },
+        "C4W5/Compact/SGZZero/Check.lean": {
+          "sha256": "e0aad0a9349fde87bcbfcea92f65ada492c199ad72b6a14e2a670c837a9a7b7a",
+          "bytes": 28570
+        },
+        "C4W5/Compact/SGZZero/Exits.lean": {
+          "sha256": "2d356446edd821e93b9bfadbe577d8ed1c35ae7b10dc02b9866c58a2a6d2ee8c",
+          "bytes": 75025
+        },
+        "C4W5/Compact/SGZZero/Geometry.lean": {
+          "sha256": "e638a5c6eb8d85cb495d65f7efd9ff164692a15f3d7ca5462a9249bc5f4703f2",
+          "bytes": 34598
+        },
+        "C4W5/Compact/SGZZero/Soundness.lean": {
+          "sha256": "32ba3305aea920579a394eb4fbbde764078a7316a9f553ca8eaae2be17a94e50",
+          "bytes": 133792
+        },
+        "C4W5/Compact/SGZZero/Stops.lean": {
+          "sha256": "113126212fbcaaf42913ee4aa130bffe7d126c7746d2e7893dce066d705b9d50",
+          "bytes": 76034
+        }
+      },
+      "generated_archive": {
+        "name": "c4w5-sgzzero-source.zip",
+        "size": 5149724,
+        "sha256": "abb63c0a4f3cd559ad6d8527525b95c0ae00fcd3a9ad07af39682ca5e05449a7",
+        "members": 81
+      },
+      "shards": 77,
+      "projected_records": 144249,
+      "endpoints": {
+        "C4W5.Compact.SGZZero.g5_wide": "∀ m b : Nat, 5 ≤ b → b + 3 ≤ m → C4W5.Safe (2 * m) (C4W5.G b)"
+      }
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "toolchain_commit": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification_method": "pure Lean 4 kernel decide +kernel (zero sorry, zero native_decide)"
+}

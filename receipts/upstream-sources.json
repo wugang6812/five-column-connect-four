@@ -14,21 +14,6 @@
     "sha256": "0db0063dbd2e802e64bfd50c7a0783ac840c8015207ecfbae9df62b6a8ed52cf",
     "size": 13911649
   },
-  "sg5": {
-    "name": "C4W5_SG5_CapOnly_697K_Optimized_SOURCE_ONLY_20261121_v1.zip",
-    "sha256": "5318e4e43882151ba71cd38b2e7ad924a2af43606c73cdb2d45cc3b934517077",
-    "size": 29561784
-  },
-  "sgz5r": {
-    "name": "C4W5_SGZ5R_DirectCap_Wide905511_Full_SOURCE_ONLY_20261121_v1.zip",
-    "sha256": "c86372e41f6989ab57fd2faa9cedc33a2287e63f503327f220629b3cb67be5fb",
-    "size": 44436019
-  },
-  "sgz5r-support": {
-    "name": "C4W5_SGZ5R_CapTransfer_Direct_Kernel_Accepted_20261121_v1.zip",
-    "sha256": "01ddec2c2eb33039cdd0701196bf65228522fcbc9166d2e1161f494f2ced5c16",
-    "size": 1254304
-  },
   "stop-zero": {
     "name": "C4W5_STop_ZeroShard_Verified.zip",
     "sha256": "feda9078aa18678d2a934dc69af55cd12b0993a147c6812858ec648a3c8143ca",

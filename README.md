@@ -2,7 +2,7 @@
 
 On an empty board with **five columns and any finite number of rows**, both players can prevent a loss. This includes height zero. Gravity makes every move fall to the lowest free cell in its column. Four consecutive stones of one colour win horizontally, vertically or diagonally.
 
-[English paper (PDF)](paper/en/five_columns_draw_en.pdf) · [中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.1.0 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.1.0)
+[English paper (PDF)](paper/en/five_columns_draw_en.pdf) · [中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.2.0 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.2.0)
 
 ## The theorem
 
@@ -23,19 +23,20 @@ python3 scripts/verify.py deps
 python3 scripts/verify.py quick
 ```
 
-The quick replay verifies source and object hashes, compiles all 33 core/top-level modules from source — including the entire 7-module analytic `STopZero` proof, the game rules, all three remaining table entry points (`SG3`, `SG5`, `SGZ5R`), and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations. The full replay compiles all 3,002 project modules from source. It can take many hours. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Hosted v1.1.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/47459839085)
+The quick replay verifies all 1,339 source hashes and 1,291 cached Linux objects, compiles all 48 core/theory modules fresh from source — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero` and `SGZZero` soundness/checker modules, the game rules, `SG3LongPacked.Main`, and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations (~2 min on 4 parallel jobs). The full replay compiles all 1,339 project modules from source with zero cache. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean)
 
-## Strategy certificates (`v1.1.0`)
+## Compact unbounded proofs (`v1.2.0`)
 
-In `v1.1.0`, the former 172-shard `STop` table (197,869 strategy rows, 37,785 terminal witnesses) together with the finite trees `H10_Top` and `H12_Top` were replaced by the zero-shard analytic proof [`C4W5.Compact.STopZero`](lean/C4W5/Compact/STopZero.lean) (`∀ m ≥ 3, Safe (2*m) (Top m)`, using a 112-state abstract side game checked by pure kernel `decide`). The long-range even-height closure now rests on only two optimized tables:
+Building on the zero-shard analytic `STopZero` proof introduced in `v1.1.0`, release `v1.2.0` retires BOTH remaining giant long-range tables — `SG5LongPacked` (697 shards, 802,510 strategy rows, 220,630 terminal witnesses) and `SGZLongPacked` (787 shards, 905,511 strategy rows, 272,542 terminal witnesses) — along with 24 obsolete `CapTransfer`/`ZoneEnd` support modules and 74 MB of legacy upstream table archives. They are replaced by two self-contained projection sidegame proofs verified purely by Lean 4 kernel `decide +kernel`:
 
-| Table | What it proves | Strategy rows | Terminal witnesses | Shards |
-| --- | --- | ---: | ---: | ---: |
-| SG5 | `g5_tight`, `g5_mid` | 802,510 | 220,630 | 697 |
-| SGZ5R | `g5_wide` | 905,511 | 272,542 | 787 |
-| **Total** | **3 table declarations** | **1,708,021** | **493,172** | **1,484** |
+| Module | What it proves | Controller nodes | Projected records | Terminal witnesses | Shards |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [`C4W5.Compact.STopZero`](lean/C4W5/Compact/STopZero.lean) | `top_all_ge3` ($\forall m \ge 3$) | analytic (4 blocks) | 112 states | 0 | 0 |
+| [`C4W5.Compact.SG5Zero`](lean/C4W5/Compact/SG5Zero.lean) | `g5_tight`, `g5_mid` ($\forall b \ge 5$) | 197 / 258 | 112,900 | 0 | 60 |
+| [`C4W5.Compact.SGZZero`](lean/C4W5/Compact/SGZZero.lean) | `g5_wide` ($\forall b \ge 5, m \ge b+3$) | 249 | 144,249 | 0 | 77 |
+| **Total (`SG5Zero` + `SGZZero`)** | **3 unbounded declarations** | **~20 KB Python** | **257,149** | **0** | **137** |
 
-The even-height strategy also uses SG3, which has its own certificate. The table above counts only the two remaining optimized families. The public `v1.1.0` inventory counts all 3,002 project modules (down from 3,204 in `v1.0.0`, retiring 209 `STop`/`H10_Top`/`H12_Top` modules and adding 7 analytic `STopZero` modules). [STopZero acceptance receipt](receipts/STOP_ZERO_ACCEPTANCE.json) · [Acceptance records](receipts/) · [Certificate inventory](certificates/sources.json)
+Compared with `v1.1.0` (`1,484` shards / `1,708,021` rows / `493,172` witnesses), this eliminates **90.8%** of the shards and **100%** of explicit terminal witnesses (replaced by real-time `B`/`C`/`L`/`D` analytic exits, including moving diagonal threats and 4-bit high-zone parity tags). The even-height strategy also retains `SG3` (`106` archived modules). The public `v1.2.0` inventory counts **1,339** project modules in total (down from 3,204 in `v1.0.0` and 3,002 in `v1.1.0`). [SG5Zero & SGZZero acceptance receipt](receipts/SG5_SGZ_ZERO_ACCEPTANCE.json) · [STopZero acceptance receipt](receipts/STOP_ZERO_ACCEPTANCE.json) · [Certificate inventory](certificates/sources.json)
 
 ## Citation and related work
 

@@ -1,5 +1,5 @@
 {
-  "release": "v1.1.0",
+  "release": "v1.2.0",
   "assets": {
     "finite": {
       "name": "c4w5-finite-source.zip",
@@ -19,17 +19,17 @@
       "sha256": "018a6e1aa411850012d5a5588ab4f8c1d4d3b469c939051ce8448d4846cd2df5",
       "members": 106
     },
-    "sg5": {
-      "name": "c4w5-sg5-source.zip",
-      "size": 20796132,
-      "sha256": "cc917cfc18e3f1a95c5ce4ab0129d47fa55e0d8e82f9d6308ee9bc8fde69a258",
-      "members": 847
+    "sg5zero": {
+      "name": "c4w5-sg5zero-source.zip",
+      "size": 4031075,
+      "sha256": "517ccd638219b2f6d91355c0b127df915468f4e6d9a7dddf01519e82eb1d8297",
+      "members": 68
     },
-    "sgz5r": {
-      "name": "c4w5-sgz5r-source.zip",
-      "size": 24673681,
-      "sha256": "87787509e981d06dfbfe7b2e48a3d3e92e7fbc93dd24a359f0d0c23d7cecce52",
-      "members": 953
+    "sgzzero": {
+      "name": "c4w5-sgzzero-source.zip",
+      "size": 5149724,
+      "sha256": "abb63c0a4f3cd559ad6d8527525b95c0ae00fcd3a9ad07af39682ca5e05449a7",
+      "members": 81
     }
   }
 }

@@ -1,7 +1,18 @@
-# Table production sources
+# Compact unbounded-family generators and checkers
 
-These are the historical generator and checker sources shipped with the two remaining optimized table archives (`SG5` and `SGZ5R`). In `v1.1.0`, the former 172-shard `STop` table (along with `H10_Top` and `H12_Top`) was replaced by the zero-shard analytic proof `C4W5.Compact.STopZero`; the `v1.0.0` release retains the historical `STop` archives and readback inputs for citation.
+Both former giant long-range tables (`SG5LongPacked`, 697 shards / 802,510 rows; and `SGZLongPacked`, 787 shards / 905,511 rows) have been retired and replaced by self-contained projection sidegame proofs:
 
-For example, in the extracted `SG5` archive, Python 3.11+ can run `python3 cap_bank_source/verify_bundle.py` to check the packed representation against its supplied inputs. For `SGZ5R`, run `python3 wide_production_source/audit_export.py wide_production_source/export` from its extracted archive. Running `python3 scripts/check_tables.py` from the repository root performs both archive checks. Checking the mathematical theorem uses the published Lean sources and requires no search.
+- **`tools/tables/sg5zero/`** (`C4W5.Compact.SG5Zero`, proving `g5_tight` and `g5_mid`):
+  - `sg5.py` — self-contained decision controller (197 tight / 258 mid branch nodes)
+  - `check.py` — independent finite-closure checker for all four regimes (`N=12/14`, `M=1` and `N=14/16`, `M=3`, 112,900 projected records total)
+  - `export_lean_banks.py` — deterministic Lean 4 bank/shard generator producing all 68 `C0`–`C3` modules (`c4w5-sg5zero-source.zip`)
+  - `replay.cpp` — independent C++ full-branch board replayer
+- **`tools/tables/sgzzero/`** (`C4W5.Compact.SGZZero`, proving `g5_wide`):
+  - `sgz.py` — self-contained wide-regime decision controller
+  - `check.py` — independent finite-closure checker for both regimes (`N=14` fixed and `N=16` stretch, 144,249 projected records total)
+  - `export_lean_banks.py` — deterministic Lean 4 bank/shard generator producing all 81 `Z0`–`Z1` modules (`c4w5-sgzzero-source.zip`)
+  - `replay.cpp` — independent C++ full-branch board replayer
 
-[Reproduction instructions](../../docs/reproduction.md) · [Original archive fingerprints](../../receipts/upstream-sources.json)
+Running `python3 scripts/check_tables.py` from the repository root runs both independent Python finite-closure checkers with no external archive downloads. The historical `STop`, `SG5`, and `SGZ5R` table archives remain archived on the `v1.0.0` and `v1.1.0` releases for citation.
+
+[Reproduction instructions](../../docs/reproduction.md) · [Upstream fingerprints](../../receipts/upstream-sources.json)

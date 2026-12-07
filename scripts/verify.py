@@ -73,9 +73,23 @@ def build(args, files):
             raise SystemExit("The optional quick replay cache requires x86-64 Linux. Use full for other platforms.")
         replay_cache(args.assets, obj)
         cached = {n[:-6].replace("/", ".") for n in manifest("objects.json")}
+        fresh_theory = (
+            "C4W5.Even", "C4W5.FiveColumnsUnified", "C4W5.Compact.Contracts",
+            "C4W5.Compact.StretchComplete",
+            "C4W5.Compact.SG5Zero",
+            "C4W5.Compact.SG5Zero.Check", "C4W5.Compact.SG5Zero.LongThreat",
+            "C4W5.Compact.SG5Zero.Geometry", "C4W5.Compact.SG5Zero.CfgSpecs",
+            "C4W5.Compact.SG5Zero.BoardBridge", "C4W5.Compact.SG5Zero.Exits",
+            "C4W5.Compact.SG5Zero.Stops", "C4W5.Compact.SG5Zero.Soundness",
+            "C4W5.Compact.SGZZero",
+            "C4W5.Compact.SGZZero.Check", "C4W5.Compact.SGZZero.Geometry",
+            "C4W5.Compact.SGZZero.CfgSpecs", "C4W5.Compact.SGZZero.BoardBridge",
+            "C4W5.Compact.SGZZero.Exits", "C4W5.Compact.SGZZero.Stops",
+            "C4W5.Compact.SGZZero.Soundness",
+        )
         if (
             cached - graph.keys()
-            or any(m in cached for m in ("C4W5.Even", "C4W5.FiveColumnsUnified", "C4W5.Compact.Contracts"))
+            or any(m in cached for m in fresh_theory)
             or any(m.startswith("C4W5.Compact.STopZero") for m in cached)
         ):
             raise ValueError("Unexpected modules in the replay cache")

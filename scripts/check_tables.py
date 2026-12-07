@@ -1,50 +1,24 @@
-"""Independently decode the two remaining optimized table archives (SG5 and SGZ5R) without invoking Lean."""
+"""Independently check the self-contained SG5Zero and SGZZero finite-closure strategies without invoking Lean."""
 import argparse
-import json
-from pathlib import Path, PurePosixPath
-import shutil
 import subprocess
 import sys
-import tempfile
-import zipfile
+from pathlib import Path
 
-from artifacts import ROOT, checked_archive, manifest
-
-
-def unpack(archive, dest):
-    with zipfile.ZipFile(archive) as z:
-        for item in z.infolist():
-            rel = PurePosixPath(item.filename)
-            target = dest.joinpath(*rel.parts)
-            if rel.is_absolute() or ".." in rel.parts or not target.resolve().is_relative_to(dest.resolve()):
-                raise ValueError("Invalid archive path")
-            if item.is_dir():
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with z.open(item) as src, target.open("wb") as out:
-                shutil.copyfileobj(src, out)
+from artifacts import ROOT
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--assets", type=Path, help="directory containing the two original table archives (SG5 and SGZ5R)")
-    args = ap.parse_args()
-    version = manifest("sources.json")["release"]
-    upstream = json.loads((ROOT / "receipts/upstream-sources.json").read_text())
-    checks = ROOT / "tools/tables"
-    with tempfile.TemporaryDirectory() as tmp:
-        base = Path(tmp)
-        for key in ("sg5", "sgz5r"):
-            unpack(checked_archive(upstream[key], version, args.assets), base / key)
-        sg5 = Path("cap_bank_source/verify_bundle.py")
-        if (base / "sg5" / sg5).read_bytes() != (checks / "sg5" / sg5).read_bytes():
-            raise ValueError("Original SG5 checker differs from version control")
-        commands = [
-            [base / "sg5" / sg5],
-            [checks / "sgz5r/wide_production_source/audit_export.py", base / "sgz5r/wide_production_source/export"],
-        ]
-        for cmd in commands:
-            subprocess.run([sys.executable, "-I", "-X", "utf8", *cmd], check=True)
+    ap.add_argument("--assets", type=Path, help="optional unused compatibility flag (no external table archives needed)")
+    ap.parse_args()
+    checks = ROOT / "tools" / "tables"
+    commands = [
+        ("SG5Zero (g5_tight / g5_mid)", [checks / "sg5zero" / "check.py"]),
+        ("SGZZero (g5_wide)", [checks / "sgzzero" / "check.py"]),
+    ]
+    for label, cmd in commands:
+        print(f"=== Checking {label} ===", flush=True)
+        subprocess.run([sys.executable, "-X", "utf8", *cmd], cwd=cmd[0].parent, check=True)
 
 
 if __name__ == "__main__":

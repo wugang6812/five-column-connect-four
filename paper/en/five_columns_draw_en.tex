@@ -107,7 +107,7 @@
 \title{\vspace{-10mm}\textbf{Five-Column Connect Four Is a Draw at Every Finite Height}\\[6pt]
 \large Parity claims, zones, clear-cut stretching, compact certificates, and a kernel-checked Lean~4 proof}
 \author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
-\date{\normalsize December 4, 2026}
+\date{\normalsize December 6, 2026}
 
 \begin{document}
 \maketitle
@@ -115,7 +115,7 @@
 
 \begin{abstract}
 \noindent
-We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on four reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; and clear-cut stretching, which collapses arbitrarily tall alternating walls. Together these reduce each infinite family of positions to finitely many, which are checked with computer-generated certificates. The final even-height proof closes the top-of-wall family $\Top(m)$ analytically without sharded tables (\code{STopZero}, reducing the sole middle case to a $112$-state abstract side game checked by pure kernel \code{decide}), leaving only two optimized long-range table families, \code{SG5} and \code{SGZ5R}; all shards, analytic modules, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
+We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on four reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; and clear-cut stretching, which collapses arbitrarily tall alternating walls. Together these reduce each infinite family of positions to finitely many, which are checked with computer-generated certificates. The final even-height proof closes the top-of-wall family $\Top(m)$ analytically without sharded tables (\code{STopZero}, reducing the sole middle case to a $112$-state abstract side game checked by pure kernel \code{decide}), and closes the remaining wall-stretch families $G(b)$ ($b\ge 5$) via compact self-contained projection sidegame controllers (\code{SG5Zero} and \code{SGZZero}, replacing the $1{,}484$-shard legacy \code{SG5}/\code{SGZ5R} tables with $137$ kernel-checked projection shards and zero explicit terminal witnesses); all shards, analytic modules, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
 
 \medskip
 \noindent\textbf{Keywords:} gravity Connect Four; draw; parity; pairing strategies; zone abstraction; stretching; compact certificates; Lean~4.
@@ -891,11 +891,11 @@ with $\W$ to move \leanref{top_of_Dj}. Four cases close every $j$:
   \item $2\le j\le m-2$ ($m\ge 4$, \code{BlockC}): each open column in $\{1,3,5\}$ is abstracted into $10$ states recording parity, top colour, fullness and ownership of its critical cell, together with two boolean flags ($4{,}000$ encoded states in total). Under a four-line analytic fallback policy, a closed invariant of $112$ reachable states ($64$ active and $48$ immediate $\B$-win states) is verified by pure kernel \code{decide} \leanref{allClosed_true, d_mid_safe}.
 \end{itemize}
 
-\paragraph{Stretching.} Three certificate families use \cref{lem:stretchA,lem:stretchB}, all with $D=2$:
+\paragraph{Stretching and projection sidegames.} Three unbounded families close the remaining $G(b)$ cells:
 \begin{itemize}
   \item \code{SG3}: $G(3)$ on height $14+2k$ is a stretch of $G(3)$ on height $14$, at a level above all columns, which only raises the ceiling \leanref{C4W5.seq_G3}.
-  \item \code{SG5}: for $b\ge 5$, $G(b)$ on height $2b+2$ or $2b+4$, where the wall ends one or three rows below the ceiling, is a stretch of $G(5)$ on height $12$ or $14$ \leanref{C4W5.seq_G_wall}.
-  \item \code{SGZ5R}: for $b\ge 5$ and $m\ge b+3$, the bottom $2b+4$ rows of $G(b)$ are a stretch of the bottom $14$ rows of $G(5)$. A single zone-on-stretch certificate rooted at $G(5)$ with zone height $14$ therefore covers zone height $K=2b+4$ and every height $2m\ge K+2$ (\cref{thm:sz}). Its compact table is the wide-gap endpoint \code{C4W5.SGZLongPacked.g5_wide}, whose complete shard set and endpoint are kernel-accepted.
+  \item \code{SG5Zero} (replacing legacy \code{SG5}): for $b\ge 5$, $G(b)$ on height $2b+2$ (\code{g5_tight}, $M=1$ above the wall) or $2b+4$ (\code{g5_mid}, $M=3$) is closed by a self-contained projection sidegame controller ($197$/$258$ branch nodes, $2{,}448$ merged quotient states). Column~$1$ is kept alternating, the wall gap of even length $D=2(b-6)$ (for $b\ge 6$, and $D=0$ for $b=5$) on columns $3,4,5$ is abstracted by $3$-bit parity flags $q$ and $2$-bit channel flags $d$, and four real-time analytic exits --- immediate $\B$ four ($B$), single-odd-column claim ($C$), single-cell long threat ($L$), and moving diagonal threat across the gap ($D$) --- terminate every branch without explicit terminal witnesses. Its $112{,}900$ reachable projection records are kernel-checked by \code{decide +kernel} across $60$ shards \leanref{C4W5.Compact.SG5Zero.g5_tight, C4W5.Compact.SG5Zero.g5_mid}.
+  \item \code{SGZZero} (replacing legacy \code{SGZ5R}): for $b\ge 5$ and every even height $H=2m\ge 2b+6$, the same gap projection up to zone height $Z=N+D$ is augmented by a $4$-bit high-zone parity tag recording whether each column above $Z$ has odd height, maintaining the zone discipline predicates \code{DiscE} and \code{TCol} directly at height $H$ (eliminating the legacy \code{CapTransfer} layer entirely). A $249$-node self-contained controller closes all $144{,}249$ reachable valuations through the same $B/C/L/D$ exits, kernel-checked across $77$ shards \leanref{C4W5.Compact.SGZZero.g5_wide}.
 \end{itemize}
 
 \begin{figure}[!htbp]
@@ -930,8 +930,8 @@ with $\W$ to move \leanref{top_of_Dj}. Four cases close every $j$:
       3.0/primary!14/{tree on the real board ($H=10,12$)},
       2.4/accent!30/{zone certificate \code{Z8_G1}, \code{Z10_G2}, \code{Z12_G4}},
       1.8/gold!35/{\code{SG3}: stretch above all columns},
-      1.2/warn!25/{\code{SG5}: wall stretch, $m\in\{b+1,b+2\}$},
-      0.6/primary!35/{\code{SGZ5R}: zone on stretch, $m\ge b+3$}} {
+      1.2/warn!25/{\code{SG5Zero}: tight/mid wall stretch, $m\in\{b+1,b+2\}$},
+      0.6/primary!35/{\code{SGZZero}: wide zone-on-stretch, $m\ge b+3$}} {
       \fill[\col] (0,\y-0.18) rectangle (0.5,\y+0.18);
       \node[anchor=west] at (0.65,\y) {\txt};}
   \end{scope}
@@ -950,26 +950,27 @@ At every even height $h\ge 2$, the first player does not lose.
 \lean{C4W5.black_nonloss_five_columns}
 \end{theorem}
 
-With \cref{prop:white-even} this gives the draw at every positive even height \leanref{C4W5.five_columns_even_draw}. With $\Top(m)$ proved analytically by \code{STopZero}, the final compact proof uses only two optimized long-range table families, summarized in \cref{tab:even-certs}.
+With \cref{prop:white-even} this gives the draw at every positive even height \leanref{C4W5.five_columns_even_draw}. With $\Top(m)$ proved analytically by \code{STopZero} and both legacy giant tables (\code{SG5} and \code{SGZ5R}) retired in favour of \code{SG5Zero} and \code{SGZZero}, the final \code{v1.2.0} unbounded even-height closure is summarized in \cref{tab:even-certs}.
 
 \begin{table}[!htbp]
 \centering
-\caption{The two remaining optimized table families used in the \code{v1.1.0} even-height build (the former $172$-shard \code{STop} table of \code{v1.0.0} is replaced by the zero-shard analytic proof \code{STopZero}). Strategy rows and explicit terminal witnesses are counted separately.}
+\caption{Unbounded wall-family closures in the \code{v1.2.0} even-height build (retiring the legacy $172$-shard \code{STop} table of \code{v1.0.0} and the $1{,}484$-shard \code{SG5}/\code{SGZ5R} tables of \code{v1.1.0}). All terminal branches are closed in real time by analytic $B/C/L/D$ exits, so explicit terminal witnesses drop to zero.}
 \label{tab:even-certs}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}l Y r r r@{}}
 \toprule
-\textbf{Family} & \textbf{Kernel-checked endpoint declarations} & \textbf{Strategy rows} & \textbf{Terminal witnesses} & \textbf{Shards} \\
+\textbf{Module} & \textbf{Kernel-checked endpoint declarations} & \textbf{Projected records} & \textbf{Terminal witnesses} & \textbf{Shards} \\
 \midrule
-\code{SG5} & \code{g5_tight}, \code{g5_mid} & 802{,}510 & 220{,}630 & 697 \\
-\code{SGZ5R} & \code{g5_wide} & 905{,}511 & 272{,}542 & 787 \\
+\code{STopZero} & \code{top_all_ge3} ($\forall m\ge 3$) & 112 states & 0 & 0 \\
+\code{SG5Zero} & \code{g5_tight}, \code{g5_mid} ($\forall b\ge 5$) & 112{,}900 & 0 & 60 \\
+\code{SGZZero} & \code{g5_wide} ($\forall b\ge 5,\, m\ge b+3$) & 144{,}249 & 0 & 77 \\
 \midrule
-\textbf{Total} & \textbf{3 declarations} & \textbf{1{,}708{,}021} & \textbf{493{,}172} & \textbf{1{,}484} \\
+\textbf{Total (\code{SG5Zero}+\code{SGZZero})} & \textbf{3 unbounded declarations} & \textbf{257{,}149} & \textbf{0} & \textbf{137} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Together the two tables contain $2{,}201{,}193$ strategy records and explicit terminal witnesses, while \code{STopZero} closes $\Top(m)$ for all $m\ge 3$ with zero shards. All $1{,}484$ shards, their main declarations, \code{STopZero.top_all_ge3} and all endpoints were accepted by the Lean kernel. The SG3 entry in Figure~\ref{fig:gwedge} is a previously accepted stretch package staged separately in the compact workspace; it is not included in the $1{,}484$-shard count above. The final dependency audit traces the even-height theorem through \code{C4W5.Compact.stretch_families} to \code{C4W5.Compact.STopZero.top_all_ge3}, \code{C4W5.SG5LongPacked.g5_tight}, \code{g5_mid} and \code{C4W5.SGZLongPacked.g5_wide}. The earlier $37$-family implementation (12{,}554 modules and 1{,}949.40~MB of generated Lean source) and the three-table \code{v1.0.0} build ($1{,}656$ shards including \code{STop}) remain reproducible baselines; the \code{v1.1.0} build uses \code{STopZero} together with the two families in this table.
+Compared with \code{v1.1.0} ($1{,}708{,}021$ strategy rows, $493{,}172$ terminal witnesses, $1{,}484$ shards across \code{SG5} and \code{SGZ5R}), \code{SG5Zero} and \code{SGZZero} cut shard count by $90.8\%$ and eliminate all explicit terminal witnesses as well as $24$ obsolete \code{CapTransfer}/\code{ZoneEnd} support modules. All $137$ shards, all $17$ hand-written \code{SG5Zero}/\code{SGZZero} theory modules, \code{STopZero.top_all_ge3} and all endpoints are accepted by the Lean kernel. The \code{SG3} entry in Figure~\ref{fig:gwedge} is retained as its own stretch package ($106$ archived modules) and is not included in the $137$-shard count above. The final dependency audit traces the even-height theorem through \code{C4W5.Compact.stretch_families} to \code{C4W5.Compact.STopZero.top_all_ge3}, \code{C4W5.Compact.SG5Zero.g5_tight}, \code{g5_mid} and \code{C4W5.Compact.SGZZero.g5_wide}. Earlier baselines --- the $37$-family build ($12{,}554$ modules), \code{v1.0.0} ($3{,}204$ modules, $1{,}656$ long-range shards) and \code{v1.1.0} ($3{,}002$ modules, $1{,}484$ shards) --- remain preserved under their respective tags.
 
 % ===== sec7_formal.tex =====
 \section{The formalization}
@@ -981,10 +982,10 @@ Together the two tables contain $2{,}201{,}193$ strategy records and explicit te
 The Lean development has three mathematical parts, all on toolchain \code{leanprover/lean4:v4.34.0-rc2}.
 \begin{itemize}
   \item \emph{The ceiling-free strip}: the self-contained file \code{FiveColumnsInfinite_PureCore.lean}, which uses only Lean's core library and no certificates.
-  \item \emph{Even heights}: the compact development preserves the public theorem and the reductions of \cref{sec:tools}. Its long-range closure is supplied by the zero-shard analytic proof \code{STopZero} together with \code{SG3} and the two optimized tables \code{SG5} and \code{SGZ5R} (\cref{tab:even-certs}).
+  \item \emph{Even heights}: the compact development preserves the public theorem and the reductions of \cref{sec:tools}. Its long-range closure is supplied by the zero-shard analytic proof \code{STopZero}, the compact projection sidegames \code{SG5Zero} ($60$ shards) and \code{SGZZero} ($77$ shards), and \code{SG3} (\cref{tab:even-certs}).
   \item \emph{Odd heights}: the package adds the colour-polymorphic reductions (\code{C4W5Gen}), bitwise claim checkers, the $18$ certificate packages and the assembly \code{C4W5.Odd.Main}. The $13$ Lean files and three build-configuration files shared with the even development are byte-identical; the odd package adds only its own files.
 \end{itemize}
-The final file \code{C4W5/FiveColumnsUnified.lean} imports \code{C4W5.Even} and \code{C4W5.Odd.Main} and proves \cref{thm:main-finite} by applying \code{C4W5Gen.five_columns_draw_of_even} to \code{C4W5.five_columns_even_draw}. The proof-dependency audit confirms that the even theorem uses \code{STopZero.top_all_ge3}, both \code{SG5} endpoints and \code{SGZ5R.g5_wide}; these are proof dependencies, not merely imported modules.
+The final file \code{C4W5/FiveColumnsUnified.lean} imports \code{C4W5.Even} and \code{C4W5.Odd.Main} and proves \cref{thm:main-finite} by applying \code{C4W5Gen.five_columns_draw_of_even} to \code{C4W5.five_columns_even_draw}. The proof-dependency audit confirms that the even theorem uses \code{STopZero.top_all_ge3}, both \code{SG5Zero} endpoints and \code{SGZZero.g5_wide}; these are proof dependencies, not merely imported modules.
 
 \subsection{Public theorems}
 \label{sec:public}
@@ -1065,24 +1066,24 @@ A certificate is a finite table, stored as a balanced binary search tree of natu
 \midrule
 ceiling-free strip & \code{FiveColumnsInfinite_PureCore.lean} & builds alone in 2.4\,s & \code{propext}, \code{Quot.sound} \\
 odd heights, $h=0$ & \code{C4W5.Odd.Main} & 1{,}117 of 1{,}117 jobs & three standard axioms \\
-compact even heights & \code{SG5}, \code{SGZ5R}, \code{STopZero} & 1{,}484 table shards (\code{SG5}, \code{SGZ5R}) + 7 analytic \code{STopZero} modules (0 shards; 112-state Block~C \code{decide}); all endpoints kernel-accepted & three standard axioms \\
-unified finite heights & \code{C4W5.FiveColumnsUnified} & 3{,}002 project modules in \code{v1.1.0} (retiring 209 \code{STop}/\code{H10_Top}/\code{H12_Top} modules); \code{STopZero} and all top-level entry points rebuilt from source in quick replay & three standard axioms \\
+compact even heights & \code{STopZero}, \code{SG5Zero}, \code{SGZZero} & 7 analytic \code{STopZero} modules (0 shards) + 17 hand-written \code{SG5Zero}/\code{SGZZero} theory modules + 137 projection shards (\code{decide +kernel}); all endpoints kernel-accepted & three standard axioms \\
+unified finite heights & \code{C4W5.FiveColumnsUnified} & 1{,}339 project modules in \code{v1.2.0} (down from 3{,}002 in \code{v1.1.0}, retiring 1{,}829 legacy \code{SG5}/\code{SGZ5R}/\code{CapTransfer} modules); full cold build (1{,}339/1{,}339) and quick replay (48 rebuilt from source + 1{,}291 cached, 129\,s) both passed & three standard axioms \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The \code{v1.1.0} release reuses the verified \code{SG5}, \code{SGZ5R}, \code{SG3}, odd and remaining finite-zone objects unchanged, while cold-compiling all $7$ analytic \code{STopZero} modules, the \code{Contracts} layer, the game rules, the three remaining table entry points and the unified theorem from source. A fresh Lean process checks the public endpoint types and prints the axioms for \code{C4W5.five_columns_even_draw}, \code{C4W5.five_columns_draw} and \code{C4W5.five_columns_neither_player_wins}; each depends exactly on \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The \code{v1.2.0} release passed a complete from-scratch Linux \code{full} build of all $1{,}339$ project modules with zero cache. In \code{quick} replay, $1{,}291$ verified cached objects are imported while all $48$ core and theory modules --- including all $7$ \code{STopZero} modules, all $17$ hand-written \code{SG5Zero}/\code{SGZZero} checker, geometry, exit and soundness modules, the \code{Contracts} layer, the game rules, \code{SG3LongPacked.Main} and the unified theorem --- are cold-compiled from source in about two minutes. A fresh Lean process checks the public endpoint types and prints the axioms for \code{C4W5.five_columns_even_draw}, \code{C4W5.five_columns_draw} and \code{C4W5.five_columns_neither_player_wins}; each depends exactly on \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 
 Independently of the final build:
 \begin{itemize}
   \item all $18$ odd-height certificate packages were regenerated by an independent C++ program, bit for bit, with matching SHA-256 digests;
-  \item the two remaining optimized table archives (\code{SG5}, \code{SGZ5R}) have matching source manifests and read-back hashes, and their acceptance records report every shard, main declaration and endpoint accepted by the kernel;
+  \item the self-contained Python controllers for \code{SG5Zero} ($197$/$258$ nodes) and \code{SGZZero} ($249$ nodes) pass independent finite-closure verification with zero counterexamples, deterministically regenerate all $149$ Lean bank/shard/main modules bit for bit, and independent C++ full-branch replayers checked $20{,}594{,}662$ tight and $58{,}408{,}974$ mid real-board positions with zero counterexamples;
   \item an independent exhaustive verifier, rewritten from the \code{STopZero} specification without sharing code, checked Black's strategy against all White play at every even height from $H=6$ to $40$ ($m=3$ to $20$), testing every fallback column choice, with zero losses (and verified that deliberately broken variants are caught);
   \item the project source audit found no \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{ofReduceBool}, \code{trustCompiler} or \code{extern};
   \item an independent solver, written from scratch and sharing no code with the project, reproduced every game value quoted in \cref{sec:odd,sec:even-black} (\cref{app:recheck}).
 \end{itemize}
 
-\paragraph{Claim leaves and compact certificates.} The compact proof reuses the definitions and public statements unchanged, but replaces the earlier finite and zone trees by smaller certificates with claim leaves (\cref{app:compression}). The finite roots through height $8$ are combined in \code{C4W5.Compact.SmallComplete}; the $13$ fixed-zone families contain $361{,}155$ stored entries instead of $4{,}226{,}645$. Together with the zero-shard analytic proof \code{STopZero}, the two long-range table families in \cref{tab:even-certs} complete the stretch and zone-on-stretch part of the proof. Thus the compact development is the proof used by the final theorem, not a parallel experiment.
+\paragraph{Claim leaves and compact certificates.} The compact proof reuses the definitions and public statements unchanged, but replaces the earlier finite and zone trees by smaller certificates with claim leaves (\cref{app:compression}). The finite roots through height $8$ are combined in \code{C4W5.Compact.SmallComplete}; the $13$ fixed-zone families contain $361{,}155$ stored entries instead of $4{,}226{,}645$. Together with the zero-shard analytic proof \code{STopZero}, the compact projection sidegames \code{SG5Zero} and \code{SGZZero} in \cref{tab:even-certs} (plus \code{SG3}) complete the stretch and zone-on-stretch part of the proof. Thus the compact development is the proof used by the final theorem, not a parallel experiment.
 
 \subsection{Provenance}
 
@@ -1096,7 +1097,7 @@ The mathematics, search programs and Lean proofs were produced by the AI systems
   \item \emph{Six columns.} Tromp's table gives second-player wins on the $6\times4$, $6\times6$ and $6\times8$ boards, a draw on $6\times5$, and first-player wins on $6\times7$ and $6\times9$ \cite{tromp2026}. The value depends on the height, so a general theorem for six columns would have to prove wins, not only non-loss. Shift-down, claims and zones are stated for non-loss; whether stretching and zones can certify forced wins is open.
   \item \emph{Is stretching needed?} The counterexamples of \cref{sec:counterexamples} force the main line $333$ for strategies that use the same opening at every height, and along it $\W$ can build walls of every height. We do not know whether a strategy that depends on the height, or a different invariant, avoids unbounded walls and hence stretching.
   \item \emph{A readable strategy for the first player at even heights.} The other five cases have strategies that fit on a page. For the first player at even heights, the proof still has a substantial certificate component. A short description, even one that is not formalized, would be a real improvement.
-  \item \emph{Further compression.} With $\Top(m)$ already closed analytically by \code{STopZero}, the \code{v1.1.0} compact proof closes the two remaining long-range table families (\code{SG5} and \code{SGZ5R}) with $1{,}484$ shards (down from $1{,}656$ in \code{v1.0.0}). It remains interesting to reduce their stored strategy rows further or to find direct analytic descriptions of these remaining families as well.
+  \item \emph{Further compression.} With $\Top(m)$ closed analytically by \code{STopZero} and the legacy \code{SG5}/\code{SGZ5R} tables replaced by \code{SG5Zero}/\code{SGZZero}, the \code{v1.2.0} compact proof reduces those long-range wall families from $1{,}656$ shards (\code{v1.0.0}) and $1{,}484$ shards (\code{v1.1.0}) to $137$ projection shards driven by under $20$~KB of readable controllers. Formalizing the merged quotient graph directly or replacing the remaining projection shards (and \code{SG3}) by purely analytic invariants remains an attractive goal.
   \item \emph{Strategies on the strip, formally.} \Cref{lem:koenig} is proved on paper only. Formalizing it would turn \cref{thm:main-inf} into a statement about strategies for infinite play.
 \end{enumerate}
 
@@ -1163,8 +1164,8 @@ GPT and Claude.
 \newblock \url{https://github.com/wugang6812/narrow-connect-four/blob/v0.3.0/papers/algorithm-en.pdf}.
 
 \bibitem{c4w5archive}
-Lean~4 sources, certificates and kernel acceptance logs for five-column Connect Four at all heights (\code{v1.1.0}; the earlier three-table release \code{v1.0.0} is preserved under its own tag).
-\newblock \url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.1.0}.
+Lean~4 sources, certificates and kernel acceptance logs for five-column Connect Four at all heights (\code{v1.2.0}; earlier releases \code{v1.0.0} and \code{v1.1.0} are preserved under their own tags).
+\newblock \url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.2.0}.
 
 \end{thebibliography}
 
@@ -1278,7 +1279,7 @@ Stretching (\cref{lem:stretchA,lem:stretchB}, \cref{thm:stretch,thm:sz}) & \code
 Checkers and keys (\cref{app:kernel}) & \code{Odd/FastKey}, \code{Odd/ClaimBitsGen}, \code{Odd/RealGen}, \code{Odd/ZoneFastGen} & \code{key9}, \code{raw_sound}, \code{fastOdd_sound}, \code{fastEven_sound}, \code{safeP_of_real_tree}, \code{zone_safeP_of_tree} \\
 First player, odd heights (\cref{thm:odd-black}) & \code{Odd/OddBlackController}, \code{Odd/OddBlackExplicit} & \code{oddBlackCap4Line}, \code{oddBlackRealReply}, \code{oddBlackZoneCapReply}, \code{odd_black_nonloss} \\
 Second player, odd heights (\cref{thm:odd-white}) & \code{Odd/OddWhite} & \code{empty_white_safe_of}, \code{b2w3_white_safe_of}, \code{odd_white_nonloss} \\
-First player, even heights (\cref{thm:even-black}) & \code{Compact/*}, \code{Compact/STopZero/*}, \code{SG5LongPacked}, \code{SGZLongPacked} & \code{T_safe_pos}, \code{T0_safe}, \code{wall_family_safe}, \code{top_all_ge3}, \code{grabInv_safe}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{d_mid_safe}, \code{allClosed_true}, \code{stretch_families}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide}, \code{five_columns_even_draw} \\
+First player, even heights (\cref{thm:even-black}) & \code{Compact/*}, \code{Compact/STopZero/*}, \code{Compact/SG5Zero/*}, \code{Compact/SGZZero/*} & \code{T_safe_pos}, \code{T0_safe}, \code{wall_family_safe}, \code{top_all_ge3}, \code{grabInv_safe}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{d_mid_safe}, \code{allClosed_true}, \code{longThreat_safe}, \code{pInv_safe}, \code{zInv_safe}, \code{stretch_families}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide}, \code{five_columns_even_draw} \\
 Opening (\cref{cor:centre}), second copy of the rules (\cref{sec:frozen}) & \code{FiveColumns/OptimalOpening}, \code{FiveColumns/FrozenBridge} (top level) & \code{draw_after_center}, \code{nonloss_same_column_reply}, \code{draw_iff_narrowBoards}, \code{five_even_draw_by_stretch} \\
 All heights (\cref{thm:main-finite}) & \code{Odd/Main}, \code{FiveColumnsUnified} & \code{five_columns_zero_draw}, \code{five_columns_odd_draw}, \code{five_columns_draw_of_even}, \code{five_columns_draw}, \code{five_columns_neither_player_wins} \\
 \bottomrule
