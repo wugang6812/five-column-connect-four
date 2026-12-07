@@ -15,6 +15,6 @@ python3 scripts/verify.py quick
 
 需要从零独立编译全部 1,339 个项目证明时，把第二行的 `quick` 换成 `full`。无需下载任何外部巨表，运行 `python3 scripts/check_tables.py` 即可独立运行 `SG5Zero` 与 `SGZZero` 的自包含 Python 闭合检查器。离线用法与完整说明见[复现说明](docs/reproduction.md)。
 
-**核对数字（`v1.2.0`）。** `SG5Zero`（60 片，112,900 条投影记录，197/258 决策节点）与 `SGZZero`（77 片，144,249 条投影估值，249 决策节点）合计仅 **137 片、0 条显式终止见证**（由内核实时 `B/C/L/D` 四类解析退场接管），较 `v1.1.0` 的 `SG5` + `SGZ5R`（1,484 片、1,708,021 行策略、493,172 条终止见证）削减 **90.8%** 分片并消除全部显式终止见证（`SG3` 另计）。项目模块总数由 `v1.0.0` 的 3,204 个、`v1.1.0` 的 3,002 个锐减至 **1,339 个**（退役 1,829 个旧模块，新增 166 个 `SG5Zero`/`SGZZero` 模块）。[SG5Zero/SGZZero 验收回执](receipts/SG5_SGZ_ZERO_ACCEPTANCE.json) · [STopZero 验收回执](receipts/STOP_ZERO_ACCEPTANCE.json) · [证书清单](certificates/sources.json)
+**核对数字（`v1.2.0`）。** `SG5Zero`（60 片，112,900 条投影记录，197/258 决策节点）与 `SGZZero`（77 片，144,249 条投影估值，249 决策节点）合计仅 **137 片、0 条显式终止见证**（由内核实时 `B/C/L/D` 四类解析退场接管），较 `v1.1.0` 的 `SG5` + `SGZ5R`（1,484 片、1,708,021 行策略、493,172 条终止见证）削减 **90.8%** 分片并消除全部显式终止见证（`SG3` 另计）。项目模块总数由 `v1.0.0` 的 3,204 个、`v1.1.0` 的 3,002 个锐减至 **1,339 个**（退役 1,829 个旧模块，新增 166 个 `SG5Zero`/`SGZZero` 模块）。[SG5Zero/SGZZero 验收回执](receipts/SG5_SGZ_ZERO_ACCEPTANCE.json) · [STopZero 验收回执](receipts/STOP_ZERO_ACCEPTANCE.json) · [证书清单](certificates/sources.json) · [v1.2.0 公开复验](https://github.com/wugang6812/five-column-connect-four/actions/runs/47757590414)
 
 双语论文沿用稿件署名 GPT、Claude、Gemini，采用 CC BY 4.0。项目原创程序与 Lean 源码采用 MIT 许可。[引用信息](CITATION.cff) · [独立维护的一至四列项目](https://github.com/wugang6812/narrow-connect-four)

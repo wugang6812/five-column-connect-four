@@ -23,7 +23,7 @@ python3 scripts/verify.py deps
 python3 scripts/verify.py quick
 ```
 
-The quick replay verifies all 1,339 source hashes and 1,291 cached Linux objects, compiles all 48 core/theory modules fresh from source — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero` and `SGZZero` soundness/checker modules, the game rules, `SG3LongPacked.Main`, and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations (~2 min on 4 parallel jobs). The full replay compiles all 1,339 project modules from source with zero cache. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean)
+The quick replay verifies all 1,339 source hashes and 1,291 cached Linux objects, compiles all 48 core/theory modules fresh from source — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero` and `SGZZero` soundness/checker modules, the game rules, `SG3LongPacked.Main`, and the unified theorem — and checks the exact types and axiom dependencies of the three final finite-height declarations (~2 min on 4 parallel jobs). The full replay compiles all 1,339 project modules from source with zero cache. [Full and offline instructions](docs/reproduction.md) · [Endpoint type checks](lean/CheckEndpoints.lean) · [Hosted v1.2.0 verification run](https://github.com/wugang6812/five-column-connect-four/actions/runs/47757590414)
 
 ## Compact unbounded proofs (`v1.2.0`)
 
