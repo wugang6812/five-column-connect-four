@@ -2471,8 +2471,24 @@
     "c350c6adaad9d4bb8ea8020edd2caec964d043387927f0707b32e28db5289b1c",
     "edge"
   ],
+  "C4W5/Edge/ObstructionBGtD.lean": [
+    "6b1cbdee939b86fb94ba579bcade1fbcf8d86322fe119fe350e9acb1f102552d",
+    null
+  ],
+  "C4W5/Edge/ObstructionBLtD.lean": [
+    "d2f3b0aa275401863bfc2b48fc4fc742729b9149d85b876bc751e2d45ce10c19",
+    null
+  ],
   "C4W5/Edge/ObstructionCount.lean": [
     "7cba3583e7bccdbcd208e24f0c434531fcb991ed0e54e0ebf26b1f4ac192254d",
+    null
+  ],
+  "C4W5/Edge/ObstructionEasy.lean": [
+    "25236016991166d32d28351361d99cabf8de4b470d213c537a84f007effacbff",
+    null
+  ],
+  "C4W5/Edge/ObstructionExact.lean": [
+    "fc21466f84e08aa93c0721b41b6876c9d26b74c654bee0dd9a5ef0048ee7eff7",
     null
   ],
   "C4W5/Edge/ObstructionReach.lean": [

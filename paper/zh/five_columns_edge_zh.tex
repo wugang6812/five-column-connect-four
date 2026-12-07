@@ -120,6 +120,14 @@
 \newtheorem{definition}[theorem]{定义}
 \newtheorem{remark}[theorem]{注}
 \newtheorem{example}[theorem]{例}
+\ifdefined\AddToHook
+  \AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+  \AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+  \AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+  \AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+  \AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+  \AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\fi
 \renewcommand{\proofname}{证明}
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
@@ -191,9 +199,9 @@
 
 \begin{abstract}
 \noindent
-本文是论文《五列四子棋在任意有限高度上都是和棋》\cite{paper1}（下称\emph{第一篇}）的伴随论文，只讨论代码库 \code{v1.3.0} 与 \code{v1.3.1} 在 \code{v1.2.0} 之上新增的内容。第一篇以中央开局、交替墙与净切拉伸证明了偶数高度上先手不败，并把“拉伸是否必要”列为开放问题。我们给出五组新结果，全部由 Lean~4 内核检查。
+本文是论文《五列四子棋在任意有限高度上都是和棋》\cite{paper1}（下称\emph{第一篇}）的伴随论文，只讨论代码库 \code{v1.3.0}--\code{v1.3.2} 在 \code{v1.2.0} 之上新增的内容。第一篇以中央开局、交替墙与净切拉伸证明了偶数高度上先手不败，并把“拉伸是否必要”列为开放问题。我们给出五组新结果，全部由 Lean~4 内核检查。
 （一）\emph{边列开局。}在 $5\times 2m$ 棋盘上，先手首着下边列（第~$1$~列或第~$5$~列）不败当且仅当 $m\ne 2$；对 $m\ne 2$，这一开局之后的博弈值是和棋。证明不使用任何拉伸：一份 $K=10$ 的分区证书（$54{,}997$ 行）一次覆盖全部高度 $H\ge 12$，其叶子除第一篇的单列认领外，新增“全封锁”与“单格长威胁”两类；全部六个根合计 $110{,}191$ 行。于是存在一个依赖于高度的开局（$H\ne 4$ 下边列，$H=4$ 下中央），使偶数高度先手不败的证明完全绕开拉伸。与第一篇的后手配对策略和奇数高度的证明合起来，“五列四子棋在任意高度上都是和棋”成为一条单独的 Lean 定理；对其证明项的依赖审计表明，闭包中的 $10{,}680$ 个项目声明里没有一条拉伸引理。
-（二）\emph{中央开局的障碍。}考虑中央列被交替填满、四个侧列各有若干对“后手在下、先手在上”的棋子、轮到先手的局面族 $\Pcap(m;a,b,c,d)$。对每个 $m\ge 3$，其中至少有 $18m-29$ 个两两不同的局面是后手必胜。证明完全解析、不用任何表：$12m-15$ 个由后手纯跟盖取胜，$6m-14$ 个由后手一次跨列换手取胜；另有原型 $\Pcap(m;1,2,2,1)$ 对所有 $m\ge 2$ 成立。每个这样的局面都能从空盘经“中央首着、此后先手始终跟盖”的合法对局到达，途中无人连成四子。对 $m=3,\dots,8$，真实棋盘上的穷举表明后手必胜的有界种子恰为 $18m-29$ 个。
+（二）\emph{中央开局的障碍。}考虑中央列被交替填满、四个侧列各有若干对“后手在下、先手在上”的棋子、轮到先手的局面族 $\Pcap(m;a,b,c,d)$。对每个 $m\ge 3$，在全部 $(m+1)^4$ 个有界种子中，恰好有 $18m-29$ 个是后手必胜，其余全部对先手安全。下界与互补上界均为纯解析证明、不用任何表：$12m-15$ 个由后手纯跟盖取胜，$6m-14$ 个由后手一次跨列换手取胜，其余全部由先手显式不败策略闭合；另有原型 $\Pcap(m;1,2,2,1)$ 对所有 $m\ge 2$ 成立。每个有界种子对应的局面都能从空盘经“中央首着、此后先手始终跟盖”的合法对局到达，途中无人连成四子。对 $m\le 8$，真实棋盘上的穷举独立核验了这一计数，并给出和棋与先手胜的细分以及 $m=2$ 的边界值 $15$。
 （三）\emph{主动换列预算。}把先手“对方下在可跟盖的列时却不跟盖”的应着计为一次主动换列。我们证明：存在对所有正偶数高度都适用、至多 $b$ 次主动换列的不败策略，当且仅当 $b\ge 5$。下界在 $5\times 8$ 棋盘上对全部五个首着成立（$513{,}883$ 行证书），上界对所有高度成立（$179{,}015$ 行证书）。按高度看，$H=2,4,6,8$ 的最优预算依次为 $0,2,4,5$；$H=2$ 若固定边列首着则为 $1$。
 （四）\emph{Mealy 商机。}我们给出两台状态机（$49{,}869$ 态与 $77{,}223$ 态），并在内核中证明：从六个根出发，它们的输出迹与边列零拉伸策略表、五次换列策略表在棋盘上的输出迹逐步相同；任何复现这些迹的有限确定性 Mealy 机，非终止状态数至少分别为 $49{,}869$ 与 $77{,}223$。
 （五）\emph{直接认领。}第一篇紧凑证明中的五个子根在所有偶数高度 $H\ge 6$ 上由一次认领检查直接闭合，不需要策略表。
@@ -204,7 +212,7 @@
 \end{abstract}
 
 \setcounter{tocdepth}{2}
-{\small\tableofcontents}
+{\small\setlength{\parskip}{2pt}\tableofcontents}
 \bigskip
 
 %% ---- s1_intro
@@ -220,7 +228,7 @@
 \emph{拉伸是否必要？}……我们不知道依赖于高度的策略、或不同的不变量，能否避开无界的墙，从而避开拉伸。\hfill（第一篇，开放问题~2）
 \end{quote}
 
-本文回答这个问题的一个具体版本，并围绕它给出另外四组结果。所有结果都在 \code{v1.3.0} 的伴随形式化 \code{lean/C4W5/Edge/} 中由内核检查；\code{v1.2.0} 的 $1{,}339$ 个模块与第一篇的稿件保持不变，新增 $48$ 个模块（$26$ 个手写理论与入口模块在 Git 中，$22$ 个生成的证书数据与分片模块在发行附件 \code{c4w5-edge-source.zip} 中）\cite{c4w5v13}。\code{v1.3.1} 在同一目录下补充了全高度的统一和棋定理、障碍局面的可达性、按高度的精确预算、Mealy 机与策略表的连接及其极小性，以及证明项级的依赖审计。
+本文回答这个问题的一个具体版本，并围绕它给出另外四组结果。所有结果都在 \code{v1.3.0} 的伴随形式化 \code{lean/C4W5/Edge/} 中由内核检查；\code{v1.2.0} 的 $1{,}339$ 个模块与第一篇的稿件保持不变，新增 $48$ 个模块（$26$ 个手写理论与入口模块在 Git 中，$22$ 个生成的证书数据与分片模块在发行附件 \code{c4w5-edge-source.zip} 中）\cite{c4w5v13}。\code{v1.3.1} 在同一目录下补充了全高度的统一和棋定理、障碍局面的可达性、按高度的精确预算、Mealy 机与策略表的连接及其极小性，以及证明项级的依赖审计。\code{v1.3.2} 再加入四个纯解析模块，对全部 $m\ge 3$ 证明中央开局障碍的互补上界，将后手必胜有界种子的下界 $18m-29$ 推进为精确计数 $=18m-29$。
 
 \subsection{主要结果}
 
@@ -251,8 +259,8 @@
 
 \begin{theorem}[中央开局的障碍，\cref{sec:obstructions}]
 \label{thm:intro-obs}
-对每个 $m\ge 3$，存在 $18m-29$ 个两两不同的参数组 $(a,b,c,d)\in\{0,\dots,m\}^4$，使局面 $\Pcap(m;a,b,c,d)$（\cref{def:capped}）中先手不能不败，即后手必胜。其中 $12m-15$ 个由后手纯跟盖取胜，$6m-14$ 个由后手一次跨列换手取胜。证明不使用任何表。每个 $\Pcap(m;s)$ 都可由中央首着、先手始终跟盖的合法对局从空盘到达（\cref{prop:reach}）。
-\lean{Grand.Obstructions.distinct_white_winning_roots}
+对每个 $m\ge 3$，在全部 $(m+1)^4$ 个有界种子 $(a,b,c,d)\in\{0,\dots,m\}^4$ 中，局面 $\Pcap(m;a,b,c,d)$（\cref{def:capped}）中先手不能不败（即后手必胜）当且仅当它落在显式列举的 $18m-29$ 个种子之中：其中 $12m-15$ 个由后手纯跟盖取胜，$6m-14$ 个由后手一次跨列换手取胜；其余全部有界种子都满足 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$。因此后手必胜的有界种子恰好有 $18m-29$ 个。下界与互补上界均为纯解析证明，不使用任何表。每个 $\Pcap(m;s)$ 都可由中央首着、先手始终跟盖的合法对局从空盘到达（\cref{prop:reach}）。
+\lean{Grand.Obstructions.white_winning_iff_roots, exact_white_winning_roots_card}
 \end{theorem}
 
 \begin{theorem}[最优主动换列预算，\cref{sec:budget}]
@@ -291,7 +299,8 @@
 边列 $H=4$ 必败 & \code{Grand.SmallLoss.loss_after_0} & 证书 & 显式博弈树，约 $1.5$ 万个结点 \\
 后手不败（引用） & \code{FiveAllis.white_nonloss_five} & 解析 & 第一篇已有 \\
 全高度和棋 & \code{five_columns_draw_zero_stretch} & 组合 & 无新增 \\
-中央障碍 & \code{distinct_white_winning_roots} & 纯解析 & 无 \\
+中央障碍下界 & \code{distinct_white_winning_roots} & 纯解析 & 无 \\
+中央障碍精确上界 & \code{non_known_safe}、\code{white_winning_iff_roots}、\code{exact_white_winning_roots_card} & 纯解析 & 无 \\
 障碍可达 & \code{capped_reachable_from_empty} & 纯解析 & 无 \\
 预算下界 & \code{Grand.Switch.Data.four_insufficient} & 证书 & $513{,}883$ 行、$5$ 片 \\
 预算上界 & \code{Grand.Credit.Data.five_suffice} & 证书 + 解析零费用引理 & $179{,}015$ 行、$5$ 片 \\
@@ -301,15 +310,15 @@ Mealy 机 & \code{Grand.Mealy.Data.*} & 局部条件逐行检查 + 解析归纳 
 直接认领 & \code{Grand.Direct.five_roots} & 一次认领检查 & 无 \\
 \bottomrule
 \end{tabularx}
-\caption{新增结果的证明性质。\code{v1.3.0} 部分的行数取自发行收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}，\code{v1.3.1} 部分取自对应的 Lean 模块。}
+\caption{新增结果的证明性质。\code{v1.3.0} 部分的行数取自发行收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}，\code{v1.3.1} 与 \code{v1.3.2} 部分取自对应的 Lean 模块。}
 \label{tab:status}
 \end{table}
 
-\takeaway{\textbf{一句话概括。}第一篇的中央开局迫使先手面对随高度增长的交替墙，因而需要拉伸；换成边列开局后，$H\ge12$ 的情形只需一份追踪底部 $10$ 行的固定分区证书，其余由实时出口收尾。中央开局在“纯跟盖”意义下确有障碍：有一族数目随高度线性增长的后手必胜局面（\cref{sec:obstructions}）。而偏离跟盖的次数有一个精确的统一最优值 $5$，其下界来自 $5\times8$ 棋盘（\cref{sec:budget}）。}
+\takeaway{\textbf{一句话概括。}第一篇的中央开局迫使先手面对随高度增长的交替墙，因而需要拉伸；换成边列开局后，$H\ge12$ 的情形只需一份追踪底部 $10$ 行的固定分区证书，其余由实时出口收尾。中央开局在“纯跟盖”意义下确有障碍：在全部有界种子中，后手必胜的局面恰好有 $18m-29$ 个（\cref{sec:obstructions}）。而偏离跟盖的次数有一个精确的统一最优值 $5$，其下界来自 $5\times8$ 棋盘（\cref{sec:budget}）。}
 
 \subsection{机器检查的范围}
 
-全部新增结果都在 Lean~4 \cite{lean4}（工具链 \code{v4.34.0-rc2}，Mathlib \code{cecebc30}）中形式化，沿用第一篇的规则定义与公开谓词。每个证书都由内核归约检查（\code{decide +kernel}）；没有证明使用 \code{sorry} 或 \code{native_decide}，也没有添加公理，所有公开声明只依赖 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。证书由本地程序生成，这些程序不必被信任：错误或缺失的条目会让内核检查失败。本文的每条定理都有对应的 Lean 声明。没有写成 Lean 定理的只有 \cref{sec:obs-tools} 中“恰为 $18m-29$”的计数，它来自真实棋盘上的穷举求解；Lean 中是对所有 $m\ge3$ 的下界。
+全部新增结果都在 Lean~4 \cite{lean4}（工具链 \code{v4.34.0-rc2}，Mathlib \code{cecebc30}）中形式化，沿用第一篇的规则定义与公开谓词。每个证书都由内核归约检查（\code{decide +kernel}）；没有证明使用 \code{sorry} 或 \code{native_decide}，也没有添加公理，所有公开声明只依赖 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。证书由本地程序生成，这些程序不必被信任：错误或缺失的条目会让内核检查失败。本文的每一条主要定理都已形式化为 Lean~4 内核定理。\Cref{tab:caps} 中 $m\le 8$ 的真实棋盘穷举作为独立核验保留，同时给出和棋与先手胜的精确拆分以及 $m=2$ 的低高度边界值。
 
 \subsection{约定}
 \label{sec:conventions}
@@ -322,7 +331,7 @@ Mealy 机 & \code{Grand.Mealy.Data.*} & 局部条件逐行检查 + 解析归纳 
 
 \subsection{结构}
 
-\Cref{sec:prelim} 回顾第一篇的工具，并引入新增的两类出口。\Cref{sec:edge} 证明边列定理与全高度和棋定理。\Cref{sec:obstructions} 构造中央开局的后手必胜局面族。\Cref{sec:budget} 定义主动换列并证明最优预算为 $5$。\Cref{sec:mealy} 讨论两台 Mealy 机及其极小性。\Cref{sec:direct} 给出直接认领。\Cref{sec:formal} 介绍形式化，\cref{sec:discussion} 列出开放问题。附录给出声明索引。
+\Cref{sec:prelim} 回顾第一篇的工具，并引入新增的两类出口。\Cref{sec:edge} 证明边列定理与全高度和棋定理。\Cref{sec:obstructions} 刻画中央开局的全部后手必胜障碍局面并证明其精确计数。\Cref{sec:budget} 定义主动换列并证明最优预算为 $5$。\Cref{sec:mealy} 讨论两台 Mealy 机及其极小性。\Cref{sec:direct} 给出直接认领。\Cref{sec:formal} 介绍形式化，\cref{sec:discussion} 列出开放问题。附录给出声明索引。
 
 %% ---- s2_prelim
 \section{预备：第一篇的工具与两类新出口}
@@ -592,7 +601,7 @@ $m=1,3,4,5$ 由 \cref{sec:edge-small}，$m\ge 6$ 由 \cref{prop:edge-zone}，$m=
 \section{中央开局的障碍}
 \label{sec:obstructions}
 
-本节的证明全部是解析的：没有表，没有搜索，所有有限检查都是 \code{omega} 可判定的线性算术。为了与 Lean 的着色函数一致，\emph{本节行号从 $0$ 起}；列号仍为正文的 $1$ 至 $5$。
+本节的证明全部是解析的：不依赖外部策略表，也不含按高度增长的数据分片（仅对四个低矮种子 \code{Small3} 使用三棵深度至多 $3$、对所有 $m\ge3$ 统一的常量决策树）。为了与 Lean 的着色函数一致，\emph{本节行号从 $0$ 起}；列号仍为正文的 $1$ 至 $5$。
 
 \subsection{局面族}
 
@@ -610,7 +619,7 @@ $m=1,3,4,5$ 由 \cref{sec:edge-small}，$m\ge 6$ 由 \cref{prop:edge-zone}，$m=
 
 在 Lean 中，$\Pcap(m;s)$ 是 \code{Grand.Passive.board s (base s m)}：先给每个格子一个颜色（下面的 \cref{def:passive-colour}），再把各列按给定高度从底部截取。
 
-\paragraph{为什么叫“中央开局的障碍”。}设先手首着下中央，此后对后手的每一着都跟盖。只要中央列未满，后手每下一子，先手就在同一列盖上一子：中央列于是自底向上为 $\B\W\B\W\cdots$，侧列都是“$\W$ 在下、$\B$ 在上”的对子。中央列被后手填满的那一刻，先手无法跟盖，必须自选一列；此时的局面正是某个 $\Pcap(m;a,b,c,d)$。\Cref{prop:reach} 说明每个有界种子都能这样到达，途中无人连成四子。因此，后手只要到达一个后手必胜的 $\Pcap(m;s)$，先手的“中央开局 + 纯跟盖”就被驳倒。\Cref{thm:intro-obs} 说这样的种子至少有 $18m-29$ 个。第一篇的中央策略本来就不是纯跟盖：在 $T(0)$ 中它对 $\W_3$ 以 $\B_2$ 应对。本节的结果说明，这类偏离是必需的。
+\paragraph{为什么叫“中央开局的障碍”。}设先手首着下中央，此后对后手的每一着都跟盖。只要中央列未满，后手每下一子，先手就在同一列盖上一子：中央列于是自底向上为 $\B\W\B\W\cdots$，侧列都是“$\W$ 在下、$\B$ 在上”的对子。中央列被后手填满的那一刻，先手无法跟盖，必须自选一列；此时的局面正是某个 $\Pcap(m;a,b,c,d)$。\Cref{prop:reach} 说明每个有界种子都能这样到达，途中无人连成四子。因此，后手只要到达一个后手必胜的 $\Pcap(m;s)$，先手的“中央开局 + 纯跟盖”就被驳倒。\Cref{thm:intro-obs} 说明这样的有界种子恰好有 $18m-29$ 个。第一篇的中央策略本来就不是纯跟盖：在 $T(0)$ 中它对 $\W_3$ 以 $\B_2$ 应对。本节的结果说明，这类偏离是必需的。
 
 \begin{proposition}[可达性]
 \label{prop:reach}
@@ -1029,7 +1038,7 @@ $i$ 不是中央列（已满）。$h_i$ 为偶数且 $h_i\ge 2n_i$，所以 $(i,
 \label{tab:reps}
 \end{table}
 
-\begin{proof}[\Cref{thm:intro-obs} 的证明]
+\begin{proof}[\Cref{thm:intro-obs} 下界部分的证明]
 令 $N=18m-29=2\,\mathrm{half}(m)+1$。对 $j<N$ 定义
 \[
   \sigma_m(j)=\begin{cases}
@@ -1045,12 +1054,209 @@ $i$ 不是中央列（已满）。$h_i$ 为偶数且 $h_i\ge 2n_i$，所以 $(i,
 \emph{后手必胜。}代表元由 \cref{thm:passive} 与 \cref{lem:passive-iff}，或由 \cref{thm:cross} 得到；镜像由对称性；中心种子满足 $\mathrm{left}$ 的第~3~类 \leanref{known_loses, root_bad}。
 \end{proof}
 
-按证明方式分类，纯跟盖的种子有 $2(6m-8)+1=12m-15$ 个（含中心种子），跨列的有 $2(3m-7)=6m-14$ 个。
+按证明方式分类，纯跟盖的种子有 $2(6m-8)+1=12m-15$ 个（含中心种子），跨列的有 $2(3m-7)=6m-14$ 个。上述构造给出对所有 $m\ge3$ 的下界 \leanref{Grand.Obstructions.distinct_white_winning_roots}；下面证明其余全部有界种子都对先手安全，从而把下界推进为精确计数。
 
-\subsection{精确计数}
+\subsection{互补上界：其余种子均对先手安全}
+\label{sec:obs-upper}
+
+记 $\mathrm{known}(m;s):\iff \mathrm{left}(m;s)\vee\bigl(b=d\wedge (a,c,b)\text{ 属于跨列族}\bigr)$ \leanref{Grand.Obstructions.known}，即前一节列出的两类后手必胜种子（在左右镜像之前）。\code{v1.3.2} 的四个纯解析模块对全部 $m\ge 3$ 证明：只要有界种子 $s$ 满足 $\neg\mathrm{known}(m;s)$ 且 $\neg\mathrm{known}(m;\mathrm{rev}\,s)$，先手在 $\Pcap(m;s)$ 中就一定不败。证明按显式代数划分分成五族，逐族构造先手策略，最后组装为精确的充要条件与基数公式。
+
+\begin{lemma}[非已知种子的代数划分]
+\label{lem:obs-partition}
+设 $m\ge 3$，$s=(a,b,c,d)$ 有界，且 $\neg\mathrm{known}(m;s)$、$\neg\mathrm{known}(m;\mathrm{rev}\,s)$。则 $s$ 至少落入下列五类之一（后三类含左右镜像 $\mathrm{rev}\,s$）：
+\begin{enumerate}
+  \item $\mathrm{EasyCase}(m,s)$：八种算术情形之并——全满盘 $a=b=c=d=m$；双高边列 $a,d\ge 2$；空内侧列 $b=0$ 或 $c=0$；一侧高边列配对面矮内列（$a\ge 2\wedge c=1$ 或 $d\ge 2\wedge b=1$）；以及一步斜线即胜条件
+  \[
+    a<m\ \wedge\ \bigl((a<b\wedge a+1<c)\ \vee\ (a\ge 2\wedge a\le b\wedge a\le c+1)\bigr)
+  \]
+  及其右侧镜像 $d<m\wedge\bigl((d<c\wedge d+1<b)\vee(d\ge 2\wedge d\le c\wedge d\le b+1)\bigr)$。
+  \item $\mathrm{Small3}(s)$：四个低矮种子 $(0,1,1,0)$、$(0,1,1,1)$、$(1,1,1,0)$、$(1,1,1,1)$。
+  \item $\mathrm{SmallB2}(s)$：两个种子 $(0,2,1,1)$、$(1,2,1,1)$（及其镜像）。
+  \item $\mathrm{GroupBLt}(m,s)$：$a\le 1$，$2\le b<d<m$，且 $c=1$ 或 $(c=2\wedge a=1\wedge d\ge 3)$（及其镜像）。
+  \item $\mathrm{GroupBGt}(m,s)$：$a\le 1$，$3\le b<m$，$1\le d<b$，且 $c=1$ 或 $(c=2\wedge a=1\wedge d\ge 3)$（及其镜像）。
+\end{enumerate}
+\lean{Grand.Obstructions.partition_non_known}
+\end{lemma}
+
+\begin{proof}
+排除 $\mathrm{EasyCase}$ 后立得 $b,c\ge 1$，至多一个边列 $\ge 2$，且不触发左右任何一步斜线。若 $d\ge 2$（$a\ge 2$ 为镜像），则 $a\le 1$、$b\ge 2$；排除左一步斜线迫使 $c\le a+1$，即 $c=1$ 或 $(c=2\wedge a=1)$；当 $c=2$ 时排除右一步下降斜线迫使 $d\ge 3$。此时 $b=m$ 或 $d=m$ 落入 $\mathrm{left}$，$b=d<m$ 落入跨列族，剩下的 $b,d<m$ 且 $b\ne d$ 正分入 $\mathrm{GroupBLt}$（$b<d$）与 $\mathrm{GroupBGt}$（$d<b$）。若 $a,d\le 1$：当 $b=c=1$ 时得 $\mathrm{Small3}$；当 $b\ge 2,c=1$（$c\ge 2,b=1$ 为镜像）时排除右一步斜线迫使 $d=1$，排除 $\mathrm{left}$ 得 $b<m$，于是 $b=2$ 得 $\mathrm{SmallB2}$、$b\ge 3$ 得 $\mathrm{GroupBGt}$；当 $b,c\ge 2$ 时排除两侧一步斜线迫使 $(a,b,c,d)=(1,2,2,1)$，它已在 $\mathrm{left}$ 中。
+\end{proof}
+
+注意 $\mathrm{GroupBLt}$ 与 $\mathrm{GroupBGt}$ 的不等式链都自动蕴含 $m\ge 4$。在固定 $a\le 1,c=1$ 的切片上，这一划分给出 $(b,d)$ 平面的完整几何分解（\cref{fig:obs-plane}(a)）：纯跟盖后手胜占据两条外边界 $b=m$ 与 $d=m$，跨列族后手胜占据对角线 $b=d$，夹在中间的两个严格三角区域正是 $\mathrm{GroupBLt}$ 与 $\mathrm{GroupBGt}$。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % (a) (b, d)-plane anatomy for a = 1, c = 1, m = 6
+  \begin{scope}[x=0.76cm,y=0.72cm]
+    \node[anchor=south,font=\small] at (3.0,7.25) {(a) 切片 $a=1,c=1$ 的 $(b,d)$ 平面（$m=6$）};
+    \fill[primary!10] (1.62,2.55) -- (1.62,5.38) -- (4.45,5.38) -- cycle;
+    \fill[accent!10] (2.55,0.62) -- (5.38,0.62) -- (5.38,4.45) -- cycle;
+    \draw[gridgray!55,thin] (0,0) grid (6,6);
+    \draw[-{Stealth[length=1.8mm]},thick] (-0.25,0) -- (6.55,0) node[right,font=\scriptsize] {$b$};
+    \draw[-{Stealth[length=1.8mm]},thick] (0,-0.25) -- (0,6.55) node[above,font=\scriptsize] {$d$};
+    \foreach \x in {0,1,2,3,4,5} \node[font=\scriptsize,text=black!65] at (\x,-0.42) {\x};
+    \node[font=\scriptsize,text=warn] at (6,-0.42) {$m$};
+    \foreach \y in {0,1,2,3,4,5} \node[font=\scriptsize,text=black!65] at (-0.42,\y) {\y};
+    \node[font=\scriptsize,text=warn] at (-0.42,6) {$m$};
+    \draw[warn,very thick] (2,6) -- (6,6) -- (6,1);
+    \draw[gold,very thick,dashed] (2,2) -- (5,5);
+    % EasyCase points
+    \foreach \y in {0,...,6} \node[circle,draw=gridgray,fill=white,thick,inner sep=0pt,minimum size=1.8mm] at (0,\y) {};
+    \foreach \y in {2,...,6} \node[circle,draw=gridgray,fill=white,thick,inner sep=0pt,minimum size=1.8mm] at (1,\y) {};
+    \foreach \x in {2,...,6} \node[circle,draw=gridgray,fill=white,thick,inner sep=0pt,minimum size=1.8mm] at (\x,0) {};
+    % Small3 points
+    \foreach \y in {0,1} \node[rectangle,draw=stoneB,fill=white,thick,inner sep=0pt,minimum size=2.1mm] at (1,\y) {};
+    % SmallB2 point
+    \node[circle,draw=accent,fill=white,very thick,inner sep=0pt,minimum size=2.3mm] at (2,1) {};
+    % GroupBLt points
+    \foreach \x/\y in {2/3,2/4,2/5,3/4,3/5,4/5}
+      \node[circle,fill=primary,inner sep=0pt,minimum size=2.1mm] at (\x,\y) {};
+    % GroupBGt points
+    \foreach \x/\y in {3/1,3/2,4/1,4/2,4/3,5/1,5/2,5/3,5/4}
+      \node[circle,fill=accent,inner sep=0pt,minimum size=2.1mm] at (\x,\y) {};
+    % Cross-switch diagonal
+    \foreach \k in {2,3,4,5}
+      \node[rectangle,rotate=45,fill=gold,draw=gold!70!black,thin,inner sep=0pt,minimum size=2.2mm] at (\k,\k) {};
+    % Passive boundaries
+    \foreach \x in {2,3,4,5,6}
+      \node[rectangle,fill=warn,inner sep=0pt,minimum size=2.3mm] at (\x,6) {};
+    \foreach \y in {1,2,3,4,5}
+      \node[rectangle,fill=warn,inner sep=0pt,minimum size=2.3mm] at (6,\y) {};
+    \node[font=\scriptsize,text=primary] at (2.5,4.5) {$b<d$};
+    \node[font=\scriptsize,text=accent] at (4.5,1.5) {$d<b$};
+    \node[font=\scriptsize,text=warn] at (4.0,6.42) {$d=m$};
+    \node[font=\scriptsize,text=warn,rotate=-90] at (6.45,3.5) {$b=m$};
+    % Legend
+    \node[rectangle,fill=warn,inner sep=0pt,minimum size=2.1mm] at (-0.1,-1.12) {};
+    \node[anchor=west,font=\scriptsize] at (0.15,-1.12) {纯跟盖后手胜};
+    \node[rectangle,rotate=45,fill=gold,draw=gold!70!black,thin,inner sep=0pt,minimum size=2.0mm] at (3.25,-1.12) {};
+    \node[anchor=west,font=\scriptsize] at (3.5,-1.12) {跨列族（$b=d$）};
+    \node[circle,fill=primary,inner sep=0pt,minimum size=2.0mm] at (-0.1,-1.72) {};
+    \node[anchor=west,font=\scriptsize] at (0.15,-1.72) {\code{GroupBLt}};
+    \node[circle,fill=accent,inner sep=0pt,minimum size=2.0mm] at (2.55,-1.72) {};
+    \node[anchor=west,font=\scriptsize] at (2.8,-1.72) {\code{GroupBGt}（空心 \code{SmallB2}）};
+    \node[rectangle,draw=stoneB,fill=white,thick,inner sep=0pt,minimum size=2.0mm] at (-0.1,-2.32) {};
+    \node[anchor=west,font=\scriptsize] at (0.15,-2.32) {\code{Small3}};
+    \node[circle,draw=gridgray,fill=white,thick,inner sep=0pt,minimum size=1.8mm] at (2.55,-2.32) {};
+    \node[anchor=west,font=\scriptsize] at (2.8,-2.32) {\code{EasyCase}（均先手安全）};
+  \end{scope}
+  % (b) Double-stacked col-4 finish around row 2k
+  \begin{scope}[xshift=7.85cm,yshift=0.95cm,x=0.68cm,y=0.66cm]
+    \node[anchor=south,font=\small] at (2.5,6.47) {(b) 第~$4$~列双层收尾（高度 $2k$ 附近）};
+    \fill[softbg] (0,0) rectangle (1,5);
+    \node[font=\scriptsize,text=primary] at (0.5,5.38) {偶 $(\W\B)^*$};
+    \draw[gridgray] (0,0) grid (5,5);
+    \draw[thick] (0,5) -- (0,0) -- (5,0) -- (5,5);
+    \foreach \c in {1,...,5} \node[font=\scriptsize] at (\c-0.5,-0.48) {\c};
+    \node[anchor=east,font=\scriptsize,text=black!65] at (-0.12,0.5) {$2k{-}3$};
+    \node[anchor=east,font=\scriptsize,text=black!65] at (-0.12,1.5) {$2k{-}2$};
+    \node[anchor=east,font=\scriptsize,text=black!65] at (-0.12,2.5) {$2k{-}1$};
+    \node[anchor=east,font=\scriptsize,text=black!65] at (-0.12,3.5) {$2k$};
+    \node[anchor=east,font=\scriptsize,text=black!65] at (-0.12,4.5) {$2k{+}1$};
+    % stones
+    \node[bst] at (1.5,0.5) {};
+    \node[bst] at (1.5,3.5) {};
+    \node[wst] at (2.5,0.5) {};
+    \node[bst] at (2.5,1.5) {};
+    \node[wst] at (2.5,2.5) {};
+    \node[bst] at (2.5,3.5) {};
+    \node[wst] at (2.5,4.5) {};
+    \node[bst] at (4.5,3.5) {};
+    % double-stacked threats
+    \draw[accent,very thick,dashed] (1.5,0.5) -- (4.5,3.5);
+    \draw[primary,very thick,dashed] (1.5,3.5) -- (4.5,3.5);
+    \node[circle,draw=accent,very thick,dashed,fill=white,minimum size=4.5mm,inner sep=0pt] at (3.5,2.5) {};
+    \node[circle,draw=primary,very thick,dashed,fill=white,minimum size=4.5mm,inner sep=0pt] at (3.5,3.5) {};
+    % annotations
+    \draw[-{Stealth[length=1.6mm]},primary,thick] (5.38,3.85) -- (4.92,3.58);
+    \node[anchor=west,font=\scriptsize,text=primary,align=left] at (5.42,3.98) {横线威胁\\$(4,2k)$};
+    \draw[-{Stealth[length=1.6mm]},accent,thick] (5.38,2.18) -- (3.92,2.45);
+    \node[anchor=west,font=\scriptsize,text=accent,align=left] at (5.42,2.02) {斜线威胁\\$(4,2k{-}1)$};
+    \node[font=\scriptsize,text=black!70,align=center] at (2.5,-1.45) {$(4,2k)\notin A$ 时第~$4$~列高度永不超 $2k{-}1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{中央障碍互补上界的几何结构（行号从 $0$ 起）。(a) 固定 $a=1,c=1$、$m=6$ 时全部 $49$ 个格点 $(b,d)$ 的精确归类：两条外边界 $b=m$、$d=m$ 属于纯跟盖后手胜，对角线 $b=d$（$2\le b<m$）属于跨列族后手胜，其余格点精确分入五个先手安全族。(b) 第~$4$~列双层威胁结构：$(2,2k{-}3),(2,2k),(5,2k)$ 与中央列自带的 $(3,2k{-}2),(3,2k)$ 在第~$4$~列上下紧叠出斜线威胁 $(4,2k{-}1)$ 与横线威胁 $(4,2k)$。在 \code{GroupBGt}（取 $k=b$）中，这迫使第~$4$~列高度永远不超过 $2k{-}1$，为先手提供无限免费落子点（\code{common_col3_finish}）；在 \code{GroupBLt}（取 $k=d$）中，同一对威胁线将后手逼入斜线即胜或第 $2d$ 行横线长威胁出口。}
+\label{fig:obs-plane}
+\end{figure}
+
+\begin{proposition}[简单情形与低矮种子]
+\label{prop:easy-small3}
+对每个 $m\ge 3$ 与有界种子 $s$，若 $\mathrm{EasyCase}(m,s)$ 或 $\mathrm{Small3}(s)$ 成立，则 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$。
+\lean{Grand.Obstructions.easy_case_safe, small3_safe}
+\end{proposition}
+
+\begin{proof}
+\emph{一步源格几何。}在 $\Pcap(m;s)$ 中，任何未满侧列都以黑子封顶，且不含相邻双白子。先手在任一未满侧列 $q\ne 3$ 落一子后，这两条性质保持不变，因而全部源格都位于侧列第 $0$ 行 \leanref{play_capped_source_row0}。逐一检查经过 $(c,0)$（$c\ne 3$）的非竖直四格线：所有横线都经过 $(3,0)=\B$；除两条角斜线
+\[
+  D_L:\ (1,3),(2,2),(3,1),(4,0),\qquad
+  D_R:\ (2,0),(3,1),(4,2),(5,3)
+\]
+外，其余斜线均越出棋盘或经过 $(3,2)=\B$。
+
+\emph{简单情形 \code{EasyCase}。}满盘时 $\Pcap(m;s)$ 无白四连，直接安全。若满足左一步斜线条件，先手下第~$1$~列于 $(1,2a)$，立刻完成上升斜线 $(1,2a),(2,2a+1),(3,2a+2),(4,2a+3)$ 或下降斜线 $(1,2a),(2,2a-1),(3,2a-2),(4,2a-3)$ \leanref{left_diag_win_safe}；右侧镜像同理。其余五种情形由一步奇认领（\cref{thm:p1-claim}）闭合 \leanref{capped_one_move_claim}：$a,d\ge 2$ 时 $(1,3)$ 与 $(5,3)$ 已有黑子封死 $D_L,D_R$，任选未满侧列 $q$ 即可；$b=0$ 时下第~$2$~列于 $(2,0)$，直接封死 $D_R$，同时 $(2,2)$ 成为第~$2$~列的认领格封死 $D_L$（$c=0$ 对称）；$a\ge 2\wedge c=1$ 时 $(1,3)=\B$ 封死 $D_L$，下第~$4$~列于 $(4,2)$ 直接封死 $D_R$（$d\ge 2\wedge b=1$ 对称）。
+
+\emph{低矮种子 \code{Small3}。}$(1,1,1,0)$ 为 $(0,1,1,1)$ 的镜像，只需处理 $(0,1,1,0)$、$(0,1,1,1)$、$(1,1,1,1)$ 三个种子。在三步之内的决策树中，四个侧列的高度都不超过 $5$，所有判定只依赖侧列棋子与中央列底部 $6$ 行的交替黑子，与 $m\ge 3$ 的具体值无关。模块构造纯自然数检查器 \code{checkTree}，用内核归约一次验证三棵固定决策树（深度至多 $3$，叶子数分别为 $13$、$10$、$13$），每片叶子都落入先手即胜、奇认领或单格长威胁，从而对所有 $m\ge 3$ 统一成立。
+\end{proof}
+
+\begin{proposition}[情形 $b<d<m$]
+\label{prop:bltd}
+对每个 $m\ge 4$ 与有界种子 $s$，若 $\mathrm{GroupBLt}(m,s)$ 成立，则 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$。
+\lean{Grand.Obstructions.bltd_safe}
+\end{proposition}
+
+\begin{proof}
+先手首着下第~$5$~列于 $(5,2d)$，紧压在初始的 $(5,2d-1)=\B$ 之上：第~$5$~列由此成为唯一奇高度列（高度 $2d+1<2m$），第~$1$~列为偶高度 $(\W\B)^*$，第~$2,4$~列为偶高度且不超过 $2d-2$。
+
+维护公共不变量 \code{Common}：第~$1$~列始终保持偶高度 $(\W\B)^*$（后手下第~$1$~列时先手一律跟盖）；第~$5$~列无 $\W\W$ 对子且未满时顶为黑子，并含有 $(5,1),(5,3),(5,2d-1),(5,2d)$ 四个黑子；第~$2,4$~列除 $(2d-2,2d-1)$ 外无 $\W\W$ 对子，且高度不等于 $2d-1$ 时顶为黑子。由此全部源格只能出现在 $\{(1,0),(2,0),(2,2d-1),(4,0),(4,2d-1),(5,0)\}$ 六格中。经过它们的非竖直四格线要么撞上现有黑子或边界，要么经过第~$1$~列的奇数行 $(1,3)$ 或 $(1,2d-1)$，因此后手单步落子永远无法连四 \leanref{common_dead, common_white_safe}。
+
+在 \code{Common} 之上维持四阶段奇偶不变量 \code{Phase}，每个阶段恰有第~$2,4,5$~列之一为奇高度：
+\begin{itemize}
+  \item \emph{阶段 \code{u4}}（第~$5$~列奇，第~$2,4$~列偶且 $\le 2d-2$）：对未达高度 $2d-2$ 的着法跟盖。若 $\W$ 下第~$2$~列于 $2d-2$，换手下第~$5$~列转入 \code{u1}。若 $\W$ 下第~$4$~列于 $2d-2$：若此时第~$2$~列高度也恰为 $2d-2$（已有 $(2,2d-3)=\B$），跟盖 $(4,2d-1)$ 立刻完成斜线 $(2,2d-3),(3,2d-2),(4,2d-1),(5,2d)$ \leanref{diag_win}；否则换手下第~$5$~列转入 \code{u3a}。若 $\W$ 填满第~$5$~列，按第~$2$~列是否达 $2d-2$ 分别下第~$2$~列（入 \code{u1}）或第~$4$~列（入 \code{u3a}）。
+  \item \emph{阶段 \code{u1}}（第~$2$~列奇 $\ge 2d-1$ 且有 $(2,2d-3)=\B$，高度 $\ge 2d+1$ 时有 $(2,2d)=\B$；第~$4$~列偶 $\le 2d-2$，第~$5$~列偶）：$\W$ 下第~$4$~列于 $2d-2$ 时跟盖 $(4,2d-1)$ 斜线即胜；$\W$ 填满第~$2$~列时（此时必有 $(2,2d)=\B$），先手下第~$4$~列，落入目标格 $(4,2d)$、第 $2d$ 行横线威胁与偶列集 $Q=\{1,5\}$ 的单格长威胁出口 \leanref{longThreat_exit}；其余跟盖。
+  \item \emph{阶段 \code{u3a}}（第~$4$~列奇 $\le 2d-1$，第~$2$~列偶 $\le 2d-2$，第~$5$~列偶）：$\W$ 下第~$2$~列于 $2d-2$ 时，若第~$4$~列高度恰为 $2d-1$ 则下 $(4,2d-1)$ 斜线即胜，否则下第~$4$~列转入 \code{u1}；$\W$ 下第~$4$~列于 $2d-1$ 时跟盖 $(4,2d)=\B$ 转入 \code{u3b}；其余跟盖。
+  \item \emph{阶段 \code{u3b}}（第~$4$~列奇 $\ge 2d+1$ 且有 $(4,2d)=\B$；第~$2$~列偶 $\le 2d-2$，第~$5$~列偶）：$\W$ 下第~$2$~列于 $2d-2$ 时下第~$4$~列（$Q=\{1,4,5\}$），或填满第~$4$~列时下第~$2$~列（$Q=\{1,5\}$），均落入目标格 $(2,2d)$ 的横线长威胁出口；其余跟盖。
+\end{itemize}
+由两步不变量归纳原理 \code{safe_of_inv2_exit} 得证。
+\end{proof}
+
+\begin{proposition}[情形 $d<b<m$ 与 $\mathrm{SmallB2}$]
+\label{prop:bgtd-smallb2}
+对每个 $m\ge 3$ 与 $s\in\mathrm{SmallB2}$，以及每个 $m\ge 4$ 与满足 $\mathrm{GroupBGt}(m,s)$ 的有界种子 $s$，都有 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$。
+\lean{Grand.Obstructions.small_b2_safe, bgtd_safe}
+\end{proposition}
+
+\begin{proof}
+\emph{受支撑白子与两个收尾引擎。}模块 \code{ObstructionBGtD} 维护受支撑白子不变量 \code{Supp}：显式追踪允许出现 $\W\W$ 叠放或潜在 $\W\W$ 顶格的例外集 $A(c,r)$，其余格上白子只能落在第 $0$ 行或压在黑子之上，且无未满列顶三。结合第一篇的下移引理（\cref{lem:p1-shift}），只要经过第 $0$ 行源格与 $A$ 中每个允许例外的非竖直四格线都含黑子、越界或被保护谓词挡住，后手下一步就不能连四 \leanref{no_white_G}。对底行仅存的两条危险斜线 $D_L,D_R$，除用现有黑子直接封堵外，还使用间接威慑 \leanref{DLGuarded, DRGuarded}：若 $(4,5)=\B$ 且 $(1,3)\notin A$，则 $(1,2)$ 不可能为黑子（否则 $(1,2),(2,3),(3,4),(4,5)$ 早已黑四连），也不能承托白子 $(1,3)$（否则违反 $(1,3)\notin A$），从而 $D_L$ 被看守；$(2,5)=\B\wedge(4,3)=\B\wedge(5,3)\notin A$ 对称地看守 $D_R$。由此建立两个复用引擎：
+\begin{enumerate}
+  \item \emph{常规跟盖引擎}（\code{ordinary_safe}）：一旦 $D_L,D_R$ 均被看守且 $A$ 中所有允许例外都被现有黑子静态封死，先手此后一律跟盖（后手填满某列时任选未满列）即安全。
+  \item \emph{第~$4$~列双层收尾}（\code{common_col3_finish}，见 \cref{fig:obs-plane}(b)）：一旦集齐 $(2,2b-3)=\B$、$(2,2b)=\B$ 与 $(5,2b)=\B$，连同中央列自带的 $(3,2b-2)=\B$ 与 $(3,2b)=\B$，在第~$4$~列上下紧叠出斜线威胁 $(4,2b-1)$ 与横线威胁 $(4,2b)$。只要 $(4,2b)\notin A$ 且先手尚未连四，第~$4$~列高度便永不达到 $2b$（否则 $(4,2b-1)$ 必为白子，而 $(4,2b)$ 既不能为黑子也不能成为 $\W\W$ 例外）。于是先手保持第~$1$~列偶高度 $(\W\B)^*$、其余列跟盖，并在后手填满任一列时把免费着法投入第~$4$~列。
+\end{enumerate}
+
+\emph{低位情形 \code{SmallB2}。}对 $(0,2,1,1)$ 与 $(1,2,1,1)$，先手首着下第~$4$~列于 $(4,2)=\B$ 直接封死 $D_R$，并保持第~$1$~列偶高度。若 $\W$ 下第~$2$~列或第~$5$~列，先手下 $(4,3)=\B$ 造出第~$4$~列竖直三黑子，迫使 $\W$ 堵 $(4,4)$，先手跟盖 $(4,5)=\B$ 立刻以间接威慑看守 $D_L$，随后转入 \code{ordinary_safe}（或在 \code{small_b2_wait_1_or_4}、\code{small_b2_preserve_1_to_6} 中保持第~$2$~列奇高度至 $(2,6)=\B$ 后转入）。若 $\W$ 下 $(4,3)$，先手跟盖 $(4,4)=\B$；此后 $\W$ 改下边列或第~$2$~列时先手补 $(4,5)=\B$ 直接入 \code{ordinary_safe}，续下 $(4,5)$ 时先手下 $(2,4)=\B$ 建立第 $4$ 行横线威慑并沿 \code{small_b2_row4_chase}、\code{small_b2_row4_finish} 闭合。
+
+\emph{情形 \code{GroupBGt}。}先手首着下第~$2$~列于 $(2,2b)=\B$，使第~$2$~列成为唯一奇高度列，并在第~$2$~列低于 $2b$ 的奇数行与高于 $2b$ 的偶数行保持黑子 \leanref{BGtBase, Col1EvenAbove}。在开局阶段 \code{bgtd_open} 中，对第~$1,2,4$~列以及高度小于 $2b-2$ 的第~$5$~列均跟盖；第~$4$~列一旦被推至 $(4,5)=\B$，结合已有 $(2,5)=\B$ 与 $(4,3)=\B$ 立刻同时看守 $D_L,D_R$ 而入 \code{ordinary_safe}。若 $\W$ 先填满第~$2$~列，先手换手下第~$5$~列：第~$5$~列高度 $\ge 4$ 时进入 \code{bgtd_preserve_4_to_n}，保持第~$5$~列为唯一奇列直至铺出 $(5,2b)=\B$ 后汇入第~$4$~列双层收尾；$h_4=4,h_5=2$ 时 $(5,2)=\B$ 立刻沿斜线 $(2,5),(3,4),(4,3),(5,2)$ 取胜；$h_4=h_5=2$ 时经 \code{bgtd_ceil22_after_b42} 子阶段汇入两个收尾引擎之一。若 $\W$ 把第~$5$~列推到高度 $2b-2$，先手主动换手：$b\ge 4$ 时改下第~$2$~列使第~$5$~列成为唯一奇列（\code{bgtd_sw_b4_wait}），后续按分支分别汇入斜线即胜、\code{ordinary_safe}，或经 \code{bgtd_sw_b4_deny_diag} 转入保持第~$4$~列唯一奇高度直至 $(4,2b)$ 横线即胜的 \code{bgtd_preserve_3_to_n}；$b=3$ 时改下第~$4$~列使第~$2,4,5$~三列同为奇高度（\code{bgtd_sw_b3_3odd}），借第~$1$~列底部的斜线迫着（\code{bgtd_sw_b3_force0_0/2/4}）或 \code{bgtd_preserve_3_to_n} 汇入同一两个收尾引擎。
+\end{proof}
+
+\begin{theorem}[精确刻画与精确计数]
+\label{thm:obs-exact}
+对每个 $m\ge 3$ 与有界种子 $s=(a,b,c,d)\in\{0,\dots,m\}^4$：
+\begin{enumerate}
+  \item 若 $\neg\mathrm{known}(m;s)$ 且 $\neg\mathrm{known}(m;\mathrm{rev}\,s)$，则 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$；
+  \item $\neg\CanAvoidLoss_{2m}(\B,\Pcap(m;s))\iff \exists\, j\in\{0,\dots,18m-30\},\ \sigma_m(j)=s$；
+  \item $\bigl|\bigl\{s\in\{0,\dots,m\}^4 : \neg\CanAvoidLoss_{2m}(\B,\Pcap(m;s))\bigr\}\bigr| = 18m-29$。
+\end{enumerate}
+\lean{Grand.Obstructions.non_known_safe, white_winning_iff_roots, exact_white_winning_roots_card}
+\end{theorem}
+
+\begin{proof}
+第~1~条由 \cref{lem:obs-partition}、\cref{prop:easy-small3,prop:bltd,prop:bgtd-smallb2} 与左右镜像对称性 \code{C4W5.safe_of_mirror}（\code{mirror_root}）直接拼出；落入 $\mathrm{GroupBLt}$ 或 $\mathrm{GroupBGt}$ 时由定义自动有 $m\ge 4$。第~2~条的右推左即前一节的下界；左推右由第~1~条知 $\mathrm{known}(m;s)$ 或 $\mathrm{known}(m;\mathrm{rev}\,s)$ 必成立，而 \code{known_eq_rep_or_centre} 逐类核验每个满足 $\mathrm{known}$ 的有界种子要么是中心种子 $(1,2,2,1)$，要么等于某个代表元 $\rho_m(i)$（$i<\mathrm{half}(m)$），因而必落在 $\sigma_m$ 的像中。第~3~条将 $\sigma_m$ 的单射性（\code{roots_injective}）与第~2~条的满射性合为双射，由 \code{Fintype.card_congr} 即得精确基数 $18m-29$。这完成了 \cref{thm:intro-obs} 的全部证明。
+\end{proof}
+
+\subsection{小高度真实博弈值对照}
 \label{sec:obs-tools}
 
-\Cref{thm:intro-obs} 在 Lean 中是对所有 $m\ge3$ 的下界。对 $m\le8$，计数是精确的：对全部 $(m+1)^4$ 个有界种子在真实棋盘上穷举求解，双方策略不受限制，结果见 \cref{tab:caps}。$m\ge3$ 时后手必胜的种子恰为 $18m-29$ 个；$m=2$ 时有 $15$ 个，低高度的边界情形使线性律从 $m=3$ 起才成立。
+\Cref{thm:obs-exact} 已在 Lean 中对全部 $m\ge3$ 证明了精确计数 $18m-29$。作为与 Lean 相互独立的核验，我们对 $m\le8$ 的全部 $(m+1)^4$ 个有界种子在真实棋盘上穷举求解，双方策略不受限制，结果见 \cref{tab:caps}。穷举不仅在 $m=3,\dots,8$ 上逐项印证了后手胜恰为 $18m-29$ 个，还给出先手安全局面中“和棋”与“先手胜”的精确拆分，并展示 $m=2$ 的边界值 $15$：低高度的边界情形使线性律从 $m=3$ 起才成立。
 
 \begin{table}[ht]
 \centering\small
@@ -1622,7 +1828,7 @@ $H\ge12$ 用 \cref{prop:edge-zone} 的同一种 $K=10$ 分区，但每行多记�
 
 所以这五个子根上，先手根本不需要策略表：此刻就存在一个奇认领，第一篇的认领定理直接给出不败。适用高度也从 $H\ge10$ 降到了 $H\ge6$。
 
-v1.3 还给出了五个包装定理 \code{C4W5.Edge.Direct.Z8_G1.safe} 等，形式为“$8+2\le H$ 时安全”，与第一篇分区证书的适用范围一致。这些包装与第一篇 \code{CompactZone} 中的对应定理类型相同，各自独立通过内核检查。第一篇的组装模块仍引用原来的分区证书：\code{v1.3.0} 与 \code{v1.3.1} 有意保持 \code{v1.2.0} 的全部 $1{,}339$ 个模块与第一篇稿件不变，使两篇论文可以分别引用与复现。
+v1.3 还给出了五个包装定理 \code{C4W5.Edge.Direct.Z8_G1.safe} 等，形式为“$8+2\le H$ 时安全”，与第一篇分区证书的适用范围一致。这些包装与第一篇 \code{CompactZone} 中的对应定理类型相同，各自独立通过内核检查。第一篇的组装模块仍引用原来的分区证书：\code{v1.3.0}--\code{v1.3.2} 有意保持 \code{v1.2.0} 的全部 $1{,}339$ 个模块与第一篇稿件不变，使两篇论文可以分别引用与复现。
 
 %% ---- s8_formal
 \section{形式化与复现}
@@ -1636,9 +1842,12 @@ v1.3.0 在 v1.2.0 的 $1{,}339$ 个模块之上新增 $48$ 个，共 $1{,}387$ �
   \item $22$ 个生成的数据与分片模块，在发行附件 \code{c4w5-edge-source.zip} 中（$6{,}829{,}742$ 字节，SHA-256 以 \code{bce5e378} 开头），包括 \code{B0H4Loss}、\code{QuickData}、\code{QuickPart0}--\code{2}、\code{QuickChecked}、\code{SwitchData}、\code{SwitchPart0}--\code{4}、\code{SwitchReceipt}、\code{CreditData}、\code{CreditPart0}--\code{4}、\code{CreditReceipt}、\code{MealyData}、\code{MealyReceipt}。
 \end{itemize}\end{sloppypar}
 \begin{sloppypar}
-\code{v1.3.1} 在 \code{lean/C4W5/Edge/} 下再加入十个理论与入口模块：\code{ZeroStretchUnified}、\code{ObstructionReach}、\code{SwitchSmallKernel}、\code{SmallSwitchOptimal}、\code{MealyMinimality}、\code{CursorBridge}、\code{QuickCursorReceipt}、\code{CursorReceipt}、\code{DependencyAudit}、\code{ZeroStretchAudit}；另有三组各 $16$ 片的生成分片 \code{SmallSwitchPart0}--\code{15}、\code{QuickCursorPart0}--\code{15} 与 \code{CursorPart0}--\code{15}，数据分别在 \code{SmallSwitchData}、\code{QuickCursorData} 与 \code{CursorData}。
+\code{v1.3.1} 在 \code{lean/C4W5/Edge/} 下再加入十个理论与入口模块：\code{ZeroStretchUnified}、\code{ObstructionReach}、\code{SwitchSmallKernel}、\code{SmallSwitchOptimal}、\code{MealyMinimality}、\code{CursorBridge}、\code{QuickCursorReceipt}、\code{CursorReceipt}、\code{DependencyAudit}、\code{ZeroStretchAudit}；另有 $51$ 个生成的数据与分片模块存放在发行附件 \code{c4w5-edge-v131-source.zip} 中（$868{,}513$ 字节，SHA-256 以 \code{444ad004} 开头），包括三组各 $16$ 片的生成分片 \code{SmallSwitchPart0}--\code{15}、\code{QuickCursorPart0}--\code{15}、\code{CursorPart0}--\code{15} 及其对应数据模块 \code{SmallSwitchData}、\code{QuickCursorData}、\code{CursorData}。
 \end{sloppypar}
-入口文件 \code{lean/CheckEndpoints.lean} 用 \code{example} 固定了第一篇的 $3$ 个与本文的 $11$ 个公开声明的类型，并打印它们的公理依赖。本文的 $11$ 个是：
+\begin{sloppypar}
+\code{v1.3.2} 在 \code{lean/C4W5/Edge/} 下再加入四个纯解析模块：\code{ObstructionEasy}（$1{,}503$ 行）、\code{ObstructionBLtD}（$1{,}305$ 行）、\code{ObstructionBGtD}（$4{,}004$ 行）与 \code{ObstructionExact}（$294$ 行），合计 $7{,}106$ 行，不含任何生成数据分片。
+\end{sloppypar}
+入口文件 \code{lean/CheckEndpoints.lean} 用 \code{example} 固定了全部 $44$ 个公开声明的类型并打印它们的公理依赖，包括第一篇的 $3$ 个、\code{v1.3.0} 的 $11$ 个、\code{v1.3.1} 的 $21$ 个与 \code{v1.3.2} 的 $9$ 个。其中 \code{v1.3.0} 的 $11$ 个是：
 \begin{quote}\small
 \code{Grand.Quick.black_nonloss_five_columns}，\code{Grand.Quick.safe_edge_iff}，\code{Grand.Quick.draw_edge_iff}，\\
 \code{Grand.Obstructions.distinct_white_winning_roots}，\\
@@ -1656,6 +1865,12 @@ v1.3.0 在 v1.2.0 的 $1{,}339$ 个模块之上新增 $48$ 个，共 $1{,}387$ �
 \code{Grand.Cursor.Bridge.bankTrace_eq_mealy_credit}，\code{bankTrace_eq_mealy_quick}，\\
 \code{Grand.Cursor.QuickData.compact_all_roots_trace_eq}，\code{compact_strategy_minimal}，\\
 \code{Grand.Cursor.Data.five_all_roots_trace_eq}，\code{five_strategy_minimal}。
+\end{quote}
+\code{v1.3.2} 新增的公开声明是：
+\begin{quote}\small
+\code{Grand.Obstructions.partition_non_known}，\code{easy_case_safe}，\code{small3_safe}，\\
+\code{bltd_safe}，\code{small_b2_safe}，\code{bgtd_safe}，\\
+\code{non_known_safe}，\code{white_winning_iff_roots}，\code{exact_white_winning_roots_card}。
 \end{quote}
 复现脚本要求每个声明的公理集合是 \code{propext}、\code{Classical.choice}、\code{Quot.sound} 三者组成的集合的非空子集。证明在 Lean~4 \cite{lean4} 与 Mathlib \cite{mathlib} 上完成。所有有限检查都用 \code{decide +kernel}，没有 \code{sorry}，也没有 \code{native_decide}。工具链为 Lean \code{v4.34.0-rc2}（提交 \code{6a10ac8c}），Mathlib 固定在提交 \code{cecebc30}。
 
@@ -1679,9 +1894,11 @@ Mealy 机 & \code{MealyData} & 两台机器 & $49{,}869$ / $77{,}223$ 态 \\
 按高度预算下界 & \code{SmallSwitchPart0}--\code{15} & $H=2,4,6$ 反驳表 & $3$ / $864$ / $43{,}789$ 行 \\
 机器与策略表 & \code{QuickCursorPart0}--\code{15} & 逐行连接检查 & $6$ 个根 \\
  & \code{CursorPart0}--\code{15} & 逐行连接检查 & $6$ 个根 \\
+\midrule
+中央障碍上界与精确计数 & \code{ObstructionEasy/BLtD/BGtD/Exact} & 纯解析证明（$4$ 模块） & 无表 \\
 \bottomrule
 \end{tabular}
-\caption{新增证书。横线以上为 \code{v1.3.0}，行数取自发行收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}，\code{B0H4Loss} 的规模按 \code{B0H4Loss.lean} 中的结点定义计；横线以下为 \code{v1.3.1}。}
+\caption{新增证书与解析模块。第一段为 \code{v1.3.0}，行数取自发行收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}，\code{B0H4Loss} 的规模按 \code{B0H4Loss.lean} 中的结点定义计；第二段为 \code{v1.3.1}；第三段为 \code{v1.3.2}。}
 \label{tab:sizes}
 \end{table}
 
@@ -1697,7 +1914,9 @@ Mealy 机 & \code{MealyData} & 两台机器 & $49{,}869$ / $77{,}223$ 态 \\
 
 \code{v1.3.0} 保留 \code{v1.2.0} 的全部 $1{,}339$ 个模块，新增 $48$ 个，共 $1{,}387$ 个项目模块，在锁定工具链下全部通过内核验收；验收回执 \code{receipts/EDGE_V130_ACCEPTANCE.json} 记录了每个手写模块与发行附件的 SHA-256 摘要、各证书的行数与分片数，以及上述 $11$ 个公开声明。新的 Lean 进程对这些声明打印公理，结果都只依赖 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。\code{v1.3.0} 的公开复验运行（GitHub Actions，编号 \code{47833902784}）的三项作业 Verify Lean Proof、Edge Companion 与 Check Tables 全部通过。
 
-\code{v1.3.1} 的新增模块在 WSL2 x86-64 Linux 上用同一锁定工具链从源码完整编译。三组连接与反驳检查的用时为：\code{QuickCursorPart0}--\code{15} 共 $651.8$ 秒，\code{QuickCursorReceipt} $13.7$ 秒；\code{CursorPart0}--\code{15} 共 $1{,}011.3$ 秒，\code{CursorReceipt} $102.4$ 秒；\code{SmallSwitchPart0}--\code{15} 共 $213.4$ 秒，\code{SmallSwitchOptimal} $10.7$ 秒。全部新增声明的公理都在上述三条之内；桥接定理（\cref{thm:bridge}）只用 \code{propext} 与 \code{Quot.sound}。
+\code{v1.3.1} 的新增模块在 WSL2 x86-64 Linux 上用同一锁定工具链从源码完整编译。三组连接与反驳检查的用时为：\code{QuickCursorPart0}--\code{15} 共 $651.8$ 秒，\code{QuickCursorReceipt} $13.7$ 秒；\code{CursorPart0}--\code{15} 共 $1{,}011.3$ 秒，\code{CursorReceipt} $102.4$ 秒；\code{SmallSwitchPart0}--\code{15} 共 $213.4$ 秒，\code{SmallSwitchOptimal} $10.7$ 秒。全部新增声明的公理都在上述三条之内；桥接定理（\cref{thm:bridge}）只用 \code{propext} 与 \code{Quot.sound}。\code{v1.3.1} 的公开复验运行（GitHub Actions，编号 \code{47887367276}）的两项作业 Lean theorem and axiom audit 与 Bilingual manuscripts and certificate generator 全部通过，验收了全部 $1{,}448$ 个模块与 $35$ 个公开声明。
+
+\code{v1.3.2} 的四个新增模块在同一 WSL2 x86-64 Linux 环境与锁定工具链（全核 \code{-j 16}）下清除缓存后从源码完整编译，全部零错误、零警告。各模块用时为：\code{ObstructionEasy} $58.05$ 秒，\code{ObstructionBLtD} $53.59$ 秒，\code{ObstructionBGtD} $81.44$ 秒，\code{ObstructionExact} $13.50$ 秒。独立的下游签名锚定与公理核验（导入 \code{C4W5.Edge.ObstructionExact}，用时 $17.11$ 秒）确认上述 $9$ 个公开声明无 \code{sorry}、无 \code{native_decide}，每条都严格只依赖 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。
 
 与 Lean 相互独立的核验：
 
@@ -1723,7 +1942,6 @@ Mealy 机 & \code{MealyData} & 两台机器 & $49{,}869$ / $77{,}223$ 态 \\
   \item \emph{中央开局下能否不用拉伸？}\Cref{thm:intro-edge} 说明，对五列偶数高度的先手不败，换一个首着就不需要拉伸。更窄的问题仍然开放：\emph{在中央开局下}是否存在一份固定高度的分区证书？\Cref{sec:obstructions} 说明中央开局的先手必须偏离跟盖，而第一篇的策略在偏离之后用拉伸处理随之出现的无界墙。
   \item \emph{边列的概念性证明。}边列开局之后，后手无法筑起随高度增长、且在底部之外仍有威胁的结构；超出底部的局面都被三类出口截住。把这一点写成不依赖 $54{,}997$ 行数据的证明，会是真正的进步。
   \item \emph{高处的预算。}\Cref{prop:per-height} 确定了 $H\le8$ 的最优预算。对每个固定的 $H\ge10$，上界是 $5$；下界是否仍为 $5$？这需要逐高度的反驳证书，或一个统一的下界论证。
-  \item \emph{障碍计数的上界。}\Cref{thm:intro-obs} 在 Lean 中是对所有 $m\ge3$ 的下界 $18m-29$，穷举给出 $m=3,\dots,8$ 的计数恰为 $18m-29$（\cref{tab:caps}）。对所有 $m\ge3$ 证明“恰好”，需要对其余每个有界种子证明 $\CanAvoidLoss_{2m}(\B,\Pcap(m;s))$。
   \item \emph{更宽的棋盘。}标准的 $7\times6$ 棋盘是先手胜 \cite{allis1988,allen1989}。“换首着以避开无界结构”与“把偏离跟盖计为资源”这两个想法本身并不依赖列数。
 \end{enumerate}
 
@@ -1740,7 +1958,7 @@ GPT, Claude and Gemini.
 五列四子棋全高度证明的 Lean~4 源码、证书与内核验收日志，\code{v1.2.0}。\url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.2.0}。
 
 \bibitem{c4w5v13}
-五列四子棋：边列开局伴随形式化，\code{v1.3.0}（含收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}），及其补充 \code{v1.3.1}。\url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.0}。
+五列四子棋：边列开局伴随形式化，\code{v1.3.0}（含收据 \code{receipts/EDGE_V130_ACCEPTANCE.json}），及其补充 \code{v1.3.1} 与 \code{v1.3.2}。\url{https://github.com/wugang6812/five-column-connect-four/releases}（\code{v1.3.0}--\code{v1.3.2}）。
 
 \bibitem{allis1988}
 {\latinrm
@@ -1784,7 +2002,7 @@ The mathlib Community.
 \section{Lean 声明索引}
 \label{app:index}
 
-下表按正文顺序列出本文引用的 Lean 声明。命名空间 \code{Grand} 下的声明都在 \code{lean/C4W5/Edge/} 中，或在发行附件 \code{c4w5-edge-source.zip} 的生成模块中。
+下表按正文顺序列出本文引用的 Lean 声明。命名空间 \code{Grand} 下的声明都在 \code{lean/C4W5/Edge/} 中，或在发行附件 \code{c4w5-edge-source.zip} 与 \code{c4w5-edge-v131-source.zip} 的生成模块中。
 
 \begin{center}\small
 \begin{longtable}{@{}L{5.6cm}L{6.4cm}@{}}
@@ -1812,7 +2030,12 @@ The mathlib Community.
 \cref{lem:passive-iff} & \code{Grand.CapArithmetic.left_iff}，\code{passive_iff} \\
 \cref{def:cross}--\cref{thm:cross} & \code{Grand.Cross.family}，\code{highB}，\code{cross_loss_depth}，\code{capped_cross_family}，\code{capped_cross_mirror} \\
 \cref{lem:reps} & \code{Grand.Obstructions.representative}，\code{repIndex}，\code{rep_index} \\
-\cref{thm:intro-obs} & \code{Grand.Obstructions.distinct_white_winning_roots} \\
+\cref{thm:intro-obs}（下界） & \code{Grand.Obstructions.distinct_white_winning_roots} \\
+\cref{lem:obs-partition} & \code{Grand.Obstructions.EasyCase}，\code{Small3}，\code{SmallB2}，\code{GroupBLt}，\code{GroupBGt}，\code{partition_non_known} \\
+\cref{prop:easy-small3} & \code{Grand.Obstructions.easy_case_safe}，\code{small3_safe} \\
+\cref{prop:bltd} & \code{Grand.Obstructions.bltd_safe} \\
+\cref{prop:bgtd-smallb2} & \code{Grand.Obstructions.small_b2_safe}，\code{bgtd_safe} \\
+\cref{thm:obs-exact}、\cref{thm:intro-obs} & \code{Grand.Obstructions.non_known_safe}，\code{white_winning_iff_roots}，\code{exact_white_winning_roots_card} \\
 \cref{def:credit} & \code{Grand.Switch.charge}，\code{Holds}，\code{CanWithCredit} \\
 \cref{lem:credit-basic} & \code{Grand.Credit.monotone}，\code{toSafe}，\code{empty_of_credit} \\
 \cref{lem:zero-cost} & \code{Grand.Credit.ofFree}，\code{ofReplies}，\code{claim}，\code{long} \\

@@ -2611,9 +2611,34 @@
  "C4W5.Edge.MealyReceipt": [
   "C4W5.Edge.MealyData"
  ],
+ "C4W5.Edge.ObstructionBGtD": [
+  "C4W5.Edge.ObstructionCount",
+  "C4W5.Theory.ClaimStretch",
+  "LongThreat",
+  "Mathlib.Tactic.FinCases"
+ ],
+ "C4W5.Edge.ObstructionBLtD": [
+  "C4W5.Edge.ObstructionCount",
+  "C4W5.Theory.ClaimStretch",
+  "LongThreat",
+  "Mathlib.Tactic.FinCases"
+ ],
  "C4W5.Edge.ObstructionCount": [
   "C4W5.Edge.PassiveReceipt",
   "C4W5.Edge.CrossReceipt"
+ ],
+ "C4W5.Edge.ObstructionEasy": [
+  "C4W5.Edge.ObstructionCount",
+  "C4W5.Theory.ClaimStretch",
+  "LongThreat",
+  "Mathlib.Tactic.FinCases"
+ ],
+ "C4W5.Edge.ObstructionExact": [
+  "C4W5.Edge.ObstructionCount",
+  "C4W5.Edge.ObstructionEasy",
+  "C4W5.Edge.ObstructionBLtD",
+  "C4W5.Edge.ObstructionBGtD",
+  "Mathlib.Data.Fintype.Card"
  ],
  "C4W5.Edge.ObstructionReach": [
   "C4W5.Edge.ObstructionCount",

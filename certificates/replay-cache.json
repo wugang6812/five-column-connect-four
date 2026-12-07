@@ -1,8 +1,8 @@
 {
- "release": "v1.3.1",
+ "release": "v1.3.2",
  "binds": {
-  "certificates/modules.json": "88308321705a8942db3bc9ab64a5253d3adbee2c86198e179031d84d96c70591",
-  "certificates/imports.json": "bbcdebdec7e4153ade49e3947f31c4d8b412ab1ffd2b92c240bf971d36bf258b",
+  "certificates/modules.json": "f782ea7f7d002271cd1a946eff6d0497f559cbc1c56fad9d356a961459e798f7",
+  "certificates/imports.json": "a8727d94ae0c9dff2645750b84f71bfe8ade5d9c13786d072d5c6bba8e146d0f",
   "certificates/objects.json": "c600592f4f07b811d2a2c97f0ebd22041b44cd22634464c6f7d22f5d62b3b2ae",
   "lean/lake-manifest.json": "82214440113ab2e88ad7764e23e148746fe79e8567f79709bf4ee940fdc6c48c",
   "lean/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88"

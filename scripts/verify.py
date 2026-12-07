@@ -49,11 +49,21 @@ ENDPOINTS = (
     "Grand.Cursor.QuickData.compact_strategy_minimal",
     "Grand.Cursor.Data.five_all_roots_trace_eq",
     "Grand.Cursor.Data.five_strategy_minimal",
+    "Grand.Obstructions.partition_non_known",
+    "Grand.Obstructions.easy_case_safe",
+    "Grand.Obstructions.small3_safe",
+    "Grand.Obstructions.bltd_safe",
+    "Grand.Obstructions.small_b2_safe",
+    "Grand.Obstructions.bgtd_safe",
+    "Grand.Obstructions.non_known_safe",
+    "Grand.Obstructions.white_winning_iff_roots",
+    "Grand.Obstructions.exact_white_winning_roots_card",
 )
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 MATHLIB = (
     "Mathlib.Algebra.BigOperators.Fin", "Mathlib.Algebra.Order.BigOperators.Group.Finset",
     "Mathlib.Data.Fin.VecNotation", "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Card",
     "Mathlib.Tactic.Choose", "Mathlib.Tactic.FinCases", "Mathlib.Tactic.IntervalCases",
     "Mathlib.Tactic.NormNum", "Mathlib.Tactic.Push",
 )
@@ -138,6 +148,8 @@ def build(args, files):
             "C4W5.Edge.MealyMinimality", "C4W5.Edge.CursorBridge",
             "C4W5.Edge.QuickCursorReceipt", "C4W5.Edge.CursorReceipt",
             "C4W5.Edge.DependencyAudit", "C4W5.Edge.ZeroStretchAudit",
+            "C4W5.Edge.ObstructionEasy", "C4W5.Edge.ObstructionBLtD",
+            "C4W5.Edge.ObstructionBGtD", "C4W5.Edge.ObstructionExact",
         )
         if (
             cached - graph.keys()

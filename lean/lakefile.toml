@@ -1,5 +1,5 @@
 name = "C4W5"
-version = "1.3.1"
+version = "1.3.2"
 defaultTargets = ["FiveColumnProof"]
 
 [[require]]
@@ -10,4 +10,4 @@ rev = "cecebc3014fd27da46b2899d7639ea643a444a51"
 [[lean_lib]]
 name = "FiveColumnProof"
 roots = ["C4W5", "Connect4Proof", "EvenClaimSharded", "EvenClaimWide", "FiveColumns", "FiveColumnsInfinite_PureCore", "LongThreat", "LongThreatBits", "LongThreatCheck", "LongThreatDefs", "LongThreatLeaf", "LongThreatStretch", "PublicTypeAudit", "SG3CheckedRoot", "SG3LongPacked", "WindowBank", "WindowLongGate", "WindowLongGateFast", "WindowStretch", "WindowStretchExtra", "experiments"]
-globs = ["C4W5.FiveColumnsUnified", "PublicTypeAudit", "FiveColumnsInfinite_PureCore", "C4W5.Edge.All", "C4W5.Edge.ZeroStretchUnified", "C4W5.Edge.ObstructionReach", "C4W5.Edge.SmallSwitchOptimal", "C4W5.Edge.QuickCursorReceipt", "C4W5.Edge.CursorReceipt", "C4W5.Edge.ZeroStretchAudit"]
+globs = ["C4W5.FiveColumnsUnified", "PublicTypeAudit", "FiveColumnsInfinite_PureCore", "C4W5.Edge.All", "C4W5.Edge.ZeroStretchUnified", "C4W5.Edge.ObstructionReach", "C4W5.Edge.SmallSwitchOptimal", "C4W5.Edge.QuickCursorReceipt", "C4W5.Edge.CursorReceipt", "C4W5.Edge.ZeroStretchAudit", "C4W5.Edge.ObstructionExact"]

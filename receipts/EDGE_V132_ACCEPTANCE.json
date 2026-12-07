@@ -1,0 +1,76 @@
+{
+  "release": "v1.3.2",
+  "preserves_v120_modules": 1339,
+  "preserves_v130_companion_modules": 48,
+  "preserves_v131_modules": 61,
+  "added_v132_modules": 4,
+  "total_project_modules": 1452,
+  "cached_linux_objects": 1364,
+  "fresh_modules_in_quick_replay": 88,
+  "v132_exact_obstruction_upper_bound": {
+    "pure_analytic_modules_in_git": {
+      "C4W5/Edge/ObstructionEasy.lean": {
+        "sha256": "25236016991166d32d28351361d99cabf8de4b470d213c537a84f007effacbff",
+        "bytes": 67145,
+        "lines": 1503,
+        "wsl2_compile_seconds": 58.05
+      },
+      "C4W5/Edge/ObstructionBLtD.lean": {
+        "sha256": "d2f3b0aa275401863bfc2b48fc4fc742729b9149d85b876bc751e2d45ce10c19",
+        "bytes": 63869,
+        "lines": 1305,
+        "wsl2_compile_seconds": 53.59
+      },
+      "C4W5/Edge/ObstructionBGtD.lean": {
+        "sha256": "6b1cbdee939b86fb94ba579bcade1fbcf8d86322fe119fe350e9acb1f102552d",
+        "bytes": 225071,
+        "lines": 4004,
+        "wsl2_compile_seconds": 81.44
+      },
+      "C4W5/Edge/ObstructionExact.lean": {
+        "sha256": "fc21466f84e08aa93c0721b41b6876c9d26b74c654bee0dd9a5ef0048ee7eff7",
+        "bytes": 12570,
+        "lines": 294,
+        "wsl2_compile_seconds": 13.5
+      }
+    },
+    "total_new_lines": 7106,
+    "generated_shards_added": 0,
+    "tables": 0,
+    "reuses_all_v131_archives_byte_identical": true,
+    "paper2_manuscript": {
+      "tex": {
+        "path": "paper/zh/five_columns_edge_zh.tex",
+        "sha256": "58ae821dd02dd0385642df2a6a8c4d67a8c76d2447a93343834e7b8079ba6432",
+        "bytes": 151965
+      },
+      "pdf": {
+        "path": "paper/zh/five_columns_edge_zh.pdf",
+        "sha256": "272b876e0ec4ef7fe65566440ca35e70a68513b3cc08150969500135a7aee32f",
+        "bytes": 521992,
+        "pages": 32
+      }
+    },
+    "endpoints": [
+      "Grand.Obstructions.partition_non_known",
+      "Grand.Obstructions.easy_case_safe",
+      "Grand.Obstructions.small3_safe",
+      "Grand.Obstructions.bltd_safe",
+      "Grand.Obstructions.small_b2_safe",
+      "Grand.Obstructions.bgtd_safe",
+      "Grand.Obstructions.non_known_safe",
+      "Grand.Obstructions.white_winning_iff_roots",
+      "Grand.Obstructions.exact_white_winning_roots_card"
+    ],
+    "theorem_summary": "For every m >= 3 (H = 2*m >= 6), a bounded centre-capped seed s in {0..m}^4 is White-winning iff s belongs to the explicit (18*m - 29)-element family roots m; exact cardinality = 18*m - 29 (zero tables, pure analytic)."
+  },
+  "total_public_endpoints": 44,
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "toolchain_commit": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification_method": "pure Lean 4 kernel proof (zero tables, zero sorry, zero native_decide)"
+}

@@ -6,10 +6,10 @@ authors:
   - name: "GPT"
   - name: "Claude"
   - name: "Gemini"
-version: "1.3.1"
+version: "1.3.2"
 date-released: "2026-12-07"
 repository-code: "https://github.com/wugang6812/five-column-connect-four"
-url: "https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.1"
+url: "https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.2"
 license: MIT
 preferred-citation:
   type: unpublished
@@ -19,4 +19,4 @@ preferred-citation:
     - name: "Claude"
     - name: "Gemini"
   year: 2026
-  url: "https://github.com/wugang6812/five-column-connect-four/blob/v1.3.1/paper/en/five_columns_draw_en.pdf"
+  url: "https://github.com/wugang6812/five-column-connect-four/blob/v1.3.2/paper/en/five_columns_draw_en.pdf"

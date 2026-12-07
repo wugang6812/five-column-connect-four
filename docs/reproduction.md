@@ -1,9 +1,9 @@
-# Reproducing version 1.3.1
+# Reproducing version 1.3.2
 
 Use Git, Python 3.11 or later, and the Lean toolchain selected by `lean/lean-toolchain`. The released toolchain is Lean 4.34.0-rc2, commit `6a10ac8c22beadecabdbb0919c2b50214762f91d`. Mathlib is pinned at `cecebc3014fd27da46b2899d7639ea643a444a51`. Run the following commands from the clone's root.
 
 ```sh
-git clone --branch v1.3.1 https://github.com/wugang6812/five-column-connect-four.git
+git clone --branch v1.3.2 https://github.com/wugang6812/five-column-connect-four.git
 cd five-column-connect-four
 python3 scripts/verify.py deps
 python3 scripts/verify.py quick --jobs 2
@@ -13,11 +13,11 @@ python3 scripts/verify.py quick --jobs 2
 
 | Command | Work done on your machine |
 | --- | --- |
-| `sources` | Download seven source archives (`edge`, `edge_v131`, `finite`, `odd`, `sg3`, `sg5zero`, `sgzzero`). Verify all 1,448 Lean files against the per-module SHA-256 inventory. Requires only Python. |
-| `quick` | On x86-64 Linux, also verify and import 1,364 pinned Lean objects. Cold-build all 84 remaining modules from the released sources — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero`/`SGZZero` theory/entry modules, all 36 `C4W5.Edge` companion theory/entry modules (`EdgeClassification`, `ZeroStretchUnified`, `ObstructionCount`, `ObstructionReach`, `Prototype`, `Optimal`, `SwitchSmallKernel`, `SmallSwitchOptimal`, `MealyKernel`, `MealyMinimality`, `CursorKernel`, `CursorBridge`, `QuickCursorReceipt`, `CursorReceipt`, `DirectClaims`, `DependencyAudit`, `ZeroStretchAudit`, etc.), the game rules, `Contracts`, `SG3LongPacked.Main`, the compact even-height proof, the odd-height assembly, the no-ceiling proof, and the unified theorem. |
-| `full` | Compile all 1,448 project modules in a fresh object directory from the verified sources. The external Lean distribution and locked Mathlib dependencies are shared with the quick replay. No project object is imported from the release cache. |
+| `sources` | Download seven source archives (`edge`, `edge_v131`, `finite`, `odd`, `sg3`, `sg5zero`, `sgzzero`, all byte-identical to `v1.3.1`). Verify all 1,452 Lean files against the per-module SHA-256 inventory. Requires only Python. |
+| `quick` | On x86-64 Linux, also verify and import 1,364 pinned Lean objects (`c4w5-linux-x86_64-replay-cache.zip`, byte-identical to `v1.3.1`). Cold-build all 88 remaining modules from the released sources — including the entire 7-module analytic `STopZero` proof, all 17 hand-written `SG5Zero`/`SGZZero` theory/entry modules, all 40 `C4W5.Edge` companion theory/entry modules (including the 4 pure-analytic `v1.3.2` exact obstruction modules `ObstructionEasy`, `ObstructionBLtD`, `ObstructionBGtD`, `ObstructionExact`), the game rules, `Contracts`, `SG3LongPacked.Main`, the compact even-height proof, the odd-height assembly, the no-ceiling proof, and the unified theorem. |
+| `full` | Compile all 1,452 project modules in a fresh object directory from the verified sources. The external Lean distribution and locked Mathlib dependencies are shared with the quick replay. No project object is imported from the release cache. |
 
-Both Lean modes end by starting another Lean process on `CheckEndpoints.lean`. It type-checks the exact mathematical statements and reports the transitive axiom dependencies of all 35 public declarations (3 Paper 1 unified draw declarations, 11 `v1.3.0` companion declarations, and 21 `v1.3.1` declarations). The checker requires every axiom set to be a non-empty subset of `{propext, Classical.choice, Quot.sound}`. Source and binary hashes establish byte identity. The Lean runs establish the corresponding proof claims.
+Both Lean modes end by starting another Lean process on `CheckEndpoints.lean`. It type-checks the exact mathematical statements and reports the transitive axiom dependencies of all 44 public declarations (3 Paper 1 unified draw declarations, 11 `v1.3.0` companion declarations, 21 `v1.3.1` declarations, and 9 `v1.3.2` exact obstruction declarations). The checker requires every axiom set to be a non-empty subset of `{propext, Classical.choice, Quot.sound}`. Source and binary hashes establish byte identity. The Lean runs establish the corresponding proof claims.
 
 For a cold project build use `python3 scripts/verify.py full --jobs 2` (or `--jobs 4` on machines with >=16 GB RAM). Each process uses the logical cores visible to it. Lower the process count to 1 if memory is tight. Each run writes its own build directory, logs, and a machine-readable `acceptance.json` under `.replay/`. That directory can be removed after saving any receipts you want to keep.
 
@@ -42,7 +42,7 @@ In `v1.2.0`, both remaining giant long-range tables from `v1.0.0`/`v1.1.0` (`SG5
 - Run `python3 tools/tables/sg5zero/export_lean_banks.py` and `python3 tools/tables/sgzzero/export_lean_banks.py` to deterministically regenerate all 149 `SG5Zero`/`SGZZero` Lean bank/shard/main files from pure Python.
 - Run `python3 scripts/pack_sources.py --out _build/source-archives` to recreate all seven public Lean source archives bit-for-bit after materializing them.
 
-Releases `v1.0.0`, `v1.1.0`, `v1.2.0`, and `v1.3.0` remain preserved unchanged for citation of the earlier builds. Historical receipts are retained alongside [`receipts/STOP_ZERO_ACCEPTANCE.json`](../receipts/STOP_ZERO_ACCEPTANCE.json), [`receipts/SG5_SGZ_ZERO_ACCEPTANCE.json`](../receipts/SG5_SGZ_ZERO_ACCEPTANCE.json), [`receipts/EDGE_V130_ACCEPTANCE.json`](../receipts/EDGE_V130_ACCEPTANCE.json), and [`receipts/EDGE_V131_ACCEPTANCE.json`](../receipts/EDGE_V131_ACCEPTANCE.json). [Companion notes](edge-companion.md) · [Source inventory](../certificates/modules.json) · [Receipts](../receipts/) · [Tagged assets](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.1)
+Releases `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, and `v1.3.1` remain preserved unchanged for citation of the earlier builds. Historical receipts are retained alongside [`receipts/STOP_ZERO_ACCEPTANCE.json`](../receipts/STOP_ZERO_ACCEPTANCE.json), [`receipts/SG5_SGZ_ZERO_ACCEPTANCE.json`](../receipts/SG5_SGZ_ZERO_ACCEPTANCE.json), [`receipts/EDGE_V130_ACCEPTANCE.json`](../receipts/EDGE_V130_ACCEPTANCE.json), [`receipts/EDGE_V131_ACCEPTANCE.json`](../receipts/EDGE_V131_ACCEPTANCE.json), and [`receipts/EDGE_V132_ACCEPTANCE.json`](../receipts/EDGE_V132_ACCEPTANCE.json). [Companion notes](edge-companion.md) · [Source inventory](../certificates/modules.json) · [Receipts](../receipts/) · [Tagged assets](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.2)
 
 ### Solver and generator tools
 

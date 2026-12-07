@@ -5,6 +5,7 @@ import C4W5.Edge.ObstructionReach
 import C4W5.Edge.SmallSwitchOptimal
 import C4W5.Edge.QuickCursorReceipt
 import C4W5.Edge.CursorReceipt
+import C4W5.Edge.ObstructionExact
 
 open Connect4.NarrowBoards
 
@@ -168,6 +169,55 @@ example : ∀ {α : Type _} [Fintype α]
     77223 ≤ Fintype.card {q : α // isStop q = false} :=
   @Grand.Cursor.Data.five_strategy_minimal
 
+-- v1.3.2 pure-analytic exact `= 18m - 29` obstruction upper bound & cardinality theorem
+example : ∀ (m : Nat), 3 ≤ m → ∀ (s : Grand.Passive.Seed), Grand.Obstructions.bounded m s →
+    ¬ Grand.Obstructions.known m s → ¬ Grand.Obstructions.known m (Grand.Obstructions.rev s) →
+    Grand.Obstructions.EasyCase m s ∨ Grand.Obstructions.Small3 s ∨
+      Grand.Obstructions.SmallB2 s ∨ Grand.Obstructions.SmallB2 (Grand.Obstructions.rev s) ∨
+      Grand.Obstructions.GroupBLt m s ∨ Grand.Obstructions.GroupBLt m (Grand.Obstructions.rev s) ∨
+      Grand.Obstructions.GroupBGt m s ∨ Grand.Obstructions.GroupBGt m (Grand.Obstructions.rev s) :=
+  Grand.Obstructions.partition_non_known
+
+example : ∀ {m : Nat}, 3 ≤ m → ∀ {s : Grand.Passive.Seed}, Grand.Obstructions.bounded m s →
+    Grand.Obstructions.EasyCase m s → CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) :=
+  @Grand.Obstructions.easy_case_safe
+
+example : ∀ {m : Nat}, 3 ≤ m → ∀ {s : Grand.Passive.Seed}, Grand.Obstructions.Small3 s →
+    CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) :=
+  @Grand.Obstructions.small3_safe
+
+example : ∀ {m : Nat}, 4 ≤ m → ∀ {s : Grand.Passive.Seed}, Grand.Obstructions.bounded m s →
+    (s.a ≤ 1 ∧ 2 ≤ s.b ∧ s.b < s.d ∧ s.d < m ∧ (s.c = 1 ∨ (s.c = 2 ∧ s.a = 1 ∧ 3 ≤ s.d))) →
+    CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) :=
+  @Grand.Obstructions.bltd_safe
+
+example : ∀ {m : Nat}, 3 ≤ m → ∀ {s : Grand.Passive.Seed},
+    (s = ⟨0, 2, 1, 1⟩ ∨ s = ⟨1, 2, 1, 1⟩) →
+    CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) :=
+  @Grand.Obstructions.small_b2_safe
+
+example : ∀ {m : Nat}, 4 ≤ m → ∀ {s : Grand.Passive.Seed}, Grand.Obstructions.bounded m s →
+    (s.a ≤ 1 ∧ 3 ≤ s.b ∧ s.b < m ∧ 1 ≤ s.d ∧ s.d < s.b ∧ (s.c = 1 ∨ (s.c = 2 ∧ s.a = 1 ∧ 3 ≤ s.d))) →
+    CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) :=
+  @Grand.Obstructions.bgtd_safe
+
+example : ∀ (m : Nat), 3 ≤ m → ∀ (s : Grand.Passive.Seed), Grand.Obstructions.bounded m s →
+    ¬ Grand.Obstructions.known m s → ¬ Grand.Obstructions.known m (Grand.Obstructions.rev s) →
+    CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) :=
+  Grand.Obstructions.non_known_safe
+
+example : ∀ (m : Nat), 3 ≤ m → ∀ (s : Grand.Passive.Seed), Grand.Obstructions.bounded m s →
+    (¬ CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m s) ↔
+      ∃ j : Fin (18 * m - 29), Grand.Obstructions.roots m j.val = s) :=
+  Grand.Obstructions.white_winning_iff_roots
+
+open Classical in
+example : ∀ (m : Nat), 3 ≤ m →
+    Fintype.card { s : Fin (m + 1) × Fin (m + 1) × Fin (m + 1) × Fin (m + 1) //
+      ¬ CanAvoidLoss (2 * m) .black (Grand.Obstructions.capped m ⟨s.1, s.2.1, s.2.2.1, s.2.2.2⟩) } =
+    18 * m - 29 :=
+  Grand.Obstructions.exact_white_winning_roots_card
+
 #print axioms C4W5.five_columns_even_draw
 #print axioms C4W5.five_columns_draw
 #print axioms C4W5.five_columns_neither_player_wins
@@ -203,3 +253,12 @@ example : ∀ {α : Type _} [Fintype α]
 #print axioms Grand.Cursor.QuickData.compact_strategy_minimal
 #print axioms Grand.Cursor.Data.five_all_roots_trace_eq
 #print axioms Grand.Cursor.Data.five_strategy_minimal
+#print axioms Grand.Obstructions.partition_non_known
+#print axioms Grand.Obstructions.easy_case_safe
+#print axioms Grand.Obstructions.small3_safe
+#print axioms Grand.Obstructions.bltd_safe
+#print axioms Grand.Obstructions.small_b2_safe
+#print axioms Grand.Obstructions.bgtd_safe
+#print axioms Grand.Obstructions.non_known_safe
+#print axioms Grand.Obstructions.white_winning_iff_roots
+#print axioms Grand.Obstructions.exact_white_winning_roots_card
