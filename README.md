@@ -2,7 +2,7 @@
 
 On an empty board with **five columns and any finite number of rows**, both players can prevent a loss. This includes height zero. Gravity makes every move fall to the lowest free cell in its column. Four consecutive stones of one colour win horizontally, vertically or diagonally.
 
-[Paper 1 English (PDF)](paper/en/five_columns_draw_en.pdf) · [Paper 1 中文论文 (PDF)](paper/zh/five_columns_draw_zh.pdf) · [Paper 2 边列开局与零拉伸中文论文 (PDF, 32 pp.)](paper/zh/five_columns_edge_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.3.2 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.2) · [Edge-opening & obstruction companion notes](docs/edge-companion.md)
+[Paper 1 English (PDF, 39 pp.)](paper/en/five_columns_draw_en.pdf) · [Paper 1 中文论文 (PDF, 34 pp.)](paper/zh/five_columns_draw_zh.pdf) · [Paper 2 边列开局与零拉伸中文论文 (PDF, 32 pp.)](paper/zh/five_columns_edge_zh.pdf) · [中文说明](README.zh-CN.md) · [Version 1.3.3 and certificates](https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.3.3) · [Edge-opening & obstruction companion notes](docs/edge-companion.md)
 
 ## The theorem
 
@@ -39,9 +39,11 @@ While preserving the entire `v1.2.0` centre-opening and stretching proof intact 
 
 Self-contained pure-stdlib Python strategy implementations (`EdgeStrategy`, `FiveStrategy`, `BoundedStrategy`, `ProjectedStrategy`) and algebraic obstruction verifiers live under [`tools/edge/`](tools/edge/) and run automatically in `python3 scripts/check_tables.py`. Additional companion tools (`verify_bank.py`, `mealy_quotient.py`, `cover_probe.py`, `check_dependencies.py`, `wide_caps.cpp`, `probe.cpp`, `bound_refute.cpp`, `exact_cap_tsvs/`) live under [`tools/`](tools/), and proof-term dependency audit reports live under [`reports/`](reports/). [Companion technical notes](docs/edge-companion.md) · [v1.3.2 acceptance receipt](receipts/EDGE_V132_ACCEPTANCE.json) · [v1.3.1 acceptance receipt](receipts/EDGE_V131_ACCEPTANCE.json) · [v1.3.0 acceptance receipt](receipts/EDGE_V130_ACCEPTANCE.json)
 
-## Compact unbounded proofs (`v1.2.0`)
+## Compact unbounded proofs (`v1.2.0`) & deeply expanded bilingual Paper 1 (`v1.3.3`)
 
-Building on the zero-shard analytic `STopZero` proof introduced in `v1.1.0`, release `v1.2.0` retires BOTH remaining giant long-range tables — `SG5LongPacked` (697 shards, 802,510 strategy rows, 220,630 terminal witnesses) and `SGZLongPacked` (787 shards, 905,511 strategy rows, 272,542 terminal witnesses) — along with 24 obsolete `CapTransfer`/`ZoneEnd` support modules and 74 MB of legacy upstream table archives. They are replaced by two self-contained projection sidegame proofs verified purely by Lean 4 kernel `decide +kernel`:
+Building on the zero-shard analytic `STopZero` proof introduced in `v1.1.0`, release `v1.2.0` retires BOTH remaining giant long-range tables — `SG5LongPacked` (697 shards, 802,510 strategy rows, 220,630 terminal witnesses) and `SGZLongPacked` (787 shards, 905,511 strategy rows, 272,542 terminal witnesses) — along with 24 obsolete `CapTransfer`/`ZoneEnd` support modules and 74 MB of legacy upstream table archives. They are replaced by two self-contained projection sidegame proofs verified purely by Lean 4 kernel `decide +kernel`.
+
+Release **`v1.3.3`** deeply expands **Paper 1 in-place** (both [English, 39 pp.](paper/en/five_columns_draw_en.pdf) and [Chinese, 34 pp.](paper/zh/five_columns_draw_zh.pdf), replacing the `v1.2.0` Paper 1 files without adding a fourth manuscript and keeping Paper 2 as well as all `1,452` Lean modules, `44` public endpoints, and all `8` `.zip` archives **100% byte-identical** to `v1.3.2`) so that the prose, theorems, figures, tables, and appendices document the full reusable `v1.2.0` proof machinery: single-cell long threats and even-column guard (`§4.3`, `longThreat_safe`), gap compression and $D \le 8$ union/intersection static projections with the $D \ge 8$ geometric stability theorem (`§4.6`, `projLineW_in_W`, TikZ schematic and static-mask table), dedicated sections for `STopZero` (`§6.4`), `SG5Zero` including the moving-diagonal exit $D$ (`§6.5`), `SGZZero` direct high-zone projection (`§6.6`), per-bank $B/C/L/D$ exit distributions (`§6.7`), and the `KeyBank`/`memAt` fast kernel-checker architecture (`Appendix A.2`, `Appendix D`).
 
 | Module | What it proves | Controller nodes | Projected records | Terminal witnesses | Shards |
 | --- | --- | ---: | ---: | ---: | ---: |

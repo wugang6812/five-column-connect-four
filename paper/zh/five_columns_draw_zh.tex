@@ -46,7 +46,7 @@
 
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{xcolor}
-\usepackage{booktabs,tabularx,array}
+\usepackage{booktabs,tabularx,array,longtable}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
 \usepackage{tikz}
@@ -123,6 +123,14 @@
 \newtheorem{definition}[theorem]{定义}
 \newtheorem{remark}[theorem]{注}
 \newtheorem{example}[theorem]{例}
+\ifdefined\AddToHook
+  \AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+  \AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+  \AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+  \AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+  \AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+  \AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\fi
 \renewcommand{\proofname}{证明}
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
@@ -173,9 +181,9 @@
 
 % ===== sec0_front.tex =====
 \title{\vspace{-10mm}\textbf{五列四子棋在任意有限高度上都是和棋}\\[6pt]
-\large 奇偶认领、分区、净切拉伸、紧凑证书与 Lean~4 内核证明}
+\large 奇偶认领、长威胁、分区、净切拉伸、静态投影与 Lean~4 内核证明}
 \author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
-\date{\normalsize 2026 年 12 月 6 日}
+\date{\normalsize 2026 年 12 月 7 日}
 
 \begin{document}
 \maketitle
@@ -183,14 +191,14 @@
 
 \begin{abstract}
 \noindent
-我们证明：五列空盘重力四子棋在任意有限高度 $h\ge 0$ 上都是和棋：双方都有永不落败的策略，因此任何一方都无法强制取胜。我们也给出有底无顶五列条带上的显式 Lean 形式化不败策略；任意有限宽度的无穷高条带和棋已有先前结果。在无顶条带上，以及在每个偶数有限高度上的后手，策略都是基于同列跟盖与两列配对的简短显式论证。其余有限高度情形（偶数高度的先手、奇数高度的双方）依靠四个可复用的归约：下移引理把进攻方一切可能的四连限制在经过无支撑棋子的线上；奇偶认领让防守方预留选定列中相间的格子；分区让底部 $K$~行内的策略对所有同奇偶的高度同时成立；净切拉伸把任意高的交替墙压缩到固定高度。这些归约把每一族无穷多的局面化为有限多个，再由计算机生成的证书逐一检查。最终偶数高度证明用零分片解析证明 \code{STopZero} 闭合墙顶局面族 $\Top(m)$（仅在中间情形归约到一个由 Lean 内核 \code{decide} 检查的 $112$ 态抽象副博弈），并用自包含投影旁博弈控制器 \code{SG5Zero} 与 \code{SGZZero} 取代旧版 $1{,}484$ 片的 \code{SG5}/\code{SGZ5R} 巨表（以 $137$ 个内核检查投影分片与零显式终止见证完成全部 $b\ge 5$ 墙族闭合）；全部分片、解析模块、主声明与端点均已通过 Lean 内核验收。统一的任意有限高度定理也已通过内核检查，相关声明只依赖 Lean 的三条标准公理。
+我们证明：五列空盘重力四子棋在任意有限高度 $h\ge 0$ 上都是和棋：双方都有永不落败的策略，因此任何一方都无法强制取胜。我们也给出有底无顶五列条带上的显式 Lean 形式化不败策略；任意有限宽度的无穷高条带和棋已有先前结果。在无顶条带上，以及在每个偶数有限高度上的后手，策略都是基于同列跟盖与两列配对的简短显式论证。其余有限高度情形（偶数高度的先手、奇数高度的双方）依靠六个可复用的归约：下移引理把进攻方一切可能的四连限制在经过无支撑棋子的线上；奇偶认领让防守方预留选定列中相间的格子；单格长威胁引理利用奇高列天花板下的必胜威胁同时解锁全部偶高列的偶认领保护；分区让底部 $K$~行内的策略对所有同奇偶的高度同时成立；净切拉伸把任意高的交替墙压缩到固定高度；缝隙压缩与 $D\le 8$ 并/交集静态投影通过一条关于偶数缝宽 $D\ge 8$ 的几何稳定定理，将任意高度的无限墙族一次性压入固定 $85$-bit 可见窗口上的少量静态位掩码（至多 $54$~条白方危险线与 $31$~条黑方威胁线）。最终偶数高度证明用零分片解析证明 \code{STopZero} 闭合墙顶局面族 $\Top(m)$（仅在中间情形归约到一个由 Lean 内核 \code{decide} 检查的 $112$ 态抽象副博弈），并用自包含投影旁博弈控制器 \code{SG5Zero} 与 \code{SGZZero} 取代旧版 $1{,}484$ 片的 \code{SG5}/\code{SGZ5R} 巨表（以 $137$ 个内核检查投影分片、四类实时解析退场 $B/C/L/D$ 与零显式终止见证完成全部 $b\ge 5$ 墙族闭合）；全部分片、解析模块、主声明与端点均已通过 Lean 内核验收。统一的任意有限高度定理也已通过内核检查，相关声明只依赖 Lean 的三条标准公理。
 
 \medskip
-\noindent\textbf{关键词：}重力四子棋；和棋；奇偶性；配对策略；分区抽象；拉伸；紧凑证书；Lean~4。
+\noindent\textbf{关键词：}重力四子棋；和棋；奇偶性；配对策略；长威胁；分区抽象；净切拉伸；静态投影；紧凑证书；Lean~4。
 \end{abstract}
 
 \setcounter{tocdepth}{2}
-{\small\tableofcontents}
+{\small\setlength{\parskip}{2pt}\tableofcontents}
 \bigskip
 
 % ===== sec1_intro.tex =====
@@ -267,21 +275,23 @@ $5\times 2m$，$\W$ & 0 & 应对 & 同样的配对，外加一个封顶后的阶
 $5\times(2m{+}1)$，$\B$ & 0 & 第 2 列 & 认领；固定的封顶应对控制器；$K=7$ 的分区（\cref{sec:odd-black}） & 3{,}365 个局面 \\
 \midrule
 $5\times(2m{+}1)$，$\W$ & 1 & 应对 & 镜像对称、固定应着、认领、$K\in\{7,9\}$ 的分区（\cref{sec:odd-white}） & 138{,}854 个局面 \\
-$5\times 2m$，$\B$ & 1 & 中央 & 主干 $333(22)^b$；认领、分区、净切拉伸（\cref{sec:even-black}） & SG3 + 3 张优化表 \\
+$5\times 2m$，$\B$ & 1 & 中央 & 主干 $333(22)^b$；认领、长威胁、分区、拉伸、静态投影（\cref{sec:even-black}） & \code{SG3} + \code{STopZero}（0 片）+ \code{SG5Zero}/\code{SGZZero}（137 片） \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-前三行有简短证明（\cref{sec:easy}）。其余三行用到四个工具，均在 \cref{sec:tools} 中陈述并证明：
+前三行有简短证明（\cref{sec:easy}）。其余三行用到六个可复用的工具，均在 \cref{sec:tools} 中陈述并证明：
 
 \begin{enumerate}
   \item \textbf{下移。}如果进攻方一条四连上的每颗子都直接压在防守方的子上，把这条线下移一行就得到防守方的四连。因此只需关注经过\emph{无支撑}的进攻方棋子、或经过这种棋子下一步可能出现之处的线。
   \item \textbf{认领。}防守方可以认领选定列中每隔一个的空格，并以跟盖应对每一步。$\eps$ 决定能认领多少列。只要每条危险的线都碰到防守方的子或被认领的格子，防守方在余下的对局中就是安全的。
+  \item \textbf{单格长威胁与偶列守护。}当偶数高度棋盘上某奇高列 $t$ 在天花板之下的奇数行 $\rho$ 拥有一条缺一子的黑方非竖直三连威胁时，进攻方永远无法填满列 $t$。这一事实使防守方不仅能保护列 $t$ 的奇数空格及 $\rho$ 以上的全部格子，还能\emph{同时}认领所有初始偶高列的偶数空格，大幅强化奇认领的退场能力。
   \item \textbf{分区。}如果防守方把一切无支撑的进攻方棋子、以及这种棋子下一步可能出现的格子，都限制在底部 $K-3$~行内，那么第~$K$~行以上只有各列余量的奇偶性起作用。于是底部 $K$~行上的一个有限博弈决定了所有满足 $H\ge K+2$、$H\equiv K \pmod 2$ 的高度 $H$ 上的对局。
-  \item \textbf{净切拉伸。}在一段各列颜色都严格交替的行带上，给每个穿过该行带的列再插入一对交替棋子，不改变哪一方有四连；拉伸后棋盘上的着法，至多再多一次拉伸，就对应原棋盘上的着法。所以短棋盘上的有限证书能覆盖任意高的墙。
+  \item \textbf{净切拉伸。}在一段各列颜色都严格交替的行带上，给每个穿过该行带的列再插入一对交替棋子，不改变哪一方有四连；拉伸后棋盘上的着法，至多再多一次拉伸，就对应原棋盘上的着法。短棋盘上的有限证书由此能覆盖任意高的墙或抬高的天花板（本文保留用于 \code{SG3}）。
+  \item \textbf{缝隙压缩与 $D\le 8$ 并/交集静态投影。}对随墙高增长的偶数宽度伸缩缝 $D$，若进攻方的例外点只锚定在缝隙两端，则对白方危险线取并集上近似、对黑方静态威胁线取交集下近似，且只需扫描 $D\in\{0,2,4,6,8\}$ 五个有限值即可通过 $D\ge 8$ 几何稳定定理对一切偶数 $D\ge 0$ 严格闭合。结合缝隙奇偶/通道标志 $(q,d)$、实时退场 $B/C/L/D$ 与高区奇偶标签，可将整个 $b\ge 5$ 无界墙族压缩到固定 $85$-bit 窗口内的紧凑投影旁博弈（\code{SG5Zero} 与 \code{SGZZero}）。
 \end{enumerate}
 
-分区消除了对天花板高度的依赖；拉伸消除了对进攻方在天花板下所筑墙高的依赖。两者结合，每一族无穷多的局面都化为有限个抽象局面，由证书列出，由 Lean 内核检查。
+分区消除了对天花板高度的依赖；净切拉伸与缝隙静态投影消除了对进攻方在天花板下所筑墙高的依赖；单格长威胁则大幅提前了残局的解析退场。六者结合，每一族无穷多的局面都化为有限个抽象局面，由证书列出，由 Lean 内核检查。
 
 \subsection{机器检查的范围}
 
@@ -296,7 +306,7 @@ $5\times 2m$，$\B$ & 1 & 中央 & 主干 $333(22)^b$；认领、分区、净切
 
 \subsection{结构}
 
-\cref{sec:rules} 给出规则与形式陈述。\cref{sec:easy} 证明三个解析情形。\cref{sec:tools} 建立四个工具。\cref{sec:odd} 处理奇数高度，\cref{sec:even-black} 处理偶数高度的先手。\cref{sec:formal} 介绍形式化，\cref{sec:open} 列出开放问题。附录说明内核如何高效检查证书，解释紧凑证明所使用的认领叶压缩，独立复算正文所引博弈值，并给出 Lean 声明索引。
+\cref{sec:rules} 给出规则与形式陈述。\cref{sec:easy} 证明三个解析情形。\cref{sec:tools} 建立六个可复用归约工具。\cref{sec:odd} 处理奇数高度，\cref{sec:even-black} 处理偶数高度的先手（含 \code{STopZero}、\code{SG5Zero} 与 \code{SGZZero} 的完整论证）。\cref{sec:formal} 介绍形式化，\cref{sec:open} 列出开放问题。附录说明旧版与 \code{v1.2.0} 投影旁博弈内核检查器如何高效工作，解释紧凑证明所使用的认领叶压缩，独立复算正文所引博弈值，并给出 Lean 声明索引。
 
 % ===== sec2_rules.tex =====
 \section{规则与形式陈述}
@@ -505,12 +515,12 @@ $\mathrm{SOpen}$ & 除第~$1$、$2$~行外，没有两颗先手子上下相邻 \
 奇偶二分解释了为何在偶数高度上一次应着就够了。轮到 $\B$ 时空格数为偶数（后手的 $\eps=0$）。在阶段~2 中，两个特殊列余量为奇数，三个普通列余量为偶数，所以 $\B$ 只能填满一个特殊列；在其配对列应着后，剩下每一列的余量都是偶数。从此 $\B$ 再也不能填满任何一列。
 
 % ===== sec4_tools.tex =====
-\section{四个归约}
+\section{六个可复用归约}
 \label{sec:tools}
 
-其余三个子问题需要计算机搜索，但不可能对所有高度的所有局面做搜索。本节建立四个归约，把每个子问题化为有限多个有限检查。本节中，\emph{防守方}是我们要证明其不败的一方，\emph{进攻方}是另一方；局面都在轮到进攻方时考察。一列的\emph{余量}是它的空格数。一着\emph{填满}一列，是指它落在该列的最后一个空格（即封顶）。
+其余三个子问题需要计算机搜索，但不可能对所有高度的所有局面做搜索。本节建立六个可复用的归约，把每一族无穷多的局面化为有限多个有限检查。本节中，\emph{防守方}是我们要证明其不败的一方，\emph{进攻方}是另一方；局面都在轮到进攻方时考察。一列的\emph{余量}是它的空格数。一着\emph{填满}一列，是指它落在该列的最后一个空格（即封顶）。
 
-前三个归约对任一方都成立，并以这种一般形式在命名空间 \code{C4W5Gen} 中形式化，这部分是为奇数高度编写的。偶数高度先手的证明更早形式化，用的是以 $\B$ 为防守方的特化版本（\code{C4W5.exists_exceptional_in_line}、\code{C4W5.claim_safe}、\code{C4W5.zone_safeL}），它们是同一陈述的特例。拉伸只用于偶数高度的先手，也只针对这一情形形式化。
+前两个归约（下移、认领）及第四个归约（分区）对任一方都成立，并以这种一般形式在命名空间 \code{C4W5Gen} 中形式化，这部分是为奇数高度编写的。偶数高度先手的证明更早形式化，用的是以 $\B$ 为防守方的特化版本（\code{C4W5.exists_exceptional_in_line}、\code{C4W5.claim_safe}、\code{C4W5.zone_safeL}），它们是同一陈述的特例。单格长威胁、净切拉伸以及缝隙压缩静态投影用于偶数高度的先手，因此均针对 $\B$ 为防守方、偶数高度 $H$ 的情形形式化；但它们背后的数学机制本身并不依赖列数或特定开局。
 
 \subsection{下移}
 \label{sec:shiftdown}
@@ -584,6 +594,51 @@ $\eps=1$ 并不表示恰好只有一列余量为奇数：这样的列可能有 $
 \label{ex:claim-h3}
 在 $5\times 3$ 棋盘上，$\B$ 首着下第~$2$~列。轮到 $\W$ 时 $\eps=(3+1)\bmod 2=0$。第~$2$~列余量为 $2$，其余各列余量为 $3$，所以 $Q=\{2\}$，认领格是第~$2$~列第~$3$~行。此时没有后手子，潜在例外格是第~$1$、$3$、$4$、$5$~列的底格。经过第~$1$~行的横线都含第~$2$~列的先手子，而斜线需要四行，会越出棋盘。所以所有相关的线都是死线，$\B$ 不败。同样的论证适用于 $5\times 1$ 棋盘。这正是 \cref{sec:odd-black} 中 $H=1,3$ 的情形；Lean 通过求值检查 \cref{thm:claims} 的条件 \leanref{safeP_of_claimEven_run}。
 \end{example}
+
+\subsection{单格长威胁与偶列守护}
+\label{sec:longthreat}
+
+在偶数高度的先手防守中（$\eps=1$），\cref{thm:claims} 的奇数情形只允许 $\B$ 认领\emph{单个}奇高列 $t$ 的奇数行空格；原因在于，若 $\W$ 亲自填满列 $t$，棋盘上可能只剩下初始高度为偶数的列，迫使 $\B$ 踏入其中一列并破坏其偶认领奇偶。然而，如果列 $t$ 在天花板之下有一个 $\B$ 随时可以完成的四连威胁，那么 $\W$ 永远无法把列 $t$ 填满，从而使 $\B$ 同时守住列 $t$ 与\emph{全部}初始偶高列。这一强化后的认领定理是 \code{v1.2.0} 消除全部显式终止见证的核心工具之一。
+
+\begin{definition}[长威胁保护集与死线]
+\label{def:longthreat}
+设 $H$ 为偶数，$R$ 是轮到 $\W$ 的有效局面。给定一列 $t\in\{1,\dots,5\}$、一个奇数行号 $\rho$（满足 $|R(t)|+2\le \rho < H$），记初始偶高列集为 $E_0=\{d\in\{1,\dots,5\}\mid |R(d)|\text{ 为偶数}\}$。定义\emph{长威胁保护集} $L_{\mathrm{claim}}(t,\rho,E_0,R)$ 为以下三类格子之并：
+\begin{enumerate}
+  \item 列 $t$ 中位于 $|R(t)|$ 之上的奇数空格：$(t,r)$，其中 $r>|R(t)|$ 为奇数（即列 $t$ 的奇认领格）；
+  \item 列 $t$ 中位于第~$\rho$~行及以上的全部格子：$(t,r)$，其中 $\rho\le r\le H$（无论奇偶）；
+  \item 所有初始偶高列的偶认领格：$(d,r)$，其中 $d\in E_0$，$r>|R(d)|$ 为偶数。
+\end{enumerate}
+一条四格的非竖直线，若其中某格已有 $\B$ 的棋子、属于 $L_{\mathrm{claim}}(t,\rho,E_0,R)$ 或位于棋盘之外，就称为关于 $(t,\rho)$ 的\emph{长威胁死线}。
+\leanref{C4W5.Compact.SG5Zero.LClaimed, LLineOK, LLinesDead}
+\end{definition}
+
+注：由于本文行号从 $1$ 开始计，当 $|R(t)|$ 为奇数时，列 $t$ 的最低空格是偶数行 $|R(t)|+1$，其认领格与目标威胁行 $\rho$ 均为奇数行（在 Lean 的 $0$-起始下标下对应偶数下标 \code{y \% 2 = 0}）；当 $|R(d)|$ 为偶数时，列 $d$ 的认领格为偶数行（Lean 下标 \code{y \% 2 = 1}）。
+
+\begin{theorem}[单格长威胁与偶列守护]
+\label{thm:longthreat}
+设 $H$ 为偶数，$R$ 是轮到 $\W$ 的有效局面，双方均无四连，且没有未满的列顶上有三颗 $\W$ 子。假设存在奇高列 $t$ 与奇数行号 $\rho$ 满足 $|R(t)|+2\le \rho < H$，使得：
+\begin{enumerate}
+  \item 存在一条非竖直四格线，其上除 $(t,\rho)$ 外的其余三格在 $R$ 中均已为 $\B$ 子；
+  \item 经过 $R$ 中每颗 $\W$ 例外子与每个潜在例外格的一切非竖直线，都是关于 $(t,\rho)$ 的长威胁死线。
+\end{enumerate}
+则 $\B$ 从 $R$ 出发不败。
+\lean{C4W5.Compact.SG5Zero.longThreat_safe}
+\end{theorem}
+
+\begin{proof}
+采用如下策略：每当 $\W$ 落子于未满列 $c$ 时，若这一着未填满列 $c$，则 $\B$ 在同一列 $c$ 跟盖；若这一着恰好填满列 $c$，则 $\B$ 在除 $t$ 与 $E_0$ 之外的任意一列仍处于奇数高度的列 $e$ 中落子。我们在每次轮到 $\W$ 时维护两步不变量 \code{LInv}：双方无四连；$|R'(t)|$ 为奇数且 $|R'(t)|\le \rho-2$，列 $t$ 在 $|R(t)|$ 之上新增的奇数行全为 $\B$ 子；对每个 $d\in E_0$，$|R'(d)|$ 为偶数且在 $|R(d)|$ 之上新增的偶数行全为 $\B$ 子；三条前提 $\B$ 子保持不动；无未满列顶为 $\W\W\W$；经过一切当前例外子与潜在例外格的非竖直线仍为长威胁死线。
+
+\emph{保护集内绝不落入 $\W$ 子。}在满足 \code{LInv} 的局面 $R'$ 上，$\W$ 走一步 $c$：若 $c=t$，由于 $|R'(t)|$ 为奇数且 $|R'(t)|\le \rho-2$，$\W$ 的子只能落到偶数行 $|R'(t)|+1\le \rho-1$，既不落到奇数行，也达不到第~$\rho$~行及以上；若 $c\in E_0$，由于 $|R'(c)|$ 为偶数，$\W$ 的子落到奇数行 $|R'(c)|+1$，不落到偶数行。结合 \code{LInv} 记录的历史交替与下移引理（\cref{lem:shiftdown}），$\W$ 走这一步后不会连成任何非竖直四连，而顶上无 $\W\W\W$ 排除了竖直四连 \leanref{linv_white}。
+
+\emph{$\B$ 的应着总存在且保持不变量。}若 $\W$ 走后棋盘已满，对局直接和棋。否则分两类：
+\begin{itemize}
+  \item 若 $\W$ 未填满列 $c$（$|R'(c)|+1<H$），$\B$ 在列 $c$ 跟盖。特别地，若 $c=t$ 且 $|R'(t)|+1=\rho-1$，则 $\B$ 的跟盖恰好落于 $(t,\rho)$，与已有三颗 $\B$ 子连成四连立即获胜，对局终止。否则列 $t$ 仍满足 $|R''(t)|=|R'(t)|+2\le \rho-2$（因两者同奇），列 $t$ 与 $E_0$ 的奇偶和交替全部保持。
+  \item 若 $\W$ 填满了列 $c$（$|R'(c)|+1=H$），则 $c\ne t$（因 $|R'(t)|\le \rho-2\le H-3$）且 $c\notin E_0$（因 $E_0$ 中各列高度与 $H$ 同为偶数，余量为偶数，无法被 $\W$ 单步填满）。在 $R'$ 中轮到 $\W$，总子数为奇数；$\W$ 落子后总子数为偶数，故此时高度为奇数的列数必为偶数。由于列 $t$ 未变动、高度仍为奇数，棋盘上必存在另一列 $e\ne t$ 此时高度为奇数。因为 $H$ 为偶数，奇高列 $e$ 必未满（$|R'(e)|<H$），且 $e\notin E_0$（$E_0$ 各列此时高度仍为偶数）。于是 $\B$ 在列 $e$ 落子合法，且完全不触动列 $t$ 与 $E_0$ 的高度奇偶与交替模式。
+\end{itemize}
+在这两种情形下，由 \cref{lem:covering}，新局面的一切例外子与潜在例外格仍局限在 $R'$ 的相应格集之内，因此死线性质单调保持，\code{LInv} 闭合 \leanref{linv_step}。
+\end{proof}
+
+与 \cref{thm:claims} 的奇认领相比，\cref{thm:longthreat} 揭示了一个在偶数高度博弈中极为通用的机制：单单一个悬在奇高列天花板之下的必胜威胁 $(t,\rho)$，就足以“锁死”列 $t$ 使之永不封顶，从而免费把全部偶高列 $E_0$ 的偶认领格与列 $t$ 在 $\rho$ 之上的全部格子一并纳入保护。在 \cref{sec:sg5zero,sec:sgzzero} 中，这一引理不仅直接充当静态长威胁退场 $L$，还充当跨缝移动对角线退场 $D$ 的收尾引擎。
 
 \subsection{分区}
 \label{sec:zones}
@@ -729,7 +784,7 @@ $\eps=1$ 并不表示恰好只有一列余量为奇数：这样的列可能有 $
 
 这样，一个有限集 $I$ 就覆盖了无穷多个真实局面。交替墙 $(\W\B)^b$ 内没有地标，所以 $b$ 很大时的局面都是其中某一个的拉伸；在所有列之上的层位拉伸只抬高天花板，所以一个局面可以覆盖所有更高的高度。
 
-最后一个工具把拉伸与分区结合起来。\emph{拉伸上的分区证书}是一组抽象 $(k,A,\ell)$，各有自己的分区高度 $k$；它在这样的分区博弈下封闭：底部 $k$~行内的每一着都按其所有变体走，成员资格按拉伸意义判定。把它的成员拉伸到同一个分区高度 $K$，就得到关于 $K$ 的分区证书。
+早期版本还把拉伸与分区结合起来。\emph{拉伸上的分区证书}是一组抽象 $(k,A,\ell)$，各有自己的分区高度 $k$；它在这样的分区博弈下封闭：底部 $k$~行内的每一着都按其所有变体走，成员资格按拉伸意义判定。把它的成员拉伸到同一个分区高度 $K$，就得到关于 $K$ 的分区证书。
 
 \begin{theorem}[拉伸上的分区]
 \label{thm:sz}
@@ -737,7 +792,242 @@ $\eps=1$ 并不表示恰好只有一列余量为奇数：这样的列可能有 $
 \lean{C4W5.zoneCert2_of_sz, C4W5.sz_safe}
 \end{theorem}
 
-在 \cref{sec:even-black} 中，一份在分区高度 $14$ 上构造的这种证书，覆盖了一个分区高度随参数增长的双参数局面族。
+在 \cref{sec:even-black} 中，\cref{thm:stretch} 仍用来闭合 \code{SG3}（所有列之上的天花板拉伸）。在早期的 \code{v1.0.0} 与 \code{v1.1.0} 证明中，\cref{thm:stretch} 与 \cref{thm:sz} 还分别用于闭合 $b\ge 5$ 的 \code{SG5}（$697$ 片）与 \code{SGZ5R}（$787$ 片）两张长程巨表；而在最终的 \code{v1.2.0} 证明中，这两族已被下一小节的缝隙压缩静态投影框架彻底取代，从而一并退役了 \cref{thm:sz} 的全部 \code{CapTransfer} 转移层。
+
+\subsection{缝隙压缩与 \texorpdfstring{$D\le 8$}{D <= 8} 并/交集静态投影}
+\label{sec:static-proj}
+
+净切拉伸在运行期动态跟踪任意多个变体，状态空间仍受真实墙高变化与拉伸切口组合的拖累。对 \cref{sec:even-black} 中沿第~$2$~列筑起固定交替墙 $(\W\B)^b\B$（高度 $2b+1$）的局面族 $G(b)$（$b\ge 5$），有一种更彻底的压缩方式：\emph{预先固定一个 $5\times N$ 的可见位棋盘窗口，把随 $b$ 线性增长的偶数宽度中段直接切作一条宽度为 $D=2(b-6)$ 的“伸缩缝”，再对全部偶数 $D\ge 0$ 做一次性的静态并/交集线型投影}。这一归约的关键在于：只需在 $D\in\{0,2,4,6,8\}$ 五个有限值上枚举几何线型，其结果便对一切偶数 $D\ge 0$ 严格稳定。
+
+\begin{definition}[可见窗口与缝隙压缩坐标]
+\label{def:gap-proj}
+固定参数组 $(N, M, c_0, \mathrm{stretch})$，满足 $M\in\{1,3\}$、$c_0\in\{6,8\}$（\code{SG5Zero} 取 $c_0=8$，\code{SGZZero} 取 $c_0=6$），且：
+\begin{itemize}
+  \item 非拉伸模式（$\mathrm{stretch}=\mathrm{false}$，对应 $b=5$）：$D=0$，$N=11+M\in\{12,14\}$，无伸缩缝；
+  \item 拉伸模式（$\mathrm{stretch}=\mathrm{true}$，对应任意 $b\ge 6$）：偶数缝宽 $D=2(b-6)\ge 0$，$N=13+M\in\{14,16\}$，基准高度（或区界）$Z=N+D=2b+1+M$，第~$2$~列固定墙高为 $(N-M)+D=13+D=2b+1$。
+\end{itemize}
+对五列 $c\in\{1,\dots,5\}$，定义可见窗口的底部偏移、容量与缝底高度（均按 $1$-起始行号表述）：
+\begin{align*}
+  \mathrm{low} &= (0,\, N-M,\, 0,\, 0,\, 0), \qquad \mathrm{size} = (c_0,\, M,\, N,\, N,\, N),\\
+  K &= \begin{cases} (c_0,\, 0,\, 7,\, 8,\, 7), & \mathrm{stretch}=\mathrm{true},\\ (c_0,\, 0,\, N+1,\, N+1,\, N+1), & \mathrm{stretch}=\mathrm{false}. \end{cases}
+\end{align*}
+可见窗口把每列分配 $17$~个比特位（共 $85$~位），每列 $c$ 记录满足 $\mathrm{low}_c+1\le \tilde r \le \mathrm{low}_c+\mathrm{size}_c$ 的压缩行号 $\tilde r$。由可见坐标 $(c,\tilde r)$ 回到高度为 $Z=N+D$ 的真实棋盘行号 $r=\mathrm{realRow}_D(c,\tilde r)$ 定义为：
+\[
+  \mathrm{realRow}_D(c,\tilde r) =
+  \begin{cases}
+    \tilde r + D, & c=2,\ \text{或}\ (\mathrm{stretch}=\mathrm{true}\ \wedge\ c\in\{3,4,5\}\ \wedge\ \tilde r \ge K_c + 1),\\
+    \tilde r, & \text{其余情形}.
+  \end{cases}
+\]
+由此，当 $\mathrm{stretch}=\mathrm{true}$ 时，真实棋盘在 $Z=N+D$ 之下的格子按列分为三类（见 \cref{fig:static-proj}）：
+\begin{enumerate}
+  \item \emph{可见格}：第~$1$~列第~$1\dots c_0$~行；第~$2$~列墙顶之上的第~$14+D\dots N+D$~行（共 $M$~行）；以及第~$c\in\{3,4,5\}$~列的\emph{低区}（第~$1\dots K_c$~行）与\emph{高区}（第~$K_c+D+1\dots N+D$~行）；
+  \item \emph{固定墙格}：第~$2$~列第~$1\dots 13+D$~行，恒为 $(\W\B)^b\B$（奇数行 $\le 12+D$ 为 $\W$，偶数行及顶格 $13+D$ 为 $\B$）；
+  \item \emph{未记录带}：第~$1$~列高于 $c_0$ 的全部行（$r\ge c_0+1$），以及第~$c\in\{3,4,5\}$~列宽为 $D$ 的\emph{伸缩缝}（第~$K_c+1\dots K_c+D$~行）。
+\end{enumerate}
+由于 $D$ 为偶数，映射 $\mathrm{realRow}_D$ 对所有可见格严格保奇偶且单调递增。
+\leanref{SG5Zero.realRow, realRow_mod2, realRow_strict_mono}
+\end{definition}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.64cm,y=0.40cm,font=\scriptsize]
+  % ===== Left panel: Real board of height Z = N + D (schematic, D >= 8) =====
+  \begin{scope}
+    \node[anchor=south,font=\bfseries\small,text=primary] at (2.5,16.8) {(a) 真实棋盘（高度 $Z=N+D$，偶数 $D\ge 8$）};
+    % Col 1 (x=0..1): low visible 0..4.8 (1..c0), alternating above 4.8..16
+    \fill[primary!12] (0,0) rectangle (1,5.0);
+    \fill[black!7] (0,5.0) rectangle (1,16.0);
+    % Col 2 (x=1..2): fixed wall 0..13.5, top M visible 13.5..16
+    \fill[gold!18] (1,0) rectangle (2,13.4);
+    \fill[primary!12] (1,13.4) rectangle (2,16.0);
+    % Cols 3,4,5 (x=2..5): low band, seam band, first-above-seam, high band
+    % Col 3 (K=7): low 0..4.5, seam 4.5..10.5, first 10.5..11.2, high 11.2..16
+    \fill[primary!12] (2,0) rectangle (3,4.4);
+    \fill[warn!14]    (2,4.4) rectangle (3,10.2);
+    \fill[accent!26]  (2,10.2) rectangle (3,10.9);
+    \fill[primary!12] (2,10.9) rectangle (3,16.0);
+    % Col 4 (K=8): low 0..5.1, seam 5.1..10.9, first 10.9..11.6, high 11.6..16
+    \fill[primary!12] (3,0) rectangle (4,5.1);
+    \fill[warn!14]    (3,5.1) rectangle (4,10.9);
+    \fill[accent!26]  (3,10.9) rectangle (4,11.6);
+    \fill[primary!12] (3,11.6) rectangle (4,16.0);
+    % Col 5 (K=7)
+    \fill[primary!12] (4,0) rectangle (5,4.4);
+    \fill[warn!14]    (4,4.4) rectangle (5,10.2);
+    \fill[accent!26]  (4,10.2) rectangle (5,10.9);
+    \fill[primary!12] (4,10.9) rectangle (5,16.0);
+
+    % Outer frame and column dividers
+    \draw[thick] (0,16.0) -- (0,0) -- (5,0) -- (5,16.0) -- cycle;
+    \foreach \x in {1,2,3,4} \draw[gridgray] (\x,0) -- (\x,16.0);
+    % Band boundaries
+    \draw[primary,thick] (0,5.0) -- (1,5.0);
+    \draw[gold!80!black,thick] (1,13.4) -- (2,13.4);
+    \draw[warn,thick,dashed] (2,4.4) -- (3,4.4) -- (3,5.1) -- (4,5.1) -- (4,4.4) -- (5,4.4);
+    \draw[warn,thick,dashed] (2,10.2) -- (3,10.2) -- (3,10.9) -- (4,10.9) -- (4,10.2) -- (5,10.2);
+    \draw[accent,thick] (2,10.9) -- (3,10.9) -- (3,11.6) -- (4,11.6) -- (4,10.9) -- (5,10.9);
+
+    % Band text labels inside real board
+    \node[rotate=90,text=primary!90!black] at (0.5,2.5) {$1{\cdots}c_0$};
+    \node[rotate=90,text=black!65] at (0.5,10.5) {$(\W\B)^*$ 交替};
+    \node[rotate=90,text=gold!75!black] at (1.5,6.7) {固定墙 $(\W\B)^b\B$（长 $13{+}D$）};
+    \node[text=primary!90!black] at (1.5,14.7) {$M$ 格};
+    \node[text=primary!90!black] at (3.5,2.2) {低区 $1{\cdots}K_c$};
+    \node[text=warn!85!black,align=center] at (3.5,7.6) {伸缩缝\\（宽 $D$，未记录）};
+    \node[text=primary!90!black] at (3.5,13.7) {高区（移 $D$）};
+
+    % Column numbers
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.75) {\c};
+
+    % Left row annotations
+    \node[anchor=east,text=black!75] at (-0.15,0.2) {$1$};
+    \node[anchor=east,text=primary] at (-0.15,5.0) {$c_0$};
+    \node[anchor=east,text=black!75] at (-0.15,16.0) {$N{+}D$};
+
+    % Right braces for D >= 8 stability windows
+    \draw[decorate,decoration={brace,amplitude=3.5pt},primary,thick]
+      (5.25,6.4) -- (5.25,0.0)
+      node[midway,right=4pt,align=left,text=primary]
+      {低区锚定 $r\le 8$\\$\Rightarrow$ 全线 $r\le 11$\\（与 $D=8$ 全同）};
+    \draw[decorate,decoration={brace,amplitude=3.5pt},accent,thick]
+      (5.25,16.0) -- (5.25,8.4)
+      node[midway,right=4pt,align=left,text=accent]
+      {高区锚定 $r\ge 8{+}D$\\$\Rightarrow$ 全线 $r\ge 5{+}D$\\下移 $D{-}8$ 至 $r'\ge 13$\\（与 $D=8$ 全同）};
+  \end{scope}
+
+  % ===== Mapping arrow =====
+  \draw[-{Latex},very thick,primary] (10.5,8.0) -- node[above=2pt,font=\scriptsize,align=center]{压缩投影\\高区 $r\mapsto r-D$} (13.1,8.0);
+
+  % ===== Right panel: Fixed 85-bit visible window =====
+  \begin{scope}[xshift=8.75cm,yshift=1.1cm]
+    \node[anchor=south,font=\bfseries\small,text=primary] at (2.5,12.5) {(b) 固定 $85$-bit 可见窗口（$N\le 16$）};
+    % Col 1: 0..4.5
+    \fill[primary!12] (0,0) rectangle (1,4.5);
+    \fill[black!4] (0,4.5) rectangle (1,11.6);
+    % Col 2: top M rows 9.2..11.6
+    \fill[gold!10] (1,0) rectangle (2,9.2);
+    \fill[primary!12] (1,9.2) rectangle (2,11.6);
+    % Col 3,4,5: low 0..4.4/5.1, first-above-seam, high up to 11.6
+    \fill[primary!12] (2,0) rectangle (3,4.4);
+    \fill[accent!26]  (2,4.4) rectangle (3,5.1);
+    \fill[primary!12] (2,5.1) rectangle (3,11.6);
+    \fill[primary!12] (3,0) rectangle (4,5.1);
+    \fill[accent!26]  (3,5.1) rectangle (4,5.8);
+    \fill[primary!12] (3,5.8) rectangle (4,11.6);
+    \fill[primary!12] (4,0) rectangle (5,4.4);
+    \fill[accent!26]  (4,4.4) rectangle (5,5.1);
+    \fill[primary!12] (4,5.1) rectangle (5,11.6);
+
+    \draw[thick] (0,11.6) -- (0,0) -- (5,0) -- (5,11.6) -- cycle;
+    \foreach \x in {1,2,3,4} \draw[gridgray] (\x,0) -- (\x,11.6);
+    \draw[primary,thick] (0,4.5) -- (1,4.5);
+    \draw[gold!80!black,thick] (1,9.2) -- (2,9.2);
+    % Collapsed seam cut line
+    \draw[warn,very thick,dashed] (2,4.4) -- (3,4.4) -- (3,5.1) -- (4,5.1) -- (4,4.4) -- (5,4.4);
+    \draw[accent,thick] (2,5.1) -- (3,5.1) -- (3,5.8) -- (4,5.8) -- (4,5.1) -- (5,5.1);
+
+    \node[rotate=90,text=primary!90!black] at (0.5,2.25) {$1{\cdots}c_0$};
+    \node[rotate=90,text=black!45] at (0.5,8.0) {省略};
+    \node[rotate=90,text=gold!70!black] at (1.5,4.6) {固定墙};
+    \node[text=primary!90!black] at (1.5,10.4) {$M$ 格};
+    \node[text=primary!90!black] at (3.5,2.2) {低区 $1{\cdots}K_c$};
+    \node[text=primary!90!black] at (3.5,8.7) {压缩高区};
+
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.75) {\c};
+    \node[anchor=west,text=black!75] at (5.2,0.2) {$\tilde r=1$};
+    \draw[warn,thin] (5.0,4.4) -- (5.2,4.1);
+    \node[anchor=west,text=warn!85!black] at (5.2,4.0) {缝口 $K_c$};
+    \draw[accent,thin] (5.0,4.75) -- (5.2,5.65);
+    \node[anchor=west,text=accent!90!black] at (5.2,5.75) {\code{nonFirstMask}};
+    \node[anchor=west,text=black!75] at (5.2,11.6) {$\tilde r=N$};
+  \end{scope}
+\end{tikzpicture}
+\caption{缝隙压缩投影与 $D\ge 8$ 几何稳定机制示意（$1$-起始行号）。左：真实高度 $Z=N+D$ 上的五列分区，第~$3,4,5$~列在缝底 $K=(7,8,7)$ 之上各切出宽为偶数 $D$ 的未记录伸缩缝；青色细带为缝顶上方首格 $(3,8+D),(4,9+D),(5,8+D)$，因不变量保证其正下方为黑子而被 \code{nonFirstMask} 豁免于白方例外检测。右：压缩到固定 $85$-bit 窗口后的可见坐标。当 $D\ge 8$ 时，一切经由低区锚点（$r\le 8$）或高区锚点（$r\ge 8+D$）的四格非竖直线均与 $D=8$ 时的投影逐格全同（\cref{thm:d8-stable}）。}
+\label{fig:static-proj}
+\end{figure}
+
+现在定义给定偶数缝宽 $D$ 下，每条非竖直四格线 $L=\{(x+j,\,r+j\Delta y)\}_{j=0}^3$（$x\in\{1,2\}$，$\Delta y\in\{-1,0,1\}$，$1\le r+j\Delta y\le N+D$）在可见窗口上的\emph{单边安全投影}。这里对攻守双方采用\emph{相反方向}的保守近似，以同时确保无漏检与无误报：
+
+\begin{definition}[白线并集上近似与黑线交集下近似]
+\label{def:static-union-inter}
+对固定缝宽 $D$ 与格子 $(i,r)$（$1\le i\le 5$，$1\le r\le N+D$）：
+\begin{enumerate}
+  \item \emph{白方线投影 \code{projCellW}（保守上近似）}：若 $(i,r)$ 落在第~$2$~列固定墙内（$i=2,\ r\le 13+D$），则仅当该格在墙上确为 $\W$（即 $r<13+D$ 且 $r$ 为奇数）时置 $\mathrm{mayW}=\mathrm{true}$，且记录是否触及墙底例外格 $e_0=[r=1]$，位掩码为 $0$；若 $(i,r)$ 落在未记录带（第~$1$~列 $r>c_0$ 或第~$3,4,5$~列伸缩缝内），则悲观地假设该格\emph{可能为 $\W$}（$\mathrm{mayW}=\mathrm{true}$，位掩码为 $0$）；若 $(i,r)$ 为可见格，则记入对应可见位 $1\ll(17(i-1)+(\tilde r-1))$ 且 $\mathrm{mayW}=\mathrm{true}$。整条线 $L$ 的投影 \code{projLineW} 对四格按位取并得到可见掩码 $m$、合取 $\mathrm{mayW}$ 与析取 $e_0$。凡 $\mathrm{mayW}=\mathrm{true}$ 且 $m\ne 0$ 的掩码，按 $e_0=\mathrm{true}$ 或 $\mathrm{false}$ 分别归入 $W_0(D)$ 与 $W_1(D)$。
+  \item \emph{黑方静态线投影 \code{projCellB}（保守下近似）}：若 $(i,r)$ 落在第~$2$~列固定墙的 $\B$ 格上（$r$ 为偶数或 $r=13+D$），位掩码为 $0$；若落在墙上 $\W$ 格或任何未记录带，则直接丢弃该线（返回 \code{none}，不对其作任何乐观假设）；若为可见格，记入对应可见位。记整条线未丢弃且掩码非零的静态黑方掩码集为 $B_{\mathrm{nv}}(D)$。
+\end{enumerate}
+对整个无限族 $D\in\{0,2,4,\dots\}$，令
+\[
+  W_0 \;=\; \bigcup_{D\in\{0,2,4,6,8\}} W_0(D),\qquad
+  W_1 \;=\; \bigcup_{D\in\{0,2,4,6,8\}} W_1(D),\qquad
+  TL \;=\; \bigcap_{D\in\{0,2,4,6,8\}} B_{\mathrm{nv}}(D)
+\]
+（$\mathrm{stretch}=\mathrm{false}$ 时仅取 $D=0$）。再向 $TL$ 加入完全落在同一可见带（不跨缝）的竖直四格黑线——以及当 $M=3$ 时第~$2$~列墙顶之上的双格竖直掩码（与墙顶两颗紧邻固定 $\B$ 子构成四连）——得到完整静态黑胜集 $B$。Lean 通过有限决策函数 \code{checkCfgSpec} 在内核中一次性核验 $W_0,W_1,TL,B$ 对 $[0,2,4,6,8]$ 的上述性质 \leanref{SG5Zero.checkCfgSpec, SGZZero.checkCfgSpec}。
+\end{definition}
+
+在 Lean 实现中，对 $TL$ 的检验 \code{checkTLEntry} 采用了一个等价的几何刻画：每条静态黑线携带一个布尔标志 \code{isTop}，要求四格在 $\mathrm{stretch}=\mathrm{true}$ 时要么\emph{全部落在低区与墙内}（\code{isTop = false}，在一切 $D\ge 0$ 下坐标不动），要么\emph{全部落在高区与墙顶之上}（\code{isTop = true}，在一切 $D\ge 0$ 下整体同步上移 $D$ 行且不触及第~$1$~列），并且其在 $D=0$ 处的投影恰好等于所存掩码 $m$。这种“全低或全高”的刚体平移条件直接保证 $TL$ 中的每条线在\emph{一切}偶数 $D\ge 0$ 下都是合法的真实黑方四连（或三缺一长威胁线），无需对 $D$ 做任何上界截断。
+
+反过来，对白方并集 $W_0\cup W_1$，为什么只需扫描 $D\in\{0,2,4,6,8\}$ 就能覆盖\emph{一切}偶数 $D\ge 0$？答案是下面这条简洁而通用的稳定定理：
+
+\begin{theorem}[$D\ge 8$ 几何稳定定理]
+\label{thm:d8-stable}
+设配置 \code{cfg} 满足 \code{checkCfgSpec cfg = true}，且 $\mathrm{stretch}=\mathrm{true}$（故 $N=13+M$，第~$2$~列固定墙长 $13+D$，$K_3=K_5=7, K_4=8$）。对任意偶数 $D\ge 0$ 与高度 $Z=N+D$ 内的任意非竖直四格线 $L=\{(x+j,\,r_j)\}_{j=0}^3$（$x\in\{1,2\}$，$r_j=r_0+j\Delta y\in[1,N+D]$，$\Delta y\in\{-1,0,1\}$），若 $L$ 至少包含一个低区或高区锚点，即
+\[
+  \bigl(\exists j_a:\ r_{j_a}\le 8\bigr)\quad\vee\quad\bigl(\exists j_a:\ r_{j_a}\ge 8+D\bigr),
+\]
+且其白方投影 $\mathrm{projLineW}_D(L)=(m,\mathrm{mayW},e_0)$ 满足 $\mathrm{mayW}=\mathrm{true}$ 与 $m\ne 0$，则 $e_0=\mathrm{true}$ 时必有 $m\in W_0$，$e_0=\mathrm{false}$ 时必有 $m\in W_1$。
+\lean{C4W5.Compact.SG5Zero.projLineW_in_W, C4W5.Compact.SGZZero.projLineW_in_W}
+\end{theorem}
+
+\begin{proof}
+若 $D\le 8$，由于 $D$ 为偶数，有 $D\in\{0,2,4,6,8\}$，结论直接由 \code{checkCfgSpec} 对 $[0,2,4,6,8]$ 执行 \code{checkWAtD} 得出。
+
+下设偶数 $D>8$（从而 $D\ge 10$，且 $D-8$ 为正偶数）。因 $|\Delta y|\le 1$ 且 $j,j_a\in\{0,1,2,3\}$，线上任意一格行号与锚点之差满足 $|r_j-r_{j_a}|\le 3$。分两类情形归约到 $D=8$：
+\begin{enumerate}
+  \item \emph{低区锚定（$r_{j_a}\le 8$）。}此时对一切 $j\in\{0,1,2,3\}$ 均有 $1\le r_j\le 11$（在 Lean $0$-起始下标下为 $\le 10$）。逐列比较 \code{projCellW} 在 $D$ 与 $8$ 下的输出 \leanref{projCellW_low_eq8}：
+  \begin{itemize}
+    \item 第~$1$~列：投影只比较 $r_j$ 与 $c_0\in\{6,8\}$，与 $D$ 无关；
+    \item 第~$2$~列：墙长在 $D$ 与 $8$ 下分别为 $13+D\ge 21$ 与 $13+8=21$，均有 $r_j<13+8\le 13+D$，故两处均位于墙顶之下，输出完全由 $r_j\bmod 2$ 与 $[r_j=1]$ 决定；
+    \item 第~$c\in\{3,4,5\}$~列：缝顶上沿满足 $K_c+D\ge K_c+8\ge 7+8=15>11\ge r_j$，故无论 $D$ 还是 $8$，该格都不超过缝顶——若 $r_j\le K_c$ 则均映射到低区同一位，若 $K_c<r_j\le 11$ 则均落入未记录缝隙（输出 $(0,\mathrm{true},\mathrm{false})$）。
+  \end{itemize}
+  此外 $11 < N+8$，故整条线 $L$ 落在高度 $N+8$ 的棋盘内且 $\mathrm{projLineW}_D(L)=\mathrm{projLineW}_8(L)$，由 $D=8$ 处的 \code{checkWAtD} 即得 $m\in W_0$ 或 $W_1$。
+
+  \item \emph{高区锚定（$r_{j_a}\ge 8+D$）。}此时对一切 $j\in\{0,1,2,3\}$ 均有 $5+D\le r_j\le N+D$（Lean 下标 $\ge 4+D$）。令整体下移后的行号为 $r'_j=r_j-(D-8)$，则 $13\le r'_j\le N+8$，平移后的线 $L'=\{(x+j,r'_j)\}_{j=0}^3$ 完整落在高度 $N+8$ 内；又因 $D-8$ 为偶数，有 $r'_j\equiv r_j\pmod 2$ 且 $r_j-D=r'_j-8$。逐列比较 \code{projCellW} 在 $(D,r_j)$ 与 $(8,r'_j)$ 下的输出 \leanref{projCellW_high_eq8}：
+  \begin{itemize}
+    \item 第~$1$~列：$r_j\ge 13>c_0$ 且 $r'_j\ge 13>c_0$，两处均处于未记录交替带；
+    \item 第~$2$~列：$r_j\le 13+D\iff r'_j\le 13+8$，$r_j<13+D\iff r'_j<13+8$，且 $r_j,r'_j\ne 1$、奇偶一致；墙内部分颜色相同，墙上部分压缩坐标 $r_j-D=r'_j-8$ 相同；
+    \item 第~$c\in\{3,4,5\}$~列：因 $K_c\le 8<13\le r'_j<r_j$，两处均高于缝底；又 $r_j\le K_c+D\iff r'_j\le K_c+8$，故缝内部分均映射为 $(0,\mathrm{true},\mathrm{false})$，高区部分压缩坐标 $r_j-D=r'_j-8$ 完全相同。
+  \end{itemize}
+  从而 $\mathrm{projLineW}_D(L)=\mathrm{projLineW}_8(L')$，再由 $D=8$ 处的 \code{checkWAtD} 即得结论。
+\end{enumerate}
+\end{proof}
+
+\cref{tab:proj-geom} 汇总了 \code{SG5Zero}（四组配置 \code{C0}--\code{C3}）与 \code{SGZZero}（两组配置 \code{Z0}--\code{Z1}）在并/交集静态投影后的掩码总数。整个无穷高度族的全部静态线型，最终只占至多 $54$~条白方危险线与 $31$~条黑方非竖直威胁线。
+
+\begin{table}[!htbp]
+\centering
+\caption{\code{SG5Zero} 与 \code{SGZZero} 六组配置的静态几何掩码规模（均由 \code{checkCfgSpec} 在 Lean 内核中通过 \code{decide +kernel} 验证）。$W_0$ 为经墙底 $(2,1)$ 的白方线，$W_1$ 为其余白方线，$TL$ 为非竖直静态黑方威胁线，$B$ 为完整静态黑胜集（含带内竖直四连）。}
+\label{tab:proj-geom}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l c c c c r r r r@{}}
+\toprule
+\textbf{配置} & \textbf{覆盖范围} & $N$ & $M$ & $c_0$ & \textbf{拉伸} & $|W_0|$ & $|W_1|$ & $|TL|$ & $|B|$ \\
+\midrule
+\code{C0}（\code{SG5Zero} 紧） & $b=5$，$H=12$ & 12 & 1 & 8 & 否 & 3 & 26 & 27 & 59 \\
+\code{C1}（\code{SG5Zero} 紧） & $b\ge 6$，$H=2b+2$ & 14 & 1 & 8 & 是 & 3 & 42 & 25 & 54 \\
+\code{C2}（\code{SG5Zero} 中） & $b=5$，$H=14$ & 14 & 3 & 8 & 否 & 3 & 35 & 33 & 72 \\
+\code{C3}（\code{SG5Zero} 中） & $b\ge 6$，$H=2b+4$ & 16 & 3 & 8 & 是 & 3 & 51 & 31 & 67 \\
+\midrule
+\code{Z0}（\code{SGZZero} 宽） & $b=5$，$H\ge 16$ & 14 & 3 & 6 & 否 & 3 & 35 & 30 & 67 \\
+\code{Z1}（\code{SGZZero} 宽） & $b\ge 6$，$H\ge 2b+6$ & 16 & 3 & 6 & 是 & 3 & 48 & 30 & 64 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[该投影归约的可复用性]
+\label{rem:proj-reuse}
+\cref{thm:d8-stable} 的论证并不依赖具体策略，只用到三个结构条件：（一）伸缩缝宽 $D$ 为偶数以保持奇偶性；（二）由下移引理与缝内保护不变量，进攻方的一切例外点与潜在例外格均锚定在缝隙两端（低区或高区）；（三）由于四子棋连线跨度至多为 $3$~行，一旦缝宽达到稳定阈值 $D_0$（此处 $D_0=8$），任何含锚点的连线都不可能同时“看见”缝隙的两端。任何满足这三条的重力棋盘无限族，都可以直接套用“$D\le D_0$ 有限扫描 + 白并黑交静态掩码”把无限参数压入固定位棋盘。
+\end{remark}
 
 % ===== sec5_odd.tex =====
 \section{奇数高度}
@@ -920,7 +1210,7 @@ $\W_5$ & $\B_4$ & $\Side(b,5)$ \\
 \subsection{每个局面如何闭合}
 \label{sec:coverage}
 
-\cref{tab:spine} 中的每个局面，以及 $T(0)$ 处的每个首次应着，都由以下五种方法之一闭合：真实棋盘上的有限证书（“树”）、分区证书（\cref{thm:zones}）、零分片解析证明（\code{STopZero}）、拉伸证书（\cref{thm:stretch}）或拉伸上的分区证书（\cref{thm:sz}）。\cref{tab:coverage} 给出完整的分配，\cref{fig:gwedge} 展示双参数局面族 $G(b)$。
+\cref{tab:spine} 中的每个局面，以及 $T(0)$ 处的每个首次应着，在最终的 \code{v1.2.0} 证明中由以下五种方法之一闭合：真实棋盘上的有限证书（“树”）、固定分区证书（\cref{thm:zones}）、零分片解析证明（\code{STopZero}，\cref{sec:stopzero}）、净切拉伸证书（\cref{thm:stretch}，用于 \code{SG3}）或缝隙压缩静态投影旁博弈（\code{SG5Zero} 与 \code{SGZZero}，\cref{sec:sg5zero,sec:sgzzero}）。\cref{tab:coverage} 给出完整的分配，\cref{fig:gwedge} 展示双参数局面族 $G(b)$。
 
 \begin{table}[!htbp]
 \centering
@@ -946,25 +1236,7 @@ $G(b)$ & & \multicolumn{3}{l}{见 \cref{fig:gwedge}} \\
 \end{tabularx}
 \end{table}
 
-\paragraph{$b\ge 3$ 时的侧着。}在 $\Side(b,q)$（$b\ge 3$）之后，$\B$ 认领第~$4$~列；该列有一颗子，余量为奇数 $2m-1$。后手的所有例外子与潜在例外格都在底部五行内，所以 \cref{thm:claims} 的条件只涉及底部八行。在这八行里，$b\ge 4$ 时墙的样子都相同，所以 $b=3$ 与 $b=4$ 两次有限检查就解决了每个 $b\ge 3$ 与每个偶数高度 $H\ge 2b+2$。这里不需要策略证书 \leanref{C4W5.wall_family_safe}。
-
-\paragraph{墙顶局面族 $\Top(m)$（\code{STopZero}）。}对一切 $m\ge 3$，$\Top(m)$ 由零分片解析证明直接闭合 \leanref{C4W5.Compact.STopZero.top_all_ge3}，从而完全取代 \code{v1.0.0} 中 $172$ 片的 \code{STop} 表以及有限树 \code{H10_Top} 与 \code{H12_Top}。在阶段~A 中，只要 $\W$ 下在第~$2$、$4$~列之外，$\B$ 就立刻抢占第~$2$~列的顶格 $(2,2m)$，此后只对 $\W$ 刚下的列跟盖；当 $\W$ 填满一列时，$\B$ 在除第~$4$~列外的任意未满列落子。这一策略把 $\W$ 在第~$2$~列的子限制在奇数行、第~$4$~列的子限制在偶数行；五列上的任何非竖直四连都穿过第~$2$、$3$、$4$~列且在第~$2$、$4$~列同行奇偶相同，因而 $\W$ 无法连成非竖直四连，而跟盖又阻止竖直四连 \leanref{grabInv_safe}。否则，$\W$ 先在第~$4$~列下 $j$ 对（$\B$ 每次在同列跟盖），再自行填满第~$2$~列顶格，$\B$ 应 $\B_4$，进入轮到 $\W$ 走的局面
-\[
-  D(m,j) = \col{\varnothing,\ (\W\B)^{m-1}\W\W,\ \B\W\B,\ \B(\W\B)^j\B,\ \varnothing}\qquad (0\le j\le m-1)
-\]
-\leanref{top_of_Dj}。再按 $j$ 分四类逐一闭合：
-\begin{itemize}
-  \item $j=m-1$（\code{BlockB}）：第~$4$~列已满，$\W$ 唯一可能的非竖直四连是经过 $(2,2m)$ 与 $(4,2m-2)$ 的下降斜线；在 $\{1,3,5\}$ 上纯跟盖（满列时退到 $\{1,5\}$）即可保证 $(3,2m-1)$ 由 $\B$ 占据 \leanref{d_last_safe}。
-  \item $j=0$ 与 $j=1$（\code{BlockD}）：零状态的纯解析不变量，利用边列上的即胜格把封顶次数限制为至多一次（$j=1$）或在阶段~1 中为零次（$j=0$）\leanref{d0_safe, d1_safe}。
-  \item $2\le j\le m-2$（$m\ge 4$，\code{BlockC}）：将 $\{1,3,5\}$ 中每条未满列抽象为 $10$~种状态（记录奇偶、顶子颜色、是否已满及关键格归属），加上两个布尔标志，共 $4{,}000$~个编码状态。在一条四行解析回退策略下，仅含 $112$~个可达状态（$64$~个活跃态与 $48$~个 $\B$ 即胜态）的封闭不变量由纯内核 \code{decide} 一次性验证 \leanref{allClosed_true, d_mid_safe}。
-\end{itemize}
-
-\paragraph{拉伸与投影旁博弈。}以下三个无界族闭合其余所有 $G(b)$ 格子：
-\begin{itemize}
-  \item \code{SG3}：高度 $14+2k$ 上的 $G(3)$ 是高度 $14$ 上 $G(3)$ 的拉伸，拉伸发生在所有列之上的层位，只抬高天花板 \leanref{C4W5.seq_G3}。
-  \item \code{SG5Zero}（取代旧版 \code{SG5}）：对 $b\ge 5$，高度 $2b+2$（\code{g5_tight}，墙顶之上 $M=1$ 格）与 $2b+4$（\code{g5_mid}，$M=3$ 格）上的 $G(b)$ 由自包含投影旁博弈控制器闭合（紧高度 $197$ 个、中高度 $258$ 个判断节点，合并商空间 $2{,}448$ 态）。第~$1$~列维持交替保护，$b\ge 6$ 时第~$3,4,5$~列宽度为偶数 $D=2(b-6)$ 的伸缩缝（$b=5$ 时 $D=0$）被压缩为 $3$-bit 奇偶标志 $q$ 与 $2$-bit 通道标志 $d$，并通过四类实时解析退场——黑方即胜（$B$）、单奇高列认领（$C$）、单格长威胁（$L$）与跨缝移动对角线威胁（$D$）——剪断残局而不再存储任何显式终止见证。其全部 $112{,}900$ 条可达投影记录由 Lean 内核通过 \code{decide +kernel} 分 $60$ 片验收 \leanref{C4W5.Compact.SG5Zero.g5_tight, C4W5.Compact.SG5Zero.g5_mid}。
-  \item \code{SGZZero}（取代旧版 \code{SGZ5R}）：对 $b\ge 5$ 与任意偶数高度 $H=2m\ge 2b+6$，在区界 $Z=N+D$ 之下沿用同一伸缩缝投影，在 $Z$ 之上增加 $4$-bit 高区奇偶标签记录各高列是否为奇数高，并直接在真实高度 $H$ 上归纳维护分区纪律 \code{DiscE} 与 \code{TCol}（从而彻底淘汰旧版 \code{CapTransfer} 转移层）。一套 $249$ 节点的自包含控制器经由相同的 $B/C/L/D$ 退场闭合全部 $144{,}249$ 条可达估值，由 Lean 内核分 $77$ 片验收 \leanref{C4W5.Compact.SGZZero.g5_wide}。
-\end{itemize}
+\paragraph{$b\ge 3$ 时的侧着与 \code{SG3}。}在 $\Side(b,q)$（$b\ge 3$）之后，$\B$ 认领第~$4$~列；该列有一颗子，余量为奇数 $2m-1$。后手的所有例外子与潜在例外格都在底部五行内，所以 \cref{thm:claims} 的条件只涉及底部八行。在这八行里，$b\ge 4$ 时墙的样子都相同，所以 $b=3$ 与 $b=4$ 两次有限检查就解决了每个 $b\ge 3$ 与每个偶数高度 $H\ge 2b+2$，无需任何策略证书 \leanref{C4W5.wall_family_safe}。在双参数族 $G(b)$ 中，\code{SG3} 则继续沿用 \cref{thm:stretch}（$D=2$）：高度 $14+2k$ 上的 $G(3)$ 是高度 $14$ 上 $G(3)$ 在所有列之上抬高天花板的拉伸 \leanref{C4W5.seq_G3}。其余所有无界局面——墙顶 $\Top(m)$ 与 $b\ge 5$ 的整个 $G(b)$ 区域——分别由下文 \cref{sec:stopzero,sec:sg5zero,sec:sgzzero} 的三个核心开发闭合。
 
 \begin{figure}[!htbp]
 \centering
@@ -985,25 +1257,245 @@ $G(b)$ & & \multicolumn{3}{l}{见 \cref{fig:gwedge}} \\
   \foreach \m in {7,8,9} {
     \cellat{1}{\m}{accent!30}{Z8} \cellat{2}{\m}{accent!30}{Z10}
     \cellat{3}{\m}{gold!35}{SG3} \cellat{4}{\m}{accent!30}{Z12}}
-  \foreach \b/\m in {5/7,6/7,6/8,7/8,7/9,8/9} {\cellat{\b}{\m}{warn!25}{SG5}}
-  \foreach \b/\m in {5/8,5/9,6/9} {\cellat{\b}{\m}{primary!35}{SZ}}
+  \foreach \b/\m in {5/7,6/7,6/8,7/8,7/9,8/9} {\cellat{\b}{\m}{warn!25}{SG5Z}}
+  \foreach \b/\m in {5/8,5/9,6/9} {\cellat{\b}{\m}{primary!35}{SGZZ}}
   \begin{scope}[xshift=7.6cm,yshift=1.6cm,x=1cm,y=1cm]
     \foreach \y/\col/\txt in {
       3.6/black!12/{$m\le 4$：包含在 $T(0)$ 的直接树中},
       3.0/primary!14/{真实棋盘上的树（$H=10,12$）},
       2.4/accent!30/{分区证书 \code{Z8_G1}、\code{Z10_G2}、\code{Z12_G4}},
-      1.8/gold!35/{\code{SG3}：在所有列之上拉伸},
-      1.2/warn!25/{\code{SG5Zero}：紧/中高度墙拉伸，$m\in\{b+1,b+2\}$},
-      0.6/primary!35/{\code{SGZZero}：宽高度区上拉伸，$m\ge b+3$}} {
+      1.8/gold!35/{\code{SG3}：在所有列之上净切拉伸},
+      1.2/warn!25/{\code{SG5Zero}：紧/中高度静态投影旁博弈，$m\in\{b+1,b+2\}$},
+      0.6/primary!35/{\code{SGZZero}：宽高度区上直连投影，$m\ge b+3$}} {
       \fill[\col] (0,\y-0.18) rectangle (0.5,\y+0.18);
       \node[anchor=west] at (0.65,\y) {\txt};}
   \end{scope}
 \end{tikzpicture}
-\caption{高度为 $2m$ 的棋盘上的局面族 $G(b)$，$1\le b\le m-1$。每个格子恰由一份证书闭合。树为 $m=5$ 时的 \code{H10_G2}、\code{H10_G3}、\code{H10_G4} 与 $m=6$ 时的 \code{H12_G3}、\code{H12_G4}、\code{H12_G5}；分区证书为 \code{Z8_G1}（$b=1$，$m\ge 5$）、\code{Z10_G2}（$b=2$，$m\ge 6$）与 \code{Z12_G4}（$b=4$，$m\ge 7$）。}
+\caption{高度为 $2m$ 的棋盘上的局面族 $G(b)$，$1\le b\le m-1$。每个格子恰由一份证书闭合。树为 $m=5$ 时的 \code{H10_G2}、\code{H10_G3}、\code{H10_G4} 与 $m=6$ 时的 \code{H12_G3}、\code{H12_G4}、\code{H12_G5}；分区证书为 \code{Z8_G1}（$b=1$，$m\ge 5$）、\code{Z10_G2}（$b=2$，$m\ge 6$）与 \code{Z12_G4}（$b=4$，$m\ge 7$）；$b\ge 5$ 的全部格子由 \code{SG5Zero}（标注 \code{SG5Z}）与 \code{SGZZero}（标注 \code{SGZZ}）闭合。}
 \label{fig:gwedge}
 \end{figure}
 
-\subsection{组装}
+\subsection{墙顶局面族 \texorpdfstring{$\Top(m)$}{Top(m)} 的零分片解析证明（\texorpdfstring{\code{STopZero}}{STopZero}）}
+\label{sec:stopzero}
+
+在 \code{v1.0.0} 中，$\Top(m)$ 依靠 $172$~片拉伸证书 \code{STop} 与两棵有限树 \code{H10_Top}、\code{H12_Top} 闭合。\code{v1.1.0} 引入零分片解析证明 \code{STopZero}，对一切 $m\ge 3$ 一次性解决 $\Top(m)$ \leanref{C4W5.Compact.STopZero.top_all_ge3}。整个证明分为阶段~A 与四个按参数 $j$ 划分的子块：
+
+\begin{proposition}[阶段~A：抢占墙顶或归约到 $D(m,j)$]
+\label{prop:stop-phaseA}
+对一切 $m\ge 3$，只要对所有 $0\le j\le m-1$ 局面
+\[
+  D(m,j) \;=\; \col{\varnothing,\ (\W\B)^{m-1}\W\W,\ \B\W\B,\ \B(\W\B)^j\B,\ \varnothing}
+\]
+在高度 $2m$ 上均安全，则 $\Top(m)$ 在高度 $2m$ 上安全。
+\lean{C4W5.STopZero.grabInv_safe, top_of_Dj}
+\end{proposition}
+
+\begin{proof}[证明梗概]
+从 $\Top(m)=\col{\varnothing,(\W\B)^{m-1}\W,\B\W\B,\B,\varnothing}$ 起，只要 $\W$ 连续在第~$4$~列落子，$\B$ 就在第~$4$~列同列跟盖（共 $j$ 对，$0\le j\le m-1$）。若 $\W$ 率先落入第~$2$~列顶格 $(2,2m)$，$\B$ 立刻应 $\B_4$，恰好进入 $D(m,j)$。否则 $\W$ 先在第~$1,3,5$~列之一落子，$\B$ 立即抢占 $(2,2m)$ 进入不变量 \code{GrabInv}：此后 $\B$ 对每步未填满的着法同列跟盖，遇满列则避开第~$4$~列任选一未满列应着。在此策略下，第~$2$~列已满且 $\W$ 子只出现在奇数行，第~$4$~列 $\W$ 子只出现在偶数行；五列上的任何非竖直四连必同时经过第~$2,4$~列且位于同行奇偶相同，故 $\W$ 不可能有非竖直四连，而 \code{NoTopWW} 排除了竖直四连。
+\end{proof}
+
+接下来对 $D(m,j)$ 按 $j$ 分三类闭合。其中第~$2$~列已满（顶两格为 $\W\W$），其上 $\W$ 例外子仅位于第~$1$~行与顶格第~$2m$~行 \leanref{wall_full_exc}。
+
+\begin{proposition}[端点情形：$j=m-1$ 与 $j\in\{0,1\}$]
+\label{prop:stop-edge}
+对一切 $m\ge 3$，$D(m,m-1)$、$D(m,0)$ 与 $D(m,1)$ 在高度 $2m$ 上均由零状态的纯解析不变量闭合。
+\lean{C4W5.STopZero.d_last_safe, d0_safe, d1_safe}
+\end{proposition}
+
+\begin{proof}[证明梗概]
+\begin{itemize}
+  \item \emph{$j=m-1$（\code{BlockB}）：}第~$2$、$4$~列均已满，第~$4$~列 $\W$ 子只在偶数行 $2,4,\dots,2m-2$。由第~$2,4$~列行奇偶对立，唯一能同时踩中第~$2$、$4$~列 $\W$ 子的非竖直四连是经过 $(2,2m)$ 与 $(4,2m-2)$ 的下降斜线 $(2,2m)$--$(5,2m-3)$。$\B$ 在 $\{1,3,5\}$ 上纯跟盖（满列时退到 $\{1,5\}$），保持第~$3$~列为奇数高度直至封顶，从而把 $(3,2m-1)$ 牢牢占为 $\B$ 子，彻底封死该唯一斜线 \leanref{blockB_noWhiteFour}。
+  \item \emph{$j=1$（\code{BlockD1}）：}$\B$ 在 $D(m,1)$ 上迫使首着 $\W_1\to \B_3$ 后进入纯跟盖不变量 \code{D1Inv}，借助第~$5$~列第~$4,5$~行的 $\B$ 即胜格将全盘封顶退让次数限制为至多一次（第~$1$~列封顶转第~$5$~列）。
+  \item \emph{$j=0$（\code{BlockD0}）：}迫使 $\W_5\to \B_5$ 后经阶段~0 转入阶段~1A 或 1B（\code{D0Phase1Inv}），借助第~$1$~列第~$5$~行（及阶段~1B 第~$4$~列第~$4$~行）的 $\B$ 即胜格，在阶段~1 中实现零次封顶退让。
+\end{itemize}
+\end{proof}
+
+最具结构美感的是中间情形 $2\le j\le m-2$（$m\ge 4$，\code{BlockC}）。在 $D(m,j)$ 中，第~$2$~列第~$2j$~行与第~$4$~列第~$2j+2$~行均已是 $\B$ 子，于是穿过这两格的两条上升斜线
+\begin{align*}
+  L_0 &= \bigl\{(1,2j-1),\ (2,2j),\ (3,2j+1),\ (4,2j+2)\bigr\},\\
+  L_1 &= \bigl\{(2,2j),\ (3,2j+1),\ (4,2j+2),\ (5,2j+3)\bigr\}
+\end{align*}
+都已握有两颗 $\B$ 子。定义三列 $\{1,3,5\}$ 的\emph{关键格}分别为
+\[
+  \mathrm{crit}_1 = 2j-1,\qquad \mathrm{crit}_3 = 2j+1,\qquad \mathrm{crit}_5 = 2j+3
+\]
+（Lean $0$-起始行号为 $2j-2,2j,2j+2$）。只要 $\B$ 占得关键格 $(1,\mathrm{crit}_1)$ 与 $(3,\mathrm{crit}_3)$，或占得 $(3,\mathrm{crit}_3)$ 与 $(5,\mathrm{crit}_5)$，$\B$ 就立刻连成四连获胜。
+
+\begin{proposition}[中间情形 $2\le j\le m-2$ 的 $112$ 态统一双线副博弈]
+\label{prop:stop-blockC}
+对一切 $m\ge 4$ 与 $2\le j\le m-2$，把 $\{1,3,5\}$ 中每列 $c$ 映射为其 $10$~态抽象 $\mathrm{absCol}(2m,\mathrm{crit}_c,R(c))\in\{0,\dots,9\}$：
+\begin{center}\small
+\begin{tabular}{@{}clcl@{}}
+\toprule
+状态 & 含义（相对关键格 $\mathrm{crit}_c$） & 状态 & 含义（相对关键格 $\mathrm{crit}_c$） \\
+\midrule
+$0$ & 空列（\code{E}），未过关键格 & $5$ & 奇高黑顶，已过关键格且 $\B$ 占之 \\
+$1$ & 底格单白未盖（\code{WT}），未过关键格 & $6$ & 偶高黑顶，已过关键格且 $\W$ 占之 \\
+$2$ & 奇高黑顶（\code{BO}），未过关键格 & $7$ & 偶高黑顶，已过关键格且 $\B$ 占之 \\
+$3$ & 偶高黑顶（\code{WO}），未过关键格 & $8$ & 已满，且 $\W$ 占关键格 \\
+$4$ & 奇高黑顶，已过关键格且 $\W$ 占之 & $9$ & 已满，且 $\B$ 占关键格 \\
+\bottomrule
+\end{tabular}
+\end{center}
+加上两个布尔标志（第~$4$~列是否已满 \code{c4f}，以及是否保留底格镜像退让权 \code{ref}），共 $10^3\times 4 = 4{,}000$~个抽象态。在四行纯解析回退策略下——封顶时优先选择状态类按 $[\text{\code{E}},\,\text{\code{WT}},\,\text{\code{WO}},\,\text{\code{BO}}]$ 排序、同优先级按列序 $[1,5,3]$ 的首个未满列——存在仅含 $112$~个可达状态（$64$~个活跃态与 $48$~个满足 $(\mathrm{gotB}_1\wedge\mathrm{gotB}_3)\vee(\mathrm{gotB}_3\wedge\mathrm{gotB}_5)$ 的 $\B$ 即胜态）的封闭不变量 \code{SG.inSafe}，由纯内核 \code{decide} 一次性验证，从而闭合所有 $D(m,j)$。
+\lean{C4W5.STopZero.SG.allClosed_true, C4W5.STopZero.d_mid_safe}
+\end{proposition}
+
+\subsection{紧/中高度墙族的投影旁博弈（\texorpdfstring{\code{SG5Zero}}{SG5Zero}）}
+\label{sec:sg5zero}
+
+\code{SG5Zero} 利用 \cref{sec:static-proj} 的缝隙压缩与 $D\le 8$ 并/交集静态投影，一举取代 \code{v1.1.0} 中 $697$~片、$802{,}510$~行策略与 $220{,}630$~条终止见证的 \code{SG5LongPacked}。其核心由三层组成：真实棋盘与投影记录的几何不变量 \code{PInvAt}、缝隙上的非确定抽象转移，以及四类实时解析退场 $B/C/L/D$。
+
+\paragraph{投影记录与真实棋盘不变量。}一条投影记录 $r=(\vec b,\vec h,q,d)$ 包含五列在 $85$-bit 可见窗口中的黑子位掩码与可见高度（其中第~$1$~列限制为偶高 $h_1\le 8$ 且固定交替 $(\W\B)^{h_1/2}$），以及两个用于摘要伸缩缝状态的极小标志位：
+\begin{itemize}
+  \item $3$-bit \emph{缝隙奇偶标志} $q$（第~$3,4,5$~列各 $1$~位）：当列 $c\in\{3,4,5\}$ 的真实高度落在伸缩缝区间 $[K_c, K_c+D]$ 时，可见高度冻结在 $h_c = K_c$，由 $q_c = (|R(c)| - K_c) \bmod 2$ 记录真实高度的奇偶性；一旦 $|R(c)|>K_c+D$，可见高度恢复为 $h_c = |R(c)|-D$ 且 $q_c=0$。
+  \item $2$-bit \emph{通道破损标志} $d$（仅第~$3,5$~列各 $1$~位）：记录 $\B$ 是否曾主动落子于列 $c\in\{3,5\}$ 的伸缩缝中。只要 $d_c=0$，就保持不变量 \code{d_inv}：列 $c$ 伸缩缝内（$K_c+1\le r\le K_c+D$）的\emph{每一颗已占奇数行棋子必为 $\B$ 子}（因为 $K_3=K_5=7$，缝内首格为偶数行 $8$，若 $\B$ 只跟盖则 $\W$ 占偶数行、$\B$ 占奇数行）。
+\end{itemize}
+不变量 \code{PInvAt cfg D bank R r} 把高度 $H=N+D$ 的真实棋盘 $R$ 绑定到核验银行 \code{bank} 中的投影记录 $r$（\code{BoardGeom}）：第~$1$~列保持偶高严格交替 $(\W\B)^*$；第~$2$~列底部 $13+D=2b+1$ 行为固定墙 $(\W\B)^b\B$；第~$3,4,5$~列满足\emph{缝内无白例外}（\code{gap_no_exc}：对一切 $K_c+1\le r\le K_c+D+1$，若 $(c,r)$ 为 $\W$ 子，则正下方 $(c,r-1)$ 必为 $\B$ 子）与\emph{缝顶黑子}（\code{gap_top}：凡 $K_c\le |R(c)|\le K_c+D$，顶子必为 $\B$ 子）。
+
+这两条缝隙条件立即可推出两条关键几何推论 \leanref{potExc_to_ex, bad_sound}：
+\begin{enumerate}
+  \item \emph{缝顶首格豁免（\code{nonFirstMask}）：}由于列 $c\in\{3,4,5\}$ 离开伸缩缝时 $(c,K_c+D)$ 必为 $\B$ 子，缝顶正上方首格 $(3,8+D),(4,9+D),(5,8+D)$（对应可见位 $(3,8),(4,9),(5,8)$）绝不可能是 $\W$ 例外子或潜在例外格，故检查器从例外掩码 \code{ex} 中将其显式剔除。
+  \item \emph{锚点条件自动满足：}真实棋盘 $R$ 上的一切 $\W$ 例外子与潜在例外格必位于 $r\le 8$（低区或第~$1$~列底 $8$~行或墙底 $(2,1)$）或 $r\ge 8+D$（高区或墙顶之上）。因此，\cref{thm:d8-stable} 的锚点前提无条件成立，单靠并集 $W_0\cup W_1$ 即可严格排除一切高度 $H=N+D$ 上的白方非竖直四连。
+\end{enumerate}
+
+\paragraph{缝隙上的非确定转移与 \code{bOnly} 约束。}在抽象步进 \code{checkCol} 中，轮到 $\W$ 在未满列 $i$ 落子：
+\begin{itemize}
+  \item 若 $q_i=1$（列 $i$ 正在伸缩缝内且偏移为奇），$\W$ 在缝内落子后 $\B$ 跟盖；因为投影不知道这组跟盖是留在缝内还是恰好跨过缝顶 $K_i+D$，抽象器按最保守方式推进到“黑子跨出缝顶”并清除 $q_i$（若留在缝内，则在真实棋盘上只是原投影态的奇偶不变自环，无需额外状态）。
+  \item 若 $q_i=0$，$\W$ 在可见格落子（增量检查 \code{wAt0}/\code{wAt1} 无白四连），$\B$ 按控制器应着于列 $j$：
+  \begin{itemize}
+    \item \emph{\code{bOnly} 规则：}若 $\W$ 这一着恰好把某列 $i\in\{3,4,5\}$ 推到缝底高度 $K_i$，而 $\B$ 选择不跟盖（$j\ne i$），则列 $i$ 顶子将变为 $\W$，破坏 \code{gap_top}；因此检查器置 $\mathrm{bOnly}=\mathrm{true}$，只允许 $\B$ 立刻以 $B$ 退场四连获胜，禁止任何其他退场或续入银行。
+    \item \emph{非确定分支分裂：}当 $\B$ 应着于 $j\in\{3,4,5\}$ 且当前可见高度 $h_j=K_j$ 时，投影并不知道真实列高究竟还在缝内（$|R_1(j)|<K_j+D$）还是已经走到缝顶（$|R_1(j)|=K_j+D$）。抽象器因此把该着分裂为两个后继：留在缝内的 \code{uGap}（翻转 $q_j$，且若 $j\in\{3,5\}$ 则置 $d_j:=1$ 以放弃 \code{d_inv}）与跨出缝顶进入可见高区的 \code{uVis}（在可见位写 $\B$ 子）。当 $q_j=0$ 时，银行必须\emph{同时}为 \code{uGap} 与 \code{uVis} 两支提供有效退场或合法后继；此外，若 $j=4$ 且原本 $q_4=1$，则真实落子必落在第~$4$~列伸缩缝内某偶数行 $r_4\in\{10,12,\dots,8+D\}$，此时置标志 $\mathrm{fresh}=\mathrm{true}$ 供下述退场 $D$ 使用。
+  \end{itemize}
+\end{itemize}
+
+\paragraph{四类实时解析退场（$B/C/L/D$）。}当 $\B$ 应着后进入局面 $u$，检查器 \code{checkOutcome} 无需任何外置终止树，而是实时检验四类解析退场之一 \leanref{stop_B_sound, stop_C_sound, stop_L_sound, stop_D_sound}：
+\begin{enumerate}
+  \item \textbf{退场 $B$（静态黑方即胜）：}存在 $m\in B$ 满足 $m\subseteq b$（可见黑子掩码覆盖某条静态黑胜线），立即推出 $\HasFour_H(R,\B)$。
+  \item \textbf{退场 $C$（单奇高列奇认领）：}不存在顶为 $\W\W\W$ 的未满列（\code{ntrOK}），且存在奇高列 $t$（\code{colIsOdd}），使得 $W_0\cup W_1$ 中每条无 $\B$ 子阻挡的危险白线均与列 $t$ 的可见奇数空位（\code{evenM t} $\cap$ \code{emp}）相交，直接调用 \cref{thm:claims}。
+  \item \textbf{退场 $L$（静态单格长威胁）：}满足 \code{ntrOK}，且存在静态威胁线 $m\in TL$ 恰缺一可见空位 $u_{\text{hole}}=m\setminus b$（无 $\W$ 子且为单比特），该空位落在某奇高列 $t$ 的奇数行 $\rho$；若一切危险白线均被保护掩码 $(\mathrm{guardMask} \cup \mathrm{evenM}_t \cup \mathrm{above}_\rho)\cap\mathrm{emp}$ 覆盖，则直接调用 \cref{thm:longthreat}。
+  \item \textbf{退场 $D$（跨缝移动对角线威胁）：}专用于 $\mathrm{stretch}=\mathrm{true}$ 的跨缝斜线收尾，在\emph{不知道真实行号}的前提下，借助固定墙与 \code{d_inv} 直接触发黑方即胜或 \cref{thm:longthreat}。
+\end{enumerate}
+
+\begin{proposition}[跨缝移动对角线退场 $D$]
+\label{prop:moving-diag}
+设 $\mathrm{stretch}=\mathrm{true}$，真实局面 $R$ 满足 \code{BoardGeom} 与 \code{ntrOK}，且在第~$4$~列存在一颗已知为 $\B$ 子的枢轴格 $(4,r_4)$，其 $1$-起始行号 $r_4$ 为偶数并满足以下两种情形之一：
+\begin{itemize}
+  \item \emph{静态枢轴（\code{pivot9 = false}）：}$r_4 = 8$（对应可见位 $(4,8)$ 为 $\B$ 子）；
+  \item \emph{浮动枢轴（\code{pivot9 = true}）：}$\mathrm{fresh}=\mathrm{true}$，即 $\B$ 刚落子于第~$4$~列伸缩缝内某未知偶数行 $r_4\in\{10,12,\dots,8+D\}$。
+\end{itemize}
+选定高端列 $j\in\{3,5\}$（$j=3$ 对应下降斜线 $\Delta y=-1$，$j=5$ 对应上升斜线 $\Delta y=+1$），考察穿过 $(4,r_4)$ 的四格对角线
+\[
+  L(r_4,j) \;=\; \bigl\{(2,r_2),\ (3,r_3),\ (4,r_4),\ (5,r_5)\bigr\},
+\]
+其中 $r_j=r_4+1$、$r_{8-j}=r_4-1$、$r_2=r_4\pm 2$（见 \cref{fig:moving-diag}）。则：
+\begin{enumerate}
+  \item $(2,r_2)$ 必位于第~$2$~列固定墙的偶数行（$6\le r_2\le 10+D<13+D$），恒为 $\B$ 子；
+  \item 对 $i\in\{3,5\}$，$r_i$ 为奇数；由可见位检查与通道标志 $d_i$（$d_i=0$ 时由 \code{d_inv} 保证缝内一切已占奇数行皆为 $\B$ 子），函数 \code{chkCol i} 返回三值状态 $s_i\in\{0,1,2\}$，满足：
+    \begin{itemize}
+      \item $s_i=1 \implies \mathrm{stone}(R(i),r_i)=\B$（该格已确定为 $\B$ 子）；
+      \item $s_i=2 \implies \mathrm{stone}(R(i),r_i)=\B\ \vee\ |R(i)|<r_i$（该格要么已是 $\B$ 子，要么尚未落子，绝非 $\W$ 子）。
+    \end{itemize}
+  \item 因此：若 $(s_3,s_5)=(1,1)$，则四格全为 $\B$ 子，立即得 $\HasFour_H(R,\B)$；若 $(s_3,s_5)=(2,1)$（或 $(1,2)$），且对应待定列 $t=3$（或 $t=5$）为奇高列并满足一切危险白线被 $(\mathrm{guardMask}\cup\mathrm{evenM}_t)\cap\mathrm{emp}$ 覆盖，则或者 $(t,r_t)$ 已是 $\B$ 子而黑胜，或者由 \cref{thm:longthreat} 直接得 $\Safe_H(R)$。
+\end{enumerate}
+\lean{C4W5.Compact.SG5Zero.movingDiag_col_sound, checkOutcome_exit_sound}
+\end{proposition}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.48cm,font=\scriptsize,
+  bs/.style={circle,fill=stoneB,draw=black,inner sep=0pt,minimum size=4.2mm}]
+  % Columns 2,3,4,5 (drawn as x=0..4 corresponding to cols 2,3,4,5)
+  \fill[gold!16]    (0,0) rectangle (1,10.5);
+  \fill[primary!10] (1,0) rectangle (2,2.2);
+  \fill[warn!12]    (1,2.2) rectangle (2,8.2);
+  \fill[primary!10] (1,8.2) rectangle (2,10.5);
+  \fill[primary!10] (2,0) rectangle (3,3.0);
+  \fill[warn!12]    (2,3.0) rectangle (3,9.0);
+  \fill[primary!10] (2,9.0) rectangle (3,10.5);
+  \fill[primary!10] (3,0) rectangle (4,2.2);
+  \fill[warn!12]    (3,2.2) rectangle (4,8.2);
+  \fill[primary!10] (3,8.2) rectangle (4,10.5);
+
+  \draw[thick] (0,10.5) -- (0,0) -- (4,0) -- (4,10.5) -- cycle;
+  \foreach \x in {1,2,3} \draw[gridgray] (\x,0) -- (\x,10.5);
+  \draw[warn,thick,dashed] (1,2.2) -- (2,2.2) -- (2,3.0) -- (3,3.0) -- (3,2.2) -- (4,2.2);
+  \draw[warn,thick,dashed] (1,8.2) -- (2,8.2) -- (2,9.0) -- (3,9.0) -- (3,8.2) -- (4,8.2);
+
+  % Column headers & numbers
+  \foreach \x/\c in {0/2,1/3,2/4,3/5} \node at (\x+0.5,-0.6) {\c};
+  \node[text=gold!75!black] at (0.5,1.0) {固定墙};
+  \node[text=warn!80!black] at (2.5,9.75) {高区};
+  \node[text=primary!85!black] at (2.5,1.1) {低区};
+
+  % Floating rising diagonal (j=5, dy=+1): (2, r4-2), (3, r4-1), (4, r4), (5, r4+1)
+  \draw[accent,very thick] (0.5,3.8) -- (3.5,6.8);
+  % Floating falling diagonal (j=3, dy=-1) dashed: (2, r4+2), (3, r4+1), (4, r4), (5, r4-1)
+  \draw[primary,thick,dotted] (0.5,7.8) -- (3.5,4.8);
+
+  % Stones on rising diagonal
+  \node[bs] (p2) at (0.5,3.8) {};
+  \node[bs] (p3) at (1.5,4.8) {};
+  \node[bs,draw=accent,very thick] (p4) at (2.5,5.8) {};
+  \node[circle,draw=accent,very thick,fill=white,inner sep=0pt,minimum size=4.6mm] (p5) at (3.5,6.8) {\textbf{?}};
+
+  % Annotations on right
+  \node[anchor=west,text=black!85] at (4.3,8.9) {\textbf{浮动上升斜线}（$j=5,\ \Delta y=+1$，实线）：};
+  \node[anchor=west] at (4.3,7.7) {$(2,r_4-2)$：固定墙偶数行，恒为 $\B$ 子};
+  \node[anchor=west] at (4.3,6.4) {$(3,r_4-1)$：缝内奇数行，$d_3=0 \wedge h_3>7 \Rightarrow \B$（$s_3=1$）};
+  \node[anchor=west,text=accent!90!black] at (4.3,5.1) {$(4,r_4)$：刚落下的 \code{fresh} 枢轴 $\B$ 子（偶数行 $r_4\in[10,8{+}D]$）};
+  \node[anchor=west,text=accent!90!black] at (4.3,3.8) {$(5,r_4+1)$：缝内奇数行，$d_5=0 \Rightarrow$ 非白且待定（$s_5=2$）};
+  \node[anchor=west,text=primary] at (4.3,2.2) {$\Longrightarrow$ 第~$5$~列为奇高且危险线被覆盖时，};
+  \node[anchor=west,text=primary] at (4.3,1.1) {无需知道 $r_4$ 确值，直接调用 \cref{thm:longthreat}（退场 $D$）。};
+
+  % Small labels near cells
+  \node[anchor=east,font=\tiny,text=black!75] at (-0.1,3.8) {$r_4{-}2$};
+  \node[anchor=east,font=\tiny,text=black!75] at (-0.1,5.8) {$r_4$};
+  \node[anchor=east,font=\tiny,text=black!75] at (-0.1,7.8) {$r_4{+}2$};
+\end{tikzpicture}
+\caption{跨缝移动对角线退场 $D$ 的无坐标几何机制（\cref{prop:moving-diag}）。当 $\B$ 刚落子于第~$4$~列伸缩缝内某未知偶数行 $r_4$（\code{fresh = true}）时，第~$2$~列固定墙在 $r_4\pm 2$ 处自动提供偶数行 $\B$ 子；第~$3,5$~列在 $d_i=0$ 下借由 \code{d_inv} 保证缝内一切已占奇数行皆为 $\B$ 子。虚线示出镜像情形 $j=3$（$\Delta y=-1$）。}
+\label{fig:moving-diag}
+\end{figure}
+
+把 \code{PInvAt} 与单步封闭性 \code{pInv_step} 代入两步不变量归约 \code{safe_of_inv2L}，并在四组配置 \code{C0}--\code{C3} 上用内核检查银行封闭性与根记录成员资格，即得紧高度与中高度的全部 $b\ge 5$ 定理：
+
+\begin{theorem}[\code{SG5Zero} 的紧/中高度闭合]
+\label{thm:sg5zero}
+对一切 $b\ge 5$，局面 $G(b)$ 在高度 $2b+2$（\code{g5_tight}）与高度 $2b+4$（\code{g5_mid}）上均安全。
+\lean{C4W5.Compact.SG5Zero.pInv_safe, g5_tight, g5_mid}
+\end{theorem}
+
+\subsection{宽间隙区上拉伸的直连投影（\texorpdfstring{\code{SGZZero}}{SGZZero}）}
+\label{sec:sgzzero}
+
+在 \code{v1.0.0}--\code{v1.1.0} 中，宽间隙情形（$b\ge 5$ 且任意偶数高度 $H=2m\ge 2b+6$）不得不叠用两层抽象：先用 \cref{thm:sz} 维护拉伸上的分区证书 \code{SGZ5R}（$787$~片），再经由 $24$~个 \code{CapTransfer}/\code{ZoneEnd} 模块把分区证书翻译到任意高度 $H$。\code{v1.2.0} 的 \code{SGZZero} 彻底取消了这层间接翻译，把\emph{缝隙压缩静态投影}与\emph{真实高度 $H$ 上的分区纪律}直接合二为一：
+
+\paragraph{高区奇偶标签 \code{tags} 与不变量 \code{ZInvAt}。}对任意 $b\ge 5$ 与任意偶数高度 $H\ge Z+2$（其中区界 $Z=N+D=2b+4$，具体为 \code{Z0}：$b=5, N=14, D=0$；\code{Z1}：$b\ge 6, N=16, D=2(b-6)$），\code{SGZZero} 沿用同一 $85$-bit 缝隙压缩窗口，但作两项针对高区的精确调整：
+\begin{enumerate}
+  \item 第~$1$~列可见截断缩至 $c_0=6$（因第~$1$~列始终保持偶高交替 $(\W\B)^*$，第~$7$~行及以上绝无例外子），每列容量为 $(6,3,N,N,N)$，且真实高度超过 $Z$ 时可见高度截断在 $\mathrm{size}_c$。
+  \item 在记录中增加 $4$-bit \emph{高区奇偶标签} \code{tags}（对应第~$2,3,4,5$~列；第~$1$~列恒偶故第~$1$~位恒为 $0$），精确刻画
+  \[
+    \mathrm{tags}_c = 1 \iff |R(c)| > Z \ \wedge\ |R(c)| \equiv 1 \pmod 2
+  \]
+  \leanref{SGZZero.BoardGeom.tags_hi}。高区不变量 \code{ZInvAt cfg D H bank R r} 直接在真实高度 $H$ 上合取 \code{BoardGeom}、分区纪律 \code{DiscE Z R}（一切 $\W$ 例外子位于第~$Z-3$~行及以下）、列顶纪律 \code{TCol Z H R}（一切潜在例外格位于第~$Z-3$~行及以下）与 \code{Contains bank r.key}。
+\end{enumerate}
+
+\paragraph{四类高区事件与扩展 \code{bOnly} 规则。}因为 \code{DiscE} 与 \code{TCol} 保证一切白方四连仍严格局限在区界 $Z=N+D$ 之内（\cref{lem:zone-low}），第~$Z$~行以上只需追踪 \code{tags} 上的四类事件 \leanref{SGZZero.checkCol}：
+\begin{itemize}
+  \item \emph{偶高区自环（\code{even_cover_or_full}）：}当 $h_i=\mathrm{size}_i$ 且 $\mathrm{tags}_i=0$ 时，列 $i$ 已满或处于区界之上的正偶数余量；$\W$ 在该列落子不可能封顶，$\B$ 同列跟盖，投影记录 $r$ 与全部纪律纹丝不动。
+  \item \emph{奇高区封顶与自环（\code{odd_noncap_stutter} / \code{odd_cap}）：}当 $\mathrm{tags}_i=1$ 时，若 $\W$ 未封顶列 $i$ 则 $\B$ 跟盖自环；若 $\W$ 恰以第~$H$~行填满列 $i$，则 $\mathrm{tags}_i$ 翻为 $0$，检查器验证 $\B$ 在另一列 $j\ne i$ 的应着（可为另一条 $\mathrm{tags}_j=1$ 的奇高列将其翻为 $0$，即 \code{black_odd_dead}，亦可为可见区或缝内的低列）。
+  \item \emph{跨出区界（\code{black_low_odd}）：}当 $\W$ 落子于区界顶格（第~$Z$~行）而 $\B$ 同列跟盖于第~$Z+1$~行时（$j=i\ne 1$），该列高度变为大于 $Z$ 的奇数，$\mathrm{tags}_i$ 翻为 $1$（条件 $Z+2\le H$ 保证该跟盖恒合法）。
+  \item \emph{扩展 \code{bOnly} 规则：}除保留 \code{SG5Zero} 的缝底禁偏离（$h_i+1=K_i$）外，只要 $\W$ 落子于可见压缩行 $\tilde r \ge N-3$（对应真实行 $\ge Z-3$），若 $\B$ 不跟盖（$j\ne i$）就会在其正上方留下行号 $\ge Z-2$ 的潜在例外格、破坏 \code{TCol}；因此同样置 $\mathrm{bOnly}=\mathrm{true}$，仅允许 $\B$ 立即四连获胜（退场 $B$）。
+\end{itemize}
+四类退场 $B/C/L/D$ 与 \cref{sec:sg5zero} 完全同构，并直接在真实高度 $H\ge Z+2$ 上验证其安全性 \leanref{SGZZero.checkOutcome_exit_sound}。由此得：
+
+\begin{theorem}[\code{SGZZero} 的宽间隙全高度闭合]
+\label{thm:sgzzero}
+对一切 $b\ge 5$ 与一切满足 $m\ge b+3$ 的整数 $m$，局面 $G(b)$ 在高度 $2m$ 上安全。
+\lean{C4W5.Compact.SGZZero.zInv_safe, g5_wide}
+\end{theorem}
+
+\subsection{组装与无界墙族统计}
 
 对固定高度 $2m$（$m\ge 5$），主线从墙顶向下闭合：先是 $T(m-1)$，其着法 $\W_2$ 通向 $\Top(m)$；然后按 $b$ 递减处理 $T(b)$，其着法 $\W_2$ 通向 $T(b+1)$；最后是 $T(0)$ \leanref{C4W5.T_safe_pos, C4W5.T0_safe}。其余着法都通向 \cref{tab:coverage} 中的局面。加上 $m\le 4$ 的树、开局与镜像对称，就证明了：
 
@@ -1013,7 +1505,7 @@ $G(b)$ & & \multicolumn{3}{l}{见 \cref{fig:gwedge}} \\
 \lean{C4W5.black_nonloss_five_columns}
 \end{theorem}
 
-结合 \cref{prop:white-even}，就得到每个正偶数高度上的和棋 \leanref{C4W5.five_columns_even_draw}。在 $\Top(m)$ 由 \code{STopZero} 解析闭合，且两张旧版巨表（\code{SG5} 与 \code{SGZ5R}）均由 \code{SG5Zero} 与 \code{SGZZero} 取代之后，\code{v1.2.0} 的无界墙族闭合汇总于 \cref{tab:even-certs}。
+结合 \cref{prop:white-even}，就得到每个正偶数高度上的和棋 \leanref{C4W5.five_columns_even_draw}。在 $\Top(m)$ 由 \code{STopZero} 解析闭合，且两张旧版巨表（\code{SG5} 与 \code{SGZ5R}）均由 \code{SG5Zero} 与 \code{SGZZero} 取代之后，\code{v1.2.0} 的无界墙族闭合汇总于 \cref{tab:even-certs}，各配置的逐项记录数、分片数与四类解析退场命中次数见 \cref{tab:proj-stats}。
 
 \begin{table}[!htbp]
 \centering
@@ -1033,7 +1525,27 @@ $G(b)$ & & \multicolumn{3}{l}{见 \cref{fig:gwedge}} \\
 \end{tabularx}
 \end{table}
 
-相比 \code{v1.1.0}（\code{SG5} 与 \code{SGZ5R} 合计 $1{,}708{,}021$ 行策略、$493{,}172$ 条终止见证、$1{,}484$ 片），\code{SG5Zero} 与 \code{SGZZero} 将分片削减了 $90.8\%$，并消除了全部显式终止见证以及 $24$ 个旧版 \code{CapTransfer}/\code{ZoneEnd} 支撑模块。全部 $137$ 个分片、$17$ 个手写 \code{SG5Zero}/\code{SGZZero} 理论模块、\code{STopZero.top_all_ge3} 及所有端点声明均已通过 Lean 内核验收。图~4 中的 \code{SG3} 仍作为独立拉伸包保留（$106$ 个归档模块），未计入上表 $137$ 片中。最终依赖审计把偶数高度定理追溯到 \code{C4W5.Compact.stretch_families}，再到 \code{C4W5.Compact.STopZero.top_all_ge3}、\code{C4W5.Compact.SG5Zero.g5_tight}、\code{g5_mid} 与 \code{C4W5.Compact.SGZZero.g5_wide}。早期的 $37$ 族实现（$12{,}554$ 个模块）、\code{v1.0.0}（$3{,}204$ 个模块、$1{,}656$ 个长程分片）及 \code{v1.1.0}（$3{,}002$ 个模块、$1{,}484$ 片）仍作为历史基线保留在各自标签下。
+\begin{table}[!htbp]
+\centering
+\caption{\code{SG5Zero} 与 \code{SGZZero} 六组配置的投影记录、分片与四类实时解析退场（$B/C/L/D$）命中分布，与独立 Python 闭合检验器逐条一致。\code{SGZZero} 在独立检验器中按四列键归并墙态（\code{Z0} 为 $11{,}112$ 键 / $20{,}391$ 估值，\code{Z1} 为 $68{,}080$ 键 / $123{,}858$ 估值），Lean 银行逐估值核验全部 $144{,}249$ 条记录。}
+\label{tab:proj-stats}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l Y r r r r r r@{}}
+\toprule
+\textbf{银行} & \textbf{配置} & \textbf{记录} & \textbf{分片} & \textbf{退场 $B$} & \textbf{退场 $C$} & \textbf{退场 $L$} & \textbf{退场 $D$} \\
+\midrule
+\code{C0} & 紧，$b=5$（$N=12,M=1$） & 4{,}566 & 4 & 3{,}673 & 2{,}340 & 2{,}858 & 0 \\
+\code{C1} & 紧，$b\ge 6$（$N=14,M=1$，拉伸） & 32{,}647 & 16 & 20{,}921 & 19{,}818 & 17{,}274 & 1{,}946 \\
+\code{C2} & 中，$b=5$（$N=14,M=3$） & 10{,}733 & 8 & 8{,}511 & 5{,}673 & 7{,}369 & 0 \\
+\code{C3} & 中，$b\ge 6$（$N=16,M=3$，拉伸） & 64{,}954 & 32 & 44{,}551 & 39{,}487 & 37{,}715 & 4{,}104 \\
+\midrule
+\code{Z0} & 宽，$b=5$（$N=14,H\ge 16$） & 20{,}391 & 16 & 14{,}830 & 10{,}419 & 12{,}015 & 0 \\
+\code{Z1} & 宽，$b\ge 6$（$N=16,H\ge 2b+6$，拉伸） & 123{,}858 & 61 & 77{,}000 & 58{,}152 & 64{,}471 & 3{,}089 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+相比 \code{v1.1.0}（\code{SG5} 与 \code{SGZ5R} 合计 $1{,}708{,}021$ 行策略、$493{,}172$ 条终止见证、$1{,}484$ 片），\code{SG5Zero} 与 \code{SGZZero} 将分片削减了 $90.8\%$，并消除了全部显式终止见证以及 $24$ 个旧版 \code{CapTransfer}/\code{ZoneEnd} 支撑模块；从 \cref{tab:proj-stats} 可见，新增的单格长威胁退场 $L$（总计 $141{,}702$ 次）与跨缝移动对角线退场 $D$（总计 $9{,}139$ 次）共同承担了大量原本必须深搜并显式建表的残局分支。全部 $137$ 个分片、$17$ 个手写 \code{SG5Zero}/\code{SGZZero} 理论模块、\code{STopZero.top_all_ge3} 及所有端点声明均已通过 Lean 内核验收。图~\ref{fig:gwedge} 中的 \code{SG3} 仍作为独立拉伸包保留（$106$ 个归档模块），未计入上表 $137$ 片中。最终依赖审计把偶数高度定理追溯到 \code{C4W5.Compact.stretch_families}，再到 \code{C4W5.Compact.STopZero.top_all_ge3}、\code{C4W5.Compact.SG5Zero.g5_tight}、\code{g5_mid} 与 \code{C4W5.Compact.SGZZero.g5_wide}。早期的 $37$ 族实现（$12{,}554$ 个模块）、\code{v1.0.0}（$3{,}204$ 个模块、$1{,}656$ 个长程分片）及 \code{v1.1.0}（$3{,}002$ 个模块、$1{,}484$ 片）仍作为历史基线保留在各自标签下。
 
 % ===== sec7_formal.tex =====
 \section{形式化}
@@ -1113,7 +1625,7 @@ Lean 中列号从 $0$ 开始，所以 \code{play (emptyBoard 5) 2 .black} 就是
 
 \subsection{证书如何被检查}
 
-证书是一张有限的表，存为自然数的平衡二叉搜索树，把编码后的局面映射到应着（\cref{sec:odd-black} 的控制器证书只列出局面）。每类证书都有一个检查器，即一个 Lean 函数，只有当每个存储的局面都通过 \cref{sec:tools} 中相应定理的封闭条件时才返回 \code{true}；还有一个可靠性定理，说明 \code{true} 蕴含不败。内核用 \code{decide +kernel} 在证书上对检查器求值。大证书被切成分块分别检查，再合并。\cref{app:kernel} 介绍编码方式，以及使内核求值足够快的技术。
+本文使用两代内核归约检查器（均严格采用 \code{decide +kernel}，绝不依赖编译代码）。奇数高度、有限树、固定分区与 \code{SG3} 的证书存为自然数的平衡二叉搜索树，把编码后的局面映射到应着（\cref{sec:odd-black} 的控制器证书只列出局面）；\code{v1.2.0} 引入的 \code{SG5Zero} 与 \code{SGZZero} 投影旁博弈则采用差分基数块银行 \code{KeyBank} 与一次直达提示查找 \code{memAt}，配合 \code{checkCfgSpec} 在内核中验证静态几何配置。每类证书都配备一个 Lean 检查函数与对应的可靠性定理，说明返回 \code{true} 蕴含 \cref{sec:tools} 中相应定理的封闭条件与不败性。大证书切成分块分别检查，再合并。\cref{app:kernel} 详细说明两套编码方式，以及使内核求值足够快的技术。
 
 \subsection{构建记录与独立核验}
 \label{sec:receipts}
@@ -1235,12 +1747,17 @@ The mathlib Community.
 
 % ===== app.tex =====
 \appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
 
 \section{让内核完成检查}
 \label{app:kernel}
 
-每份证书都通过内核归约检查（\code{decide +kernel}），从不借助编译代码（\code{native_decide}）。内核惰性地归约项，并且只对自然数字面量有快速算术，所以检查器的写法是让所有数据都保持为字面量，并尽早强制求值。
+每份证书都通过内核归约检查（\code{decide +kernel}），从不借助编译代码（\code{native_decide}）。内核惰性地归约项，并且只对自然数字面量有快速算术，所以检查器的写法是让所有数据都保持为字面量，并尽早强制求值。本附录分两节介绍本文先后构建的两代内核检查架构。
 
+\subsection{有限树、分区与净切拉伸的二叉搜索树检查器}
+
+奇数高度的全部 $18$~个包、偶数高度的有限树与固定分区证书以及 \code{SG3} 使用如下平衡二叉搜索树架构：
 \begin{itemize}
   \item \emph{局面。}一个局面是十个自然数：每列一个先手子的位掩码和该列的高度。后手子的掩码是 $(2^{h_c}-1)\oplus b_c$。四连由移位掩码的十一个按位合取检测，一个引理证明这一检测与 $\HasFour$ 一致 \leanref{hasFourF_iff}。
   \item \emph{强制求值。}一个续延传递风格的辅助函数 \code{force n f} 在 \code{f} 运行之前先对字面量 \code{n} 做模式匹配，使内核用字面量算术求出它，而不是展开定义。
@@ -1248,6 +1765,18 @@ The mathlib Community.
   \item \emph{认领。}经过一个格子的十二条非竖直线，由在掩码上对四列窗口的六次扫描来检查 \leanref{checkLinesG}；同一段代码服务于两种奇偶情形 \leanref{fastOdd_sound, fastEven_sound}。
   \item \emph{拉伸。}为了按拉伸意义判定成员资格，检查器提出一个未拉伸的局面，并通过再次正向拉伸来验证它 \leanref{normAt, stretchPos}，所以寻找原像的过程不必被信任。
   \item \emph{模块。}大证书被切成至多含 $512$~个局面的分块。分块放在数据模块中（作为声明为 \code{noncomputable} 的子树，不为其生成编译代码，内核归约不受影响）；每个分块在检查模块中由各自的内核定理检查，合并定理再沿搜索树顶部把结果组合起来。检查模块可以逐个构建，以限制内存。
+\end{itemize}
+
+\subsection{\texorpdfstring{\code{SG5Zero}}{SG5Zero} 与 \texorpdfstring{\code{SGZZero}}{SGZZero} 投影旁博弈的极速内核检查器}
+\label{app:kernel-v12}
+
+\code{v1.2.0} 的 \code{SG5Zero} 与 \code{SGZZero} 在保持零 \code{native_decide} 的前提下，引入了一套专为 Lean~4 内核 WHNF 归约优化的可复用检查套件 \leanref{SG5Zero.Check, SGZZero.Check}：
+\begin{itemize}
+  \item \emph{单射无碰撞键打包（$63$-bit / $66$-bit）。}每列 $(b,h)$ 用 $\mathrm{colKey}(b,h)=(2^h-1)+b$ 编码（因 $0\le b<2^h$，仅由数值即可借由四层二分判断 \code{colHeight16} 唯一反解出高度 $h$ 与黑子掩码 $b$）。第~$1$~列恒偶交替只需存 $h_1/2$（\code{SG5Zero} 占 $3$~位，\code{SGZZero} 占 $2$~位），第~$2$~列占 $4$~位（$h_2\le 3$），第~$3,4,5$~列各占 $17$~位（$h_c\le 16$），低位拼入 $3$-bit $q$ 与 $2$-bit $d$（\code{SGZZero} 再加 $4$-bit \code{tags}），总键宽仅为 $63$~位（\code{SG5Zero}）或 $66$~位（\code{SGZZero}）。单射性定理 \code{decodeKey_recKey} 保证解码与编码互逆。
+  \item \emph{差分基数块银行 \code{KeyBank} 与一次直达提示查找 \code{memAt}。}银行叶节点 \code{.block n lr bias payload} 将 $n\le 32$ 条有序键减去基址 \code{bias} 后按局部基数 \code{lr} 折叠成单个自然数 \code{payload}（每片至多 $64$~个叶块、约 $2{,}048$~条记录），极大压缩源码体积。更关键的是，检查后继成员资格时不再做昂贵的 $63$-bit 二分查找：凡非终止结果均编码为 $18$-bit 输出码 $\mathrm{out}\ge 128$，令 $\mathrm{idx}=\mathrm{out}-128$，高位 \code{path = idx >> 5} 指示从树根到叶块的左右路径，低 $5$~位 \code{slot = idx \& 31} 指示块内槽位。函数 \code{memAt} 沿路径比特直达叶块并仅作一次等值比对，引理 \code{memAt_sound} 证明其返回 \code{true} 即蕴含银行成员关系 \code{Contains}；二分查找 \code{mem} 仅在根局面成员校验 \code{root_mem} 时调用一次。
+  \item \emph{$195$-bit 五列打包提示字 \code{hw}。}每条记录配有五列各 $39$~位、合计 $195$~位的提示字 \code{hw}（整块提示同样按位拼接进单个 \code{hintPayload}）。每列 $39$~位拆为 $3$-bit 应着列 $j$ 与两个 $18$-bit 结果码 \code{outA}、\code{outB}，一次容纳伸缩缝口 \code{uGap}/\code{uVis} 的非确定双分支。结果码 $<128$ 统一编码四类解析退场：$1\dots n_B$ 为退场 $B$（黑方即胜掩码下标），$76\dots 80$ 为退场 $C$（奇认领列 $t$），$81\dots 80+n_{TL}$ 为退场 $L$（静态威胁线下标），$116\dots 119$ 为退场 $D$（$2\times 2$ 编码 \code{pivot9} 与高端列 $j\in\{3,5\}$）。
+  \item \emph{逐格增量白四连检测（\code{wAt0}/\code{wAt1}）与静态配置核验。}每次 $\W$ 落在可见格 $(i,h)$ 时，检查器先用按位操作增量更新 $(b,\mathrm{occ},w,\mathrm{ex})$，再只扫描预索引的局部掩码表 \code{wAt0 i h} 与 \code{wAt1 i h}（每格仅 $2$--$6$~条掩码，而非全部 $W_0\cup W_1$）。这些预索引表的完备性连同 $D\in\{0,2,4,6,8\}$ 静态线投影由 \code{checkCfgSpec} 通过 \code{decide +kernel} 一次性核验（\code{c0_spec}--\code{c3_spec}，\code{z0_spec}--\code{z1_spec}），全过程由 \code{force}/\code{forceBool}/\code{forceRec} 强制按值求值。
+  \item \emph{不足 $20$~KB 的紧致决策 DAG 控制器。}全部 $149$~个生成模块（\code{SG5Zero} $68$~个，\code{SGZZero} $81$~个）由仓库中极简的自包含后向分支二叉决策程序确定性导出：\code{tools/tables/sg5zero/sg5.py} 含紧高度 $197$~节点与中高度 $258$~节点（合并商图仅 $2{,}448$~态、$19{,}165$~边）；\code{tools/tables/sgzzero/sgz.py} 含 $249$~节点。这些生成器均不在可信基中：导出数据的任何偏差都会使内核块检查 \code{checkBlock} 返回 \code{false}。
 \end{itemize}
 
 \section{有限树中的认领叶}
@@ -1321,33 +1850,43 @@ $6\times4$、$6\times5$、$6\times6$ & 空盘 & 后手胜；和；后手胜 & �
 \section{Lean 声明索引}
 \label{app:index}
 
-\cref{tab:index} 对本文的每个结果列出它所在的 Lean 模块，以及陈述或证明它的声明；声明名省略了命名空间。
+\cref{tab:index} 对本文的每个结果列出它所在的 Lean 模块，以及陈述或证明它的声明；声明名省略了命名空间。除标注“顶层”者外，模块路径相对于 \code{C4W5/}。
 
-\begin{table}[!htbp]
-\centering
-\caption{本文的结果及陈述它们的 Lean 声明。除标注“顶层”者外，模块路径相对于 \code{C4W5/}。}
-\label{tab:index}
-\scriptsize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}L{3.3cm} L{3.9cm} Y@{}}
+{\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{}L{3.3cm} L{3.9cm} L{8.4cm}@{}}
+\caption{本文的结果及陈述它们的 Lean 声明。}
+\label{tab:index}\\
 \toprule
 \textbf{结果} & \textbf{模块} & \textbf{声明} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{结果（续）} & \textbf{模块} & \textbf{声明} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 规则、不败、和棋（\cref{sec:rules}） & \code{experiments/NarrowBoards}（顶层） & \code{Board}，\code{play}，\code{HasFour}，\code{SafeFor}，\code{CanAvoidLoss}，\code{IsDraw}，\code{WinFor}，\code{draw_excludes_forced_wins} \\
 无顶条带（\cref{prop:inf-black}、\cref{prop:white-even}、\cref{thm:main-inf}） & \code{FiveColumnsInfinite_PureCore}（顶层） & \code{SafeForInf}，\code{IsDrawInf}，\code{BInfInv}，\code{black_nonloss_inf}，\code{WInfInv}，\code{white_nonloss_inf}，\code{five_columns_inf_draw} \\
 偶数高度后手（\cref{prop:white-even}） & \code{Allis/Columns}，\code{Allis/Geometry}，\code{Allis/Strategy} & \code{SOdd}，\code{SEven}，\code{SQ}，\code{SOpen}，\code{WD}，\code{W2}，\code{W3}，\code{white_nonloss_five} \\
 下移、认领（\cref{lem:shiftdown}、\cref{thm:claims}） & \code{Theory/ShiftDownGen}，\code{Theory/ClaimGen} & \code{ExceptionalP}，\code{PotExcP}，\code{exists_exceptional_in_line_gen}，\code{CInvGen}，\code{ClaimOddHyp}，\code{ClaimEvenHyp}，\code{claim_odd_safe}，\code{claim_even_safe} \\
+单格长威胁与偶列守护（\cref{def:longthreat}、\cref{thm:longthreat}） & \code{Compact/SG5Zero/LongThreat} & \code{LClaimed}，\code{LLineOK}，\code{LLinesDead}，\code{LInv}，\code{linv_white}，\code{linv_step}，\code{longThreat_safe} \\
 分区（\cref{thm:zones}） & \code{Theory/ZoneGen}，\code{Theory/ClaimLeafBridge} & \code{truncG}，\code{LabG}，\code{DiscEP}，\code{TColP}，\code{ZoneCert2P}，\code{oppFour_low}，\code{zone_safeL_gen}，\code{claimOdd_zoneLeafSound}，\code{claimEven_zoneLeafSound} \\
 以 $\B$ 为防守方的版本 & \code{Theory/ShiftDown}，\code{Theory/Claim}，\code{Theory/Zone}，\code{Theory/ZoneL} & \code{exists_exceptional_in_line}，\code{claim_safe}，\code{zone_safeL} \\
-拉伸（\cref{lem:stretchA}、\cref{lem:stretchB}、\cref{thm:stretch}、\cref{thm:sz}） & \code{Theory/Stretch}，\code{Theory/StretchB}，\code{Theory/StretchGame}，\code{Theory/StretchZone} & \code{Landmark}，\code{ClearCut}，\code{stretch}，\code{hasFour_stretch_iff}，\code{SEq}，\code{SEq.play}，\code{exists_variant}，\code{stretch_safe}，\code{stretch_safeL}，\code{SZCert}，\code{zoneCert2_of_sz}，\code{sz_safe} \\
+净切拉伸（\cref{lem:stretchA}--\cref{thm:sz}） & \code{Theory/Stretch}，\code{Theory/StretchB}，\code{Theory/StretchGame}，\code{Theory/StretchZone} & \code{Landmark}，\code{ClearCut}，\code{stretch}，\code{hasFour_stretch_iff}，\code{SEq}，\code{SEq.play}，\code{exists_variant}，\code{stretch_safe}，\code{stretch_safeL}，\code{SZCert}，\code{zoneCert2_of_sz}，\code{sz_safe} \\
+缝隙压缩与 $D\ge 8$ 静态几何（\cref{def:gap-proj}、\cref{def:static-union-inter}、\cref{thm:d8-stable}） & \code{Compact/SG5Zero/Geometry}，\code{Compact/SGZZero/Geometry}，\code{CfgSpecs} & \code{projCellW}，\code{projLineW}，\code{projCellB}，\code{checkWAtD}，\code{checkTLEntry}，\code{checkCfgSpec}，\code{projCellW_low_eq8}，\code{projCellW_high_eq8}，\code{projLineW_in_W}，\code{c0_spec}--\code{c3_spec}，\code{z0_spec}，\code{z1_spec} \\
 检查器与键（\cref{app:kernel}） & \code{Odd/FastKey}，\code{Odd/ClaimBitsGen}，\code{Odd/RealGen}，\code{Odd/ZoneFastGen} & \code{key9}，\code{raw_sound}，\code{fastOdd_sound}，\code{fastEven_sound}，\code{safeP_of_real_tree}，\code{zone_safeP_of_tree} \\
+投影旁博弈内核检查（\cref{app:kernel-v12}） & \code{Compact/SG5Zero/Check}，\code{Compact/SGZZero/Check} & \code{KeyBank}，\code{Contains}，\code{memAt}，\code{memAt_sound}，\code{decodeKey}，\code{decodeKey_recKey}，\code{checkOutcome}，\code{checkCol}，\code{checkKey}，\code{checkBlock_sound} \\
 奇数高度先手（\cref{thm:odd-black}） & \code{Odd/OddBlackController}，\code{Odd/OddBlackExplicit} & \code{oddBlackCap4Line}，\code{oddBlackRealReply}，\code{oddBlackZoneCapReply}，\code{odd_black_nonloss} \\
 奇数高度后手（\cref{thm:odd-white}） & \code{Odd/OddWhite} & \code{empty_white_safe_of}，\code{b2w3_white_safe_of}，\code{odd_white_nonloss} \\
-偶数高度先手（\cref{thm:even-black}） & \code{Compact/*}，\code{Compact/STopZero/*}，\code{Compact/SG5Zero/*}，\code{Compact/SGZZero/*} & \code{T_safe_pos}，\code{T0_safe}，\code{wall_family_safe}，\code{top_all_ge3}，\code{grabInv_safe}，\code{d_last_safe}，\code{d0_safe}，\code{d1_safe}，\code{d_mid_safe}，\code{allClosed_true}，\code{longThreat_safe}，\code{pInv_safe}，\code{zInv_safe}，\code{stretch_families}，\code{g5_tight}，\code{g5_mid}，\code{g5_wide}，\code{five_columns_even_draw} \\
+\code{STopZero} 零分片墙顶证明（\cref{sec:stopzero}） & \code{Compact/STopZero/*} & \code{GrabInv}，\code{grabInv_safe}，\code{top_of_Dj}，\code{d_last_safe}，\code{d0_safe}，\code{d1_safe}，\code{absCol}，\code{SG.inSafe}，\code{SG.allClosed_true}，\code{d_mid_safe}，\code{top_all_ge3} \\
+\code{SG5Zero} 投影旁博弈（\cref{sec:sg5zero}） & \code{Compact/SG5Zero/*} & \code{BoardGeom}，\code{realRow}，\code{potExc_to_ex}，\code{bad_sound}，\code{stop_B/C/L/D_sound}，\code{movingDiag_col_sound}，\code{checkOutcome_exit_sound}，\code{PInvAt}，\code{pInv_safe}，\code{root_pInv}，\code{g5_tight}，\code{g5_mid} \\
+\code{SGZZero} 宽间隙直连投影（\cref{sec:sgzzero}） & \code{Compact/SGZZero/*} & \code{BoardGeom}，\code{tags_hi}，\code{potExc_to_ex}，\code{checkOutcome_exit_sound}，\code{ZInvAt}，\code{zInv_safe}，\code{root_zInv}，\code{g5_wide} \\
+偶数高度先手组装（\cref{thm:even-black}） & \code{Compact/*} & \code{T_safe_pos}，\code{T0_safe}，\code{wall_family_safe}，\code{stretch_families}，\code{black_nonloss_five_columns}，\code{five_columns_even_draw} \\
 开局（\cref{cor:centre}）、规则的第二份副本（\cref{sec:frozen}） & \code{FiveColumns/OptimalOpening}，\code{FiveColumns/FrozenBridge}（顶层） & \code{draw_after_center}，\code{nonloss_same_column_reply}，\code{draw_iff_narrowBoards}，\code{five_even_draw_by_stretch} \\
 所有高度（\cref{thm:main-finite}） & \code{Odd/Main}，\code{FiveColumnsUnified} & \code{five_columns_zero_draw}，\code{five_columns_odd_draw}，\code{five_columns_draw_of_even}，\code{five_columns_draw}，\code{five_columns_neither_player_wins} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+}
 
 \end{document}

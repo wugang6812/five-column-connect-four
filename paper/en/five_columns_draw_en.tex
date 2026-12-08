@@ -13,7 +13,7 @@
 
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{xcolor}
-\usepackage{booktabs,tabularx,array}
+\usepackage{booktabs,tabularx,array,longtable}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
 \usepackage{tikz}
@@ -69,6 +69,14 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
+\ifdefined\AddToHook
+  \AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+  \AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+  \AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+  \AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+  \AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+  \AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\fi
 
 % Lean identifiers and pointers
 \newcommand{\code}[1]{{\upshape\texttt{\small\nolinkurl{#1}}}}
@@ -105,9 +113,9 @@
 
 % ===== sec0_front.tex =====
 \title{\vspace{-10mm}\textbf{Five-Column Connect Four Is a Draw at Every Finite Height}\\[6pt]
-\large Parity claims, zones, clear-cut stretching, compact certificates, and a kernel-checked Lean~4 proof}
+\large Parity claims, long threats, zones, clear-cut stretching, static projections, and a kernel-checked Lean~4 proof}
 \author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
-\date{\normalsize December 6, 2026}
+\date{\normalsize December 7, 2026}
 
 \begin{document}
 \maketitle
@@ -115,14 +123,14 @@
 
 \begin{abstract}
 \noindent
-We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on four reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; and clear-cut stretching, which collapses arbitrarily tall alternating walls. Together these reduce each infinite family of positions to finitely many, which are checked with computer-generated certificates. The final even-height proof closes the top-of-wall family $\Top(m)$ analytically without sharded tables (\code{STopZero}, reducing the sole middle case to a $112$-state abstract side game checked by pure kernel \code{decide}), and closes the remaining wall-stretch families $G(b)$ ($b\ge 5$) via compact self-contained projection sidegame controllers (\code{SG5Zero} and \code{SGZZero}, replacing the $1{,}484$-shard legacy \code{SG5}/\code{SGZ5R} tables with $137$ kernel-checked projection shards and zero explicit terminal witnesses); all shards, analytic modules, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
+We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on six reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; a single-cell long-threat lemma, by which a winning threat below the ceiling of an odd-height column simultaneously locks that column against capping and guards every even-height column; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; clear-cut stretching, which collapses arbitrarily tall alternating walls; and gap compression with $D\le 8$ union/intersection static projections, where a geometric stabilization theorem for even gap widths $D\ge 8$ collapses an infinite wall family into a small set of static bitmasks on a fixed $85$-bit visible window (at most $54$ White threat lines and $31$ Black threat lines). The final even-height proof closes the top-of-wall family $\Top(m)$ analytically without sharded tables (\code{STopZero}, reducing the sole middle case to a $112$-state abstract side game checked by pure kernel \code{decide}), and closes the remaining wall-stretch families $G(b)$ ($b\ge 5$) via compact self-contained projection sidegame controllers (\code{SG5Zero} and \code{SGZZero}, replacing the $1{,}484$-shard legacy \code{SG5}/\code{SGZ5R} tables with $137$ kernel-checked projection shards, four real-time analytic exits $B/C/L/D$, and zero explicit terminal witnesses); all shards, analytic modules, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
 
 \medskip
-\noindent\textbf{Keywords:} gravity Connect Four; draw; parity; pairing strategies; zone abstraction; stretching; compact certificates; Lean~4.
+\noindent\textbf{Keywords:} gravity Connect Four; draw; parity; pairing strategies; long threats; zone abstraction; clear-cut stretching; static projections; compact certificates; Lean~4.
 \end{abstract}
 
 \setcounter{tocdepth}{2}
-{\small\tableofcontents}
+{\small\setlength{\parskip}{2pt}\tableofcontents}
 \bigskip
 
 % ===== sec1_intro.tex =====
@@ -199,21 +207,23 @@ $5\times 2m$, $\W$ & 0 & reactive & the same pairing plus one post-cap phase (\c
 $5\times(2m{+}1)$, $\B$ & 0 & column 2 & claims; a fixed controller for replies to filling moves; zones with $K=7$ (\cref{sec:odd-black}) & 3{,}365 positions \\
 \midrule
 $5\times(2m{+}1)$, $\W$ & 1 & reactive & mirror symmetry, fixed replies, claims, zones with $K\in\{7,9\}$ (\cref{sec:odd-white}) & 138{,}854 positions \\
-$5\times 2m$, $\B$ & 1 & centre & the spine $333(22)^b$; claims, zones, clear-cut stretching (\cref{sec:even-black}) & SG3 + 3 optimized tables \\
+$5\times 2m$, $\B$ & 1 & centre & spine $333(22)^b$; claims, long threats, zones, stretching, static projections (\cref{sec:even-black}) & \code{SG3} + \code{STopZero} (0 shards) + \code{SG5Zero}/\code{SGZZero} (137 shards) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The first three rows have short proofs (\cref{sec:easy}). The other three use four tools, each stated and proved in \cref{sec:tools}:
+The first three rows have short proofs (\cref{sec:easy}). The other three use six reusable tools, each stated and proved in \cref{sec:tools}:
 
 \begin{enumerate}
   \item \textbf{Shift-down.} If every stone of an attacker's four sits directly on a defender stone, shifting the line down one row gives a four of the defender. Hence only lines through \emph{unsupported} attacker stones, or through cells where such a stone could appear next, need attention.
   \item \textbf{Claims.} The defender may claim every second empty cell of chosen columns and answer each move by covering. The parity $\eps$ decides how many columns can be claimed. When every dangerous line meets a defender stone or a claimed cell, the defender is safe for the rest of the game.
+  \item \textbf{Single-cell long threats and even-column guard.} When an odd-height column $t$ on an even-height board carries a Black non-vertical three-in-a-row threat completing at an odd row $\rho$ below the ceiling, the attacker can never fill column $t$. This allows the defender not only to protect the odd empty cells of $t$ and every cell of $t$ from row $\rho$ upwards, but also to claim the even empty cells of \emph{every} initially even-height column at the same time, sharply strengthening odd-regime exits.
   \item \textbf{Zones.} If the defender keeps every unsupported attacker stone, and every cell where one could appear next, in the bottom $K-3$ rows, everything above row $K$ matters only through the parity of each column's remainder. A finite game on the bottom $K$ rows then decides the play at every height $H\ge K+2$ with $H\equiv K \pmod 2$.
-  \item \textbf{Clear-cut stretching.} Where all columns alternate in colour over a band of rows, inserting one more alternating pair into every column that passes through the band does not change which player has a four, and moves on the stretched board correspond to moves on the original board, up to one further stretch. A finite certificate on a short board therefore covers arbitrarily tall walls.
+  \item \textbf{Clear-cut stretching.} Where all columns alternate in colour over a band of rows, inserting one more alternating pair into every column that passes through the band does not change which player has a four, and moves on the stretched board correspond to moves on the original board, up to one further stretch. A finite certificate on a short board therefore covers arbitrarily tall walls or raised ceilings (retained here for \code{SG3}).
+  \item \textbf{Gap compression and $D\le 8$ union/intersection static projections.} For an alternating wall with an even-width gap $D$ growing linearly with the wall height, whenever the attacker's exceptional cells are anchored at the two ends of the gap, taking the union over-approximation for White's dangerous lines and the intersection under-approximation for Black's static threat lines requires scanning only the five finite values $D\in\{0,2,4,6,8\}$: a geometric stability theorem for $D\ge 8$ closes all even $D\ge 0$ at once. Together with gap parity/channel flags $(q,d)$, real-time exits $B/C/L/D$, and high-zone parity tags, this collapses the entire unbounded wall family $b\ge 5$ into compact projection sidegames on a fixed $85$-bit window (\code{SG5Zero} and \code{SGZZero}).
 \end{enumerate}
 
-Zones remove the dependence on the height of the ceiling. Stretching removes the dependence on the height of a wall that the attacker builds below the ceiling. With both, each infinite family of positions becomes a finite set of abstract positions, which a certificate lists and the Lean kernel checks.
+Zones remove the dependence on the height of the ceiling; clear-cut stretching and gap-compressed static projections remove the dependence on the height of a wall that the attacker builds below the ceiling; and single-cell long threats trigger analytic exits much earlier in the endgame. Together, all six turn each infinite family of positions into finitely many abstract positions, which a certificate lists and the Lean kernel checks.
 
 \subsection{What is machine-checked}
 
@@ -228,7 +238,7 @@ Columns are numbered $1$ to $5$ from left to right and rows from $1$ at the floo
 
 \subsection{Organization}
 
-\Cref{sec:rules} gives the rules and the formal statements. \Cref{sec:easy} proves the three analytic cases. \Cref{sec:tools} develops the four tools. \Cref{sec:odd} treats odd heights and \cref{sec:even-black} the first player at even heights. \Cref{sec:formal} describes the formalization, and \cref{sec:open} lists open problems. The appendices explain how the kernel checks certificates efficiently, describe the claim-leaf compression used in the compact proof, independently recompute the game values quoted in the text, and index the Lean declarations.
+\Cref{sec:rules} gives the rules and the formal statements. \Cref{sec:easy} proves the three analytic cases. \Cref{sec:tools} develops the six reusable reductions. \Cref{sec:odd} treats odd heights and \cref{sec:even-black} the first player at even heights (including the full arguments for \code{STopZero}, \code{SG5Zero} and \code{SGZZero}). \Cref{sec:formal} describes the formalization, and \cref{sec:open} lists open problems. The appendices explain how both the legacy BST checkers and the \code{v1.2.0} projection-sidegame kernel checkers work, describe the claim-leaf compression used in the compact proof, independently recompute the game values quoted in the text, and index the Lean declarations.
 
 % ===== sec2_rules.tex =====
 \section{Rules and the formal statement}
@@ -437,12 +447,12 @@ Under (i)--(iv), $\B$ has no four. Vertically, by (i) and (ii), no column holds 
 The parity regime explains why one reply suffices at even heights. With $\B$ to move, the number of empty cells is even ($\eps=0$ for the second player). In phase~2 the two special columns have odd remainders and the three ordinary columns even ones, so $\B$ can fill only a special column, and the reply in its partner leaves every remaining column with an even number of empty cells. From then on $\B$ can never fill a column again.
 
 % ===== sec4_tools.tex =====
-\section{Four reductions}
+\section{Six reusable reductions}
 \label{sec:tools}
 
-The remaining three subproblems need computer search, but a search over all positions of all heights is impossible. This section develops four reductions that turn each of them into finitely many finite checks. Throughout, the \emph{defender} is the player whose non-loss we prove and the \emph{attacker} is the other player; positions are considered at the attacker's turn. A column's \emph{remainder} is its number of empty cells. A move \emph{fills} a column if it puts a stone into the column's last empty cell.
+The remaining three subproblems need computer search, but a search over all positions of all heights is impossible. This section develops six reusable reductions that turn each infinite family into finitely many finite checks. Throughout, the \emph{defender} is the player whose non-loss we prove and the \emph{attacker} is the other player; positions are considered at the attacker's turn. A column's \emph{remainder} is its number of empty cells. A move \emph{fills} (or \emph{caps}) a column if it puts a stone into the column's last empty cell.
 
-The first three reductions are stated for either colour and are formalized in that generality in the namespace \code{C4W5Gen}, which was written for the odd heights. The proof for the first player at even heights was formalized earlier with versions specialized to $\B$ as defender (\code{C4W5.exists_exceptional_in_line}, \code{C4W5.claim_safe}, \code{C4W5.zone_safeL}), which are instances of the same statements. Stretching is used only for the first player at even heights and is formalized for that case.
+The first two reductions (shift-down and claims) and the fourth (zones) are stated for either colour and are formalized in that generality in the namespace \code{C4W5Gen}, which was written for the odd heights. The proof for the first player at even heights was formalized earlier with versions specialized to $\B$ as defender (\code{C4W5.exists_exceptional_in_line}, \code{C4W5.claim_safe}, \code{C4W5.zone_safeL}), which are instances of the same statements. Single-cell long threats, clear-cut stretching and gap-compressed static projections are used for the first player at even heights and are formalized for $\B$ as defender at even height $H$, although the underlying mathematical mechanisms depend neither on width five nor on a specific opening.
 
 \subsection{Shift-down}
 \label{sec:shiftdown}
@@ -516,6 +526,51 @@ An odd value of $\eps$ does not mean that exactly one column has odd remainder: 
 \label{ex:claim-h3}
 Let $\B$ open in column $2$ on the $5\times 3$ board. With $\W$ to move, $\eps=(3+1)\bmod 2=0$. Column $2$ has remainder $2$ and the other columns have remainder $3$, so $Q=\{2\}$ and the claimed cell is row $3$ of column $2$. There are no white stones, and the potential exceptional cells are the bottom cells of columns $1$, $3$, $4$ and $5$. A horizontal line through row $1$ contains the black stone in column $2$, and a diagonal line needs four rows and leaves the board. So all relevant lines are dead and $\B$ does not lose. The same argument works on the $5\times 1$ board. These are the cases $H=1,3$ of \cref{sec:odd-black}; Lean checks the hypotheses of \cref{thm:claims} by evaluation \leanref{safeP_of_claimEven_run}.
 \end{example}
+
+\subsection{Single-cell long threats and even-column guard}
+\label{sec:longthreat}
+
+For the first player defending at even heights ($\eps=1$), the odd regime of \cref{thm:claims} permits $\B$ to claim only the odd empty rows of a \emph{single} odd-height column $t$: if $\W$ were to fill column $t$, the remaining open columns could all have initially even height, forcing $\B$ into one of them and breaking its even-claim parity. If, however, column $t$ carries a winning threat of $\B$ strictly below the ceiling, then $\W$ can never fill column $t$, which lets $\B$ protect both column $t$ and \emph{every} initially even-height column simultaneously. This strengthened claim theorem is one of the central tools by which \code{v1.2.0} eliminates all explicit terminal witnesses.
+
+\begin{definition}[Long-threat protected set and dead lines]
+\label{def:longthreat}
+Let $H$ be even and let $R$ be a valid position with $\W$ to move. Given a column $t\in\{1,\dots,5\}$ and an odd row $\rho$ satisfying $|R(t)|+2\le \rho < H$, let $E_0=\{d\in\{1,\dots,5\}\mid |R(d)|\text{ is even}\}$ be the set of initially even-height columns. Define the \emph{long-threat protected set} $L_{\mathrm{claim}}(t,\rho,E_0,R)$ to be the union of three classes of cells:
+\begin{enumerate}
+  \item the odd empty rows of column $t$ above $|R(t)|$: $(t,r)$ with $r>|R(t)|$ odd (the odd claimed cells of column $t$);
+  \item every cell of column $t$ from row $\rho$ up to the ceiling: $(t,r)$ with $\rho\le r\le H$ (of either parity);
+  \item the even claimed cells of every initially even-height column: $(d,r)$ with $d\in E_0$ and $r>|R(d)|$ even.
+\end{enumerate}
+A non-vertical line of four cells is \emph{long-threat dead} for $(t,\rho)$ if at least one of its cells holds a stone of $\B$, belongs to $L_{\mathrm{claim}}(t,\rho,E_0,R)$, or lies outside the board.
+\leanref{C4W5.Compact.SG5Zero.LClaimed, LLineOK, LLinesDead}
+\end{definition}
+
+Note that in our $1$-based row numbering, when $|R(t)|$ is odd, the lowest empty cell of column $t$ lies on the even row $|R(t)|+1$, so its claimed cells and the threat row $\rho$ are all odd rows (corresponding to even $0$-based indices \code{y \% 2 = 0} in Lean); when $|R(d)|$ is even, the claimed cells of column $d$ are even rows (Lean indices \code{y \% 2 = 1}).
+
+\begin{theorem}[Single-cell long threat and even-column guard]
+\label{thm:longthreat}
+Let $H$ be even and let $R$ be a valid position with $\W$ to move, in which neither player has a four and no column that is not full has three white stones on top. Suppose there exist an odd-height column $t$ and an odd row $\rho$ with $|R(t)|+2\le \rho < H$ such that:
+\begin{enumerate}
+  \item there is a non-vertical line of four cells whose three cells other than $(t,\rho)$ all hold black stones in $R$;
+  \item every non-vertical line through an exceptional white stone or a potential exceptional cell of $R$ is long-threat dead for $(t,\rho)$.
+\end{enumerate}
+Then $\B$ does not lose from $R$.
+\lean{C4W5.Compact.SG5Zero.longThreat_safe}
+\end{theorem}
+
+\begin{proof}
+Follow the strategy: whenever $\W$ plays in an open column $c$ without filling it, $\B$ covers in $c$; whenever $\W$ fills column $c$, $\B$ replies in any column $e\notin\{t\}\cup E_0$ that currently has odd height. At every turn of $\W$ we maintain the two-ply invariant \code{LInv}: neither player has a four; $|R'(t)|$ is odd and $|R'(t)|\le \rho-2$, with every newly occupied odd row of column $t$ above $|R(t)|$ holding $\B$; for each $d\in E_0$, $|R'(d)|$ is even and every newly occupied even row above $|R(d)|$ holds $\B$; the three prerequisite black stones remain in place; no open column has $\W\W\W$ on top; and every non-vertical line through a current exceptional stone or potential exceptional cell remains long-threat dead.
+
+\emph{No white stone enters the protected set.} From a position $R'$ satisfying \code{LInv}, let $\W$ play in column $c$. If $c=t$, then because $|R'(t)|$ is odd and $|R'(t)|\le \rho-2$, $\W$'s stone lands on the even row $|R'(t)|+1\le \rho-1$, which is neither an odd row nor at or above row $\rho$. If $c\in E_0$, then $|R'(c)|$ is even, so $\W$'s stone lands on the odd row $|R'(c)|+1$, never an even row. Combining the recorded alternation in \code{LInv} with the shift-down lemma (\cref{lem:shiftdown}), $\W$ completes no non-vertical four on this move, and the absence of $\W\W\W$ on top rules out a vertical four \leanref{linv_white}.
+
+\emph{A legal reply of $\B$ always exists and preserves \code{LInv}.} If the board is full after $\W$'s move, the game is a draw. Otherwise there are two cases:
+\begin{itemize}
+  \item If $\W$ does not fill column $c$ ($|R'(c)|+1<H$), $\B$ covers in $c$. In particular, if $c=t$ and $|R'(t)|+1=\rho-1$, then $\B$'s cover lands on $(t,\rho)$, completing a four with the three prerequisite black stones so $\B$ wins at once. Otherwise column $t$ still satisfies $|R''(t)|=|R'(t)|+2\le \rho-2$ (since both are odd), and the height parities and alternation of $t$ and every $d\in E_0$ are preserved.
+  \item If $\W$ fills column $c$ ($|R'(c)|+1=H$), then $c\ne t$ (since $|R'(t)|\le \rho-2\le H-3$) and $c\notin E_0$ (each $d\in E_0$ has even height and even remainder, so $\W$ cannot fill it in one move). In $R'$ it is $\W$'s turn, so the total stone count is odd; after $\W$ moves the total stone count is even, hence an even number of columns currently have odd height. Because column $t$ was untouched and still has odd height, there must exist another column $e\ne t$ currently of odd height. Since $H$ is even, $e$ is not full ($|R'(e)|<H$), and $e\notin E_0$ (all columns of $E_0$ still have even height). Playing in $e$ is therefore legal and leaves both $t$ and every $d\in E_0$ untouched.
+\end{itemize}
+In both cases, by \cref{lem:covering}, all new exceptional stones and potential exceptional cells lie within the corresponding cell set of $R'$, so deadness of lines is preserved monotonically and \code{LInv} is closed \leanref{linv_step}.
+\end{proof}
+
+Compared with the odd regime of \cref{thm:claims}, \cref{thm:longthreat} exposes a broadly reusable mechanism for even-height games: a single winning threat $(t,\rho)$ suspended below the ceiling of an odd-height column locks $t$ against ever being capped, and thereby grants even-claim protection on all of $E_0$ together with every cell of $t$ at or above $\rho$ for free. In \cref{sec:sg5zero,sec:sgzzero}, this theorem powers not only the static long-threat exit $L$ but also the moving-diagonal exit $D$ across the seam.
 
 \subsection{Zones}
 \label{sec:zones}
@@ -669,7 +724,241 @@ A zone-on-stretch certificate yields, for every $K$, a zone certificate for $K$ 
 \lean{C4W5.zoneCert2_of_sz, C4W5.sz_safe}
 \end{theorem}
 
-In \cref{sec:even-black} one such certificate, built at zone height $14$, covers a two-parameter family of positions whose zone height grows with the parameter.
+In \cref{sec:even-black}, \cref{thm:stretch} is still used to close \code{SG3} (ceiling stretching above all columns). In the earlier \code{v1.0.0} and \code{v1.1.0} proofs, \cref{thm:stretch} and \cref{thm:sz} were also used to close the two large long-range tables \code{SG5} ($697$ shards) and \code{SGZ5R} ($787$ shards) for $b\ge 5$; in the final \code{v1.2.0} proof, both families are completely replaced by the gap-compressed static projection framework of the next subsection, retiring the entire \code{CapTransfer} bridge of \cref{thm:sz}.
+
+\subsection{Gap compression and \texorpdfstring{$D\le 8$}{D <= 8} union/intersection static projections}
+\label{sec:static-proj}
+
+Clear-cut stretching tracks arbitrarily many runtime move variants, so the state space remains burdened by shifting wall heights and combinations of stretch cuts. For the family $G(b)$ ($b\ge 5$) of \cref{sec:even-black}, which has a fixed alternating wall $(\W\B)^b\B$ of height $2b+1$ in column~$2$, a far stronger compression is available: \emph{fix a $5\times N$ visible bitboard window in advance, excise the linearly growing middle section of even width $D=2(b-6)$ as an unrecorded ``stretch seam'', and perform a one-time static union/intersection line projection over all even $D\ge 0$}. The crux of the reduction is that scanning only the five finite widths $D\in\{0,2,4,6,8\}$ suffices: for every even $D\ge 8$ the geometry stabilizes completely.
+
+\begin{definition}[Visible window and gap-compressed coordinates]
+\label{def:gap-proj}
+Fix a parameter tuple $(N, M, c_0, \mathrm{stretch})$ with $M\in\{1,3\}$ and $c_0\in\{6,8\}$ (\code{SG5Zero} takes $c_0=8$, \code{SGZZero} takes $c_0=6$), where:
+\begin{itemize}
+  \item in non-stretch mode ($\mathrm{stretch}=\mathrm{false}$, corresponding to $b=5$): $D=0$, $N=11+M\in\{12,14\}$, with no seam;
+  \item in stretch mode ($\mathrm{stretch}=\mathrm{true}$, corresponding to any $b\ge 6$): the even gap width is $D=2(b-6)\ge 0$, $N=13+M\in\{14,16\}$, the base height (or zone boundary) is $Z=N+D=2b+1+M$, and the fixed wall in column~$2$ has height $(N-M)+D=13+D=2b+1$.
+\end{itemize}
+For the five columns $c\in\{1,\dots,5\}$, define the visible window's lower offset, capacity and seam floor (in $1$-based row coordinates):
+\begin{align*}
+  \mathrm{low} &= (0,\, N-M,\, 0,\, 0,\, 0), \qquad \mathrm{size} = (c_0,\, M,\, N,\, N,\, N),\\
+  K &= \begin{cases} (c_0,\, 0,\, 7,\, 8,\, 7), & \mathrm{stretch}=\mathrm{true},\\ (c_0,\, 0,\, N+1,\, N+1,\, N+1), & \mathrm{stretch}=\mathrm{false}. \end{cases}
+\end{align*}
+The visible window allocates $17$ bits per column ($85$ bits in total), storing for each column $c$ the compressed rows $\tilde r$ with $\mathrm{low}_c+1\le \tilde r \le \mathrm{low}_c+\mathrm{size}_c$. The map from a visible coordinate $(c,\tilde r)$ to its real row $r=\mathrm{realRow}_D(c,\tilde r)$ on the board of height $Z=N+D$ is
+\[
+  \mathrm{realRow}_D(c,\tilde r) =
+  \begin{cases}
+    \tilde r + D, & c=2,\ \text{or}\ (\mathrm{stretch}=\mathrm{true}\ \wedge\ c\in\{3,4,5\}\ \wedge\ \tilde r \ge K_c + 1),\\
+    \tilde r, & \text{otherwise}.
+  \end{cases}
+\]
+Thus, when $\mathrm{stretch}=\mathrm{true}$, every real cell at or below height $Z=N+D$ falls into one of three regions (\cref{fig:static-proj}):
+\begin{enumerate}
+  \item \emph{Visible cells:} rows $1\dots c_0$ of column~$1$; the $M$ rows $14+D\dots N+D$ above the wall in column~$2$; and, in each column $c\in\{3,4,5\}$, the \emph{low band} (rows $1\dots K_c$) and the \emph{high band} (rows $K_c+D+1\dots N+D$).
+  \item \emph{Fixed-wall cells:} rows $1\dots 13+D$ of column~$2$, permanently occupied by $(\W\B)^b\B$ ($\W$ on odd rows $\le 12+D$; $\B$ on even rows and on the top cell $13+D$).
+  \item \emph{Unrecorded bands:} all rows $r\ge c_0+1$ of column~$1$, and the width-$D$ \emph{stretch seam} (rows $K_c+1\dots K_c+D$) of each column $c\in\{3,4,5\}$.
+\end{enumerate}
+Because $D$ is even, $\mathrm{realRow}_D$ is strictly increasing and parity-preserving on every visible cell.
+\leanref{SG5Zero.realRow, realRow_mod2, realRow_strict_mono}
+\end{definition}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.60cm,y=0.40cm,font=\scriptsize]
+  % ===== Left panel: Real board of height Z = N + D (schematic, D >= 8) =====
+  \begin{scope}
+    \node[anchor=south,font=\bfseries\small,text=primary] at (2.5,16.8) {(a) Real board ($Z=N+D$, even $D\ge 8$)};
+    % Col 1 (x=0..1): low visible 0..5.0 (1..c0), alternating above 5.0..16
+    \fill[primary!12] (0,0) rectangle (1,5.0);
+    \fill[black!7] (0,5.0) rectangle (1,16.0);
+    % Col 2 (x=1..2): fixed wall 0..13.4, top M visible 13.4..16
+    \fill[gold!18] (1,0) rectangle (2,13.4);
+    \fill[primary!12] (1,13.4) rectangle (2,16.0);
+    % Col 3 (K=7): low 0..4.4, seam 4.4..10.2, first-above-seam 10.2..10.9, high 10.9..16
+    \fill[primary!12] (2,0) rectangle (3,4.4);
+    \fill[warn!14]    (2,4.4) rectangle (3,10.2);
+    \fill[accent!26]  (2,10.2) rectangle (3,10.9);
+    \fill[primary!12] (2,10.9) rectangle (3,16.0);
+    % Col 4 (K=8): low 0..5.1, seam 5.1..10.9, first-above-seam 10.9..11.6, high 11.6..16
+    \fill[primary!12] (3,0) rectangle (4,5.1);
+    \fill[warn!14]    (3,5.1) rectangle (4,10.9);
+    \fill[accent!26]  (3,10.9) rectangle (4,11.6);
+    \fill[primary!12] (3,11.6) rectangle (4,16.0);
+    % Col 5 (K=7)
+    \fill[primary!12] (4,0) rectangle (5,4.4);
+    \fill[warn!14]    (4,4.4) rectangle (5,10.2);
+    \fill[accent!26]  (4,10.2) rectangle (5,10.9);
+    \fill[primary!12] (4,10.9) rectangle (5,16.0);
+
+    % Outer frame and column dividers
+    \draw[thick] (0,16.0) -- (0,0) -- (5,0) -- (5,16.0) -- cycle;
+    \foreach \x in {1,2,3,4} \draw[gridgray] (\x,0) -- (\x,16.0);
+    % Band boundaries
+    \draw[primary,thick] (0,5.0) -- (1,5.0);
+    \draw[gold!80!black,thick] (1,13.4) -- (2,13.4);
+    \draw[warn,thick,dashed] (2,4.4) -- (3,4.4) -- (3,5.1) -- (4,5.1) -- (4,4.4) -- (5,4.4);
+    \draw[warn,thick,dashed] (2,10.2) -- (3,10.2) -- (3,10.9) -- (4,10.9) -- (4,10.2) -- (5,10.2);
+    \draw[accent,thick] (2,10.9) -- (3,10.9) -- (3,11.6) -- (4,11.6) -- (4,10.9) -- (5,10.9);
+
+    % Band text labels inside real board
+    \node[rotate=90,text=primary!90!black] at (0.5,2.5) {$1{\cdots}c_0$};
+    \node[rotate=90,text=black!65] at (0.5,10.5) {$(\W\B)^*$ alt.};
+    \node[rotate=90,text=gold!75!black] at (1.5,6.7) {wall $(\W\B)^b\B$ ($13{+}D$)};
+    \node[text=primary!90!black] at (1.5,14.7) {$M$};
+    \node[text=primary!90!black] at (3.5,2.2) {low $1{\cdots}K_c$};
+    \node[text=warn!85!black,align=center] at (3.5,7.6) {seam\\(width $D$)};
+    \node[text=primary!90!black] at (3.5,13.7) {high ($+D$)};
+
+    % Column numbers
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.75) {\c};
+
+    % Left row annotations
+    \node[anchor=east,text=black!75] at (-0.15,0.2) {$1$};
+    \node[anchor=east,text=primary] at (-0.15,5.0) {$c_0$};
+    \node[anchor=east,text=black!75] at (-0.15,16.0) {$N{+}D$};
+
+    % Right braces for D >= 8 stability windows
+    \draw[decorate,decoration={brace,amplitude=3.5pt},primary,thick]
+      (5.25,6.4) -- (5.25,0.0)
+      node[midway,right=4pt,align=left,text=primary]
+      {low anchor $r\le 8$\\$\Rightarrow$ line $r\le 11$\\(matches $D=8$)};
+    \draw[decorate,decoration={brace,amplitude=3.5pt},accent,thick]
+      (5.25,16.0) -- (5.25,8.4)
+      node[midway,right=4pt,align=left,text=accent]
+      {high anchor $r\ge 8{+}D$\\$\Rightarrow$ line $r\ge 5{+}D$\\shift $-(D{-}8)$ to $r'\ge 13$\\(matches $D=8$)};
+  \end{scope}
+
+  % ===== Mapping arrow =====
+  \draw[-{Latex},very thick,primary] (11.7,8.0) -- node[above=2pt,font=\scriptsize,align=center]{project\\$r\mapsto r-D$} (14.1,8.0);
+
+  % ===== Right panel: Fixed 85-bit visible window =====
+  \begin{scope}[xshift=8.85cm,yshift=1.1cm]
+    \node[anchor=south,font=\bfseries\small,text=primary] at (2.5,12.5) {(b) Fixed $85$-bit window ($N\le 16$)};
+    % Col 1: 0..4.5
+    \fill[primary!12] (0,0) rectangle (1,4.5);
+    \fill[black!4] (0,4.5) rectangle (1,11.6);
+    % Col 2: top M rows 9.2..11.6
+    \fill[gold!10] (1,0) rectangle (2,9.2);
+    \fill[primary!12] (1,9.2) rectangle (2,11.6);
+    % Col 3,4,5: low 0..4.4/5.1, first-above-seam, high up to 11.6
+    \fill[primary!12] (2,0) rectangle (3,4.4);
+    \fill[accent!26]  (2,4.4) rectangle (3,5.1);
+    \fill[primary!12] (2,5.1) rectangle (3,11.6);
+    \fill[primary!12] (3,0) rectangle (4,5.1);
+    \fill[accent!26]  (3,5.1) rectangle (4,5.8);
+    \fill[primary!12] (3,5.8) rectangle (4,11.6);
+    \fill[primary!12] (4,0) rectangle (5,4.4);
+    \fill[accent!26]  (4,4.4) rectangle (5,5.1);
+    \fill[primary!12] (4,5.1) rectangle (5,11.6);
+
+    \draw[thick] (0,11.6) -- (0,0) -- (5,0) -- (5,11.6) -- cycle;
+    \foreach \x in {1,2,3,4} \draw[gridgray] (\x,0) -- (\x,11.6);
+    \draw[primary,thick] (0,4.5) -- (1,4.5);
+    \draw[gold!80!black,thick] (1,9.2) -- (2,9.2);
+    % Collapsed seam cut line
+    \draw[warn,very thick,dashed] (2,4.4) -- (3,4.4) -- (3,5.1) -- (4,5.1) -- (4,4.4) -- (5,4.4);
+    \draw[accent,thick] (2,5.1) -- (3,5.1) -- (3,5.8) -- (4,5.8) -- (4,5.1) -- (5,5.1);
+
+    \node[rotate=90,text=primary!90!black] at (0.5,2.25) {$1{\cdots}c_0$};
+    \node[rotate=90,text=black!45] at (0.5,8.0) {omitted};
+    \node[rotate=90,text=gold!70!black] at (1.5,4.6) {fixed wall};
+    \node[text=primary!90!black] at (1.5,10.4) {$M$};
+    \node[text=primary!90!black] at (3.5,2.2) {low $1{\cdots}K_c$};
+    \node[text=primary!90!black] at (3.5,8.7) {high band};
+
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.75) {\c};
+    \node[anchor=west,text=black!75] at (5.2,0.2) {$\tilde r=1$};
+    \draw[warn,thin] (5.0,4.4) -- (5.2,4.05);
+    \node[anchor=west,text=warn!85!black] at (5.2,3.95) {seam $K_c$};
+    \draw[accent,thin] (5.0,4.75) -- (5.2,5.65);
+    \node[anchor=west,text=accent!90!black] at (5.2,5.75) {\code{nonFirstMask}};
+    \node[anchor=west,text=black!75] at (5.2,11.6) {$\tilde r=N$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Gap compression and the $D\ge 8$ geometric stability mechanism ($1$-based rows). Left: the five-column decomposition at real height $Z=N+D$, with unrecorded seams of even width $D$ above $K=(7,8,7)$ in columns~$3,4,5$; the thin teal band marks the first cells above the seam $(3,8+D),(4,9+D),(5,8+D)$, whose lower neighbours are forced to be $\B$ by the invariant and are therefore exempted from White exceptionality via \code{nonFirstMask}. Right: the compressed $85$-bit visible window. Once $D\ge 8$, every non-vertical four-cell line containing a low anchor ($r\le 8$) or a high anchor ($r\ge 8+D$) projects identically to $D=8$ (\cref{thm:d8-stable}).}
+\label{fig:static-proj}
+\end{figure}
+
+For each even gap width $D$, we now define a \emph{one-sided safe projection} of every non-vertical four-cell line $L=\{(x+j,\,r+j\Delta y)\}_{j=0}^3$ ($x\in\{1,2\}$, $\Delta y\in\{-1,0,1\}$, $1\le r+j\Delta y\le N+D$) onto the visible window. Attacker and defender lines are approximated in \emph{opposite} conservative directions so that no White four can be missed and no false Black threat can be accepted:
+
+\begin{definition}[White union over-approximation and Black intersection under-approximation]
+\label{def:static-union-inter}
+Fix an even gap width $D$ and a cell $(i,r)$ with $1\le i\le 5$ and $1\le r\le N+D$:
+\begin{enumerate}
+  \item \emph{White line projection \code{projCellW} (conservative over-approximation):} if $(i,r)$ lies inside the fixed wall of column~$2$ ($i=2,\ r\le 13+D$), set $\mathrm{mayW}=\mathrm{true}$ only when that wall cell actually holds $\W$ (namely $r<13+D$ and $r$ odd), record whether the foot of the wall is hit via $e_0=[r=1]$, and contribute bitmask $0$; if $(i,r)$ lies in an unrecorded band (column~$1$ with $r>c_0$, or inside the seam of columns $3,4,5$), pessimistically assume it \emph{may hold $\W$} ($\mathrm{mayW}=\mathrm{true}$, bitmask $0$); if $(i,r)$ is visible, contribute the visible bit $1\ll(17(i-1)+(\tilde r-1))$ with $\mathrm{mayW}=\mathrm{true}$. The line projection \code{projLineW} ORs the four masks into $m$, ANDs $\mathrm{mayW}$, and ORs $e_0$. All masks with $\mathrm{mayW}=\mathrm{true}$ and $m\ne 0$ are placed in $W_0(D)$ if $e_0=\mathrm{true}$, and in $W_1(D)$ if $e_0=\mathrm{false}$.
+  \item \emph{Black static line projection \code{projCellB} (conservative under-approximation):} if $(i,r)$ lies on a black cell of the fixed wall in column~$2$ ($r$ even or $r=13+D$), contribute bitmask $0$; if it lies on a white wall cell or in any unrecorded band, discard the line immediately (return \code{none}, making no optimistic assumption); if it is visible, contribute its visible bit. Let $B_{\mathrm{nv}}(D)$ denote the set of non-zero visible masks of surviving lines.
+\end{enumerate}
+Across the infinite family $D\in\{0,2,4,\dots\}$, define
+\[
+  W_0 \;=\; \bigcup_{D\in\{0,2,4,6,8\}} W_0(D),\qquad
+  W_1 \;=\; \bigcup_{D\in\{0,2,4,6,8\}} W_1(D),\qquad
+  TL \;=\; \bigcap_{D\in\{0,2,4,6,8\}} B_{\mathrm{nv}}(D)
+\]
+(taking only $D=0$ when $\mathrm{stretch}=\mathrm{false}$). Adjoining to $TL$ every vertical four of visible cells that stays within a single visible band (never crossing a seam) --- plus, when $M=3$, the two-cell vertical mask directly above the wall of column~$2$ (which completes a four with the two fixed black stones at the top of the wall) --- yields the full static Black-win mask set $B$. Lean verifies $W_0,W_1,TL,B$ against $[0,2,4,6,8]$ in the kernel via the decision procedure \code{checkCfgSpec} \leanref{SG5Zero.checkCfgSpec, SGZZero.checkCfgSpec}.
+\end{definition}
+
+In Lean, the check \code{checkTLEntry} verifies $TL$ through an equivalent rigid-shift characterization: each static Black line carries a boolean flag \code{isTop}, requiring that when $\mathrm{stretch}=\mathrm{true}$ its four cells either lie \emph{entirely in the low band and fixed wall} (\code{isTop = false}, keeping fixed coordinates for every $D\ge 0$) or lie \emph{entirely in the high band and above the wall} (\code{isTop = true}, shifting rigidly upward by $D$ rows without touching column~$1$), and that its projection at $D=0$ equals the stored mask $m$. This ``all-low or all-high'' rigidity immediately guarantees that every entry of $TL$ realizes a genuine Black four (or three-of-four long threat) at \emph{every} even $D\ge 0$, with no upper cutoff on $D$.
+
+Conversely, why does scanning only $D\in\{0,2,4,6,8\}$ suffice for the White union $W_0\cup W_1$ across \emph{all} even $D\ge 0$? The reason is the following clean geometric stabilization theorem:
+
+\begin{theorem}[$D\ge 8$ geometric stability]
+\label{thm:d8-stable}
+Suppose a configuration \code{cfg} satisfies \code{checkCfgSpec cfg = true} with $\mathrm{stretch}=\mathrm{true}$ (so $N=13+M$, the fixed wall in column~$2$ has height $13+D$, and $K_3=K_5=7,\ K_4=8$). For every even $D\ge 0$ and every non-vertical four-cell line $L=\{(x+j,\,r_j)\}_{j=0}^3$ inside height $Z=N+D$ ($x\in\{1,2\}$, $r_j=r_0+j\Delta y\in[1,N+D]$, $\Delta y\in\{-1,0,1\}$), if $L$ contains at least one low-band or high-band anchor, that is,
+\[
+  \bigl(\exists j_a:\ r_{j_a}\le 8\bigr)\quad\vee\quad\bigl(\exists j_a:\ r_{j_a}\ge 8+D\bigr),
+\]
+and its White projection $\mathrm{projLineW}_D(L)=(m,\mathrm{mayW},e_0)$ has $\mathrm{mayW}=\mathrm{true}$ and $m\ne 0$, then $m\in W_0$ when $e_0=\mathrm{true}$, and $m\in W_1$ when $e_0=\mathrm{false}$.
+\lean{C4W5.Compact.SG5Zero.projLineW_in_W, C4W5.Compact.SGZZero.projLineW_in_W}
+\end{theorem}
+
+\begin{proof}
+If $D\le 8$, then $D\in\{0,2,4,6,8\}$ because $D$ is even, and the conclusion follows directly from \code{checkWAtD} inside \code{checkCfgSpec}.
+
+Assume now that $D>8$ is even (hence $D\ge 10$ and $D-8$ is a positive even integer). Because $|\Delta y|\le 1$ and $j,j_a\in\{0,1,2,3\}$, every cell on $L$ satisfies $|r_j-r_{j_a}|\le 3$. We reduce both anchor cases to $D=8$:
+\begin{enumerate}
+  \item \emph{Low anchor ($r_{j_a}\le 8$).} Then $1\le r_j\le 11$ for every $j\in\{0,1,2,3\}$ (at most $10$ in Lean's $0$-based indexing). Compare \code{projCellW} at $D$ and at $8$ column by column \leanref{projCellW_low_eq8}:
+  \begin{itemize}
+    \item column~$1$: the projection only compares $r_j$ against $c_0\in\{6,8\}$, independent of $D$;
+    \item column~$2$: the wall heights are $13+D\ge 21$ and $13+8=21$, so $r_j<13+8\le 13+D$ in both; both cells lie strictly below the wall top, and the output depends only on $r_j\bmod 2$ and $[r_j=1]$;
+    \item column $c\in\{3,4,5\}$: the seam top satisfies $K_c+D\ge K_c+8\ge 7+8=15>11\ge r_j$, so in both widths the cell never reaches above the seam --- if $r_j\le K_c$ both map to the same low-band bit, and if $K_c<r_j\le 11$ both fall into the unrecorded seam and return $(0,\mathrm{true},\mathrm{false})$.
+  \end{itemize}
+  Moreover $11<N+8$, so $L$ lies inside height $N+8$ with $\mathrm{projLineW}_D(L)=\mathrm{projLineW}_8(L)$, and \code{checkWAtD} at $D=8$ places $m$ in $W_0$ or $W_1$.
+
+  \item \emph{High anchor ($r_{j_a}\ge 8+D$).} Then $5+D\le r_j\le N+D$ for every $j\in\{0,1,2,3\}$ (at least $4+D$ in $0$-based indexing). Shift the line down by the even offset $D-8$, setting $r'_j=r_j-(D-8)$. Then $13\le r'_j\le N+8$, so the shifted line $L'=\{(x+j,r'_j)\}_{j=0}^3$ lies inside height $N+8$, with $r'_j\equiv r_j\pmod 2$ and $r_j-D=r'_j-8$. Compare \code{projCellW} at $(D,r_j)$ and $(8,r'_j)$ column by column \leanref{projCellW_high_eq8}:
+  \begin{itemize}
+    \item column~$1$: $r_j\ge 13>c_0$ and $r'_j\ge 13>c_0$, so both fall in the unrecorded alternating band;
+    \item column~$2$: $r_j\le 13+D\iff r'_j\le 13+8$, $r_j<13+D\iff r'_j<13+8$, neither row equals $1$, and parity is preserved; inside the wall the colour matches, and above the wall the compressed row $r_j-D=r'_j-8$ matches;
+    \item column $c\in\{3,4,5\}$: since $K_c\le 8<13\le r'_j<r_j$, both lie above the seam floor; furthermore $r_j\le K_c+D\iff r'_j\le K_c+8$, so seam cells both map to $(0,\mathrm{true},\mathrm{false})$ and high-band cells share the same compressed row $r_j-D=r'_j-8$.
+  \end{itemize}
+  Hence $\mathrm{projLineW}_D(L)=\mathrm{projLineW}_8(L')$, and \code{checkWAtD} at $D=8$ yields the result. \qedhere
+\end{enumerate}
+\end{proof}
+
+\Cref{tab:proj-geom} summarizes the static mask counts after union/intersection projection across the six configurations of \code{SG5Zero} (\code{C0}--\code{C3}) and \code{SGZZero} (\code{Z0}--\code{Z1}). Every line geometry across the entire unbounded family fits into at most $54$ White threat masks and $31$ Black non-vertical threat masks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Static geometry mask counts for the six configurations of \code{SG5Zero} and \code{SGZZero}, each verified in the Lean kernel by \code{checkCfgSpec} via \code{decide +kernel}. Here $W_0$ lists White lines through the wall foot $(2,1)$, $W_1$ lists the remaining White lines, $TL$ lists non-vertical static Black threat lines, and $B$ is the full static Black-win mask set (including in-band vertical fours).}
+\label{tab:proj-geom}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l Y c c c c r r r r@{}}
+\toprule
+\textbf{Config} & \textbf{Scope} & $N$ & $M$ & $c_0$ & \textbf{Stretch} & $|W_0|$ & $|W_1|$ & $|TL|$ & $|B|$ \\
+\midrule
+\code{C0} (\code{SG5Zero} tight) & $b=5$, $H=12$ & 12 & 1 & 8 & no & 3 & 26 & 27 & 59 \\
+\code{C1} (\code{SG5Zero} tight) & $b\ge 6$, $H=2b+2$ & 14 & 1 & 8 & yes & 3 & 42 & 25 & 54 \\
+\code{C2} (\code{SG5Zero} mid) & $b=5$, $H=14$ & 14 & 3 & 8 & no & 3 & 35 & 33 & 72 \\
+\code{C3} (\code{SG5Zero} mid) & $b\ge 6$, $H=2b+4$ & 16 & 3 & 8 & yes & 3 & 51 & 31 & 67 \\
+\midrule
+\code{Z0} (\code{SGZZero} wide) & $b=5$, $H\ge 16$ & 14 & 3 & 6 & no & 3 & 35 & 30 & 67 \\
+\code{Z1} (\code{SGZZero} wide) & $b\ge 6$, $H\ge 2b+6$ & 16 & 3 & 6 & yes & 3 & 48 & 30 & 64 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Reusability of the static projection reduction]
+\label{rem:proj-reuse}
+The proof of \cref{thm:d8-stable} is strategy-independent and relies on only three structural ingredients: (i) an even gap width $D$ preserving row parity; (ii) shift-down plus a seam invariant keeping all exceptional and potential exceptional cells of the attacker anchored near the two ends of the gap (low or high band); and (iii) the bounded vertical span ($3$ rows) of a Connect-Four line, which ensures that once $D$ reaches a finite threshold $D_0$ (here $D_0=8$), no anchored line can simultaneously see both ends of the gap. Any infinite family on a gravity board satisfying these three conditions can be collapsed into a fixed bitboard window by the same ``finite $D\le D_0$ scan + White-union / Black-intersection mask'' construction.
+\end{remark}
 
 % ===== sec5_odd.tex =====
 \section{Odd heights}
@@ -852,7 +1141,7 @@ At the top of the wall $\B$ must not cover: on the boards of height $10$ and $12
 \subsection{How each position is closed}
 \label{sec:coverage}
 
-Every position in \cref{tab:spine}, and every first reply at $T(0)$, is closed by one of five methods: a finite certificate on the real board (``tree''), a zone certificate (\cref{thm:zones}), a zero-shard analytic proof (\code{STopZero}), a stretch certificate (\cref{thm:stretch}), or a zone-on-stretch certificate (\cref{thm:sz}). \Cref{tab:coverage} gives the complete assignment, and \cref{fig:gwedge} shows the two-parameter family $G(b)$.
+Every position in \cref{tab:spine}, and every first reply at $T(0)$, is closed in the final \code{v1.2.0} proof by one of five methods: a finite certificate on the real board (``tree''), a fixed-zone certificate (\cref{thm:zones}), a zero-shard analytic proof (\code{STopZero}, \cref{sec:stopzero}), a clear-cut stretch certificate (\cref{thm:stretch}, used for \code{SG3}), or a gap-compressed static-projection sidegame (\code{SG5Zero} and \code{SGZZero}, \cref{sec:sg5zero,sec:sgzzero}). \Cref{tab:coverage} gives the complete assignment, and \cref{fig:gwedge} shows the two-parameter family $G(b)$.
 
 \begin{table}[!htbp]
 \centering
@@ -878,25 +1167,7 @@ $G(b)$ & & \multicolumn{3}{l}{see \cref{fig:gwedge}} \\
 \end{tabularx}
 \end{table}
 
-\paragraph{The side moves for $b\ge 3$.} After $\Side(b,q)$ with $b\ge 3$, $\B$ claims column $4$, which holds one stone and has the odd remainder $2m-1$. All exceptional white stones and potential exceptional cells lie in the bottom five rows, so the hypotheses of \cref{thm:claims} concern only the bottom eight rows. There the wall looks the same for every $b\ge 4$, so two finite checks, for $b=3$ and $b=4$, settle every $b\ge 3$ and every even height $H\ge 2b+2$. No strategy certificate is needed \leanref{C4W5.wall_family_safe}.
-
-\paragraph{The top of the wall $\Top(m)$ (\code{STopZero}).} The family $\Top(m)$ is settled analytically for every $m\ge 3$ without any sharded table \leanref{C4W5.Compact.STopZero.top_all_ge3}, replacing the $172$-shard \code{STop} table and the finite trees \code{H10_Top} and \code{H12_Top} of release \code{v1.0.0}. In Phase~A, whenever $\W$ plays outside columns $2$ and $4$, $\B$ immediately takes the top cell $(2,2m)$ of column $2$ and thereafter covers $\W$'s column, falling back to any open column other than column $4$ when $\W$ caps a column. This confines $\W$'s stones in column $2$ to odd rows and in column $4$ to even rows; since every non-vertical four on five columns passes through columns $2$, $3$ and $4$ with equal row parity in columns $2$ and $4$, $\W$ cannot form a non-vertical four, while covering prevents vertical fours \leanref{grabInv_safe}. Otherwise $\W$ plays $j$ pairs in column $4$ (covered by $\B$) before capping column $2$ herself, answered by $\B_4$, reaching
-\[
-  D(m,j) = \col{\varnothing,\ (\W\B)^{m-1}\W\W,\ \B\W\B,\ \B(\W\B)^j\B,\ \varnothing}\qquad (0\le j\le m-1)
-\]
-with $\W$ to move \leanref{top_of_Dj}. Four cases close every $j$:
-\begin{itemize}
-  \item $j=m-1$ (\code{BlockB}): column $4$ is full, so the only possible non-vertical $\W$ four passes through $(2,2m)$ and $(4,2m-2)$ along the falling diagonal; pure covering on $\{1,3,5\}$ (falling back to $\{1,5\}$) keeps $(3,2m-1)$ occupied by $\B$ \leanref{d_last_safe}.
-  \item $j=0$ and $j=1$ (\code{BlockD}): pure analytic invariants with zero states, using immediate $\B$ wins on the outer columns to bound column caps to at most one ($j=1$) or zero in Phase~1 ($j=0$) \leanref{d0_safe, d1_safe}.
-  \item $2\le j\le m-2$ ($m\ge 4$, \code{BlockC}): each open column in $\{1,3,5\}$ is abstracted into $10$ states recording parity, top colour, fullness and ownership of its critical cell, together with two boolean flags ($4{,}000$ encoded states in total). Under a four-line analytic fallback policy, a closed invariant of $112$ reachable states ($64$ active and $48$ immediate $\B$-win states) is verified by pure kernel \code{decide} \leanref{allClosed_true, d_mid_safe}.
-\end{itemize}
-
-\paragraph{Stretching and projection sidegames.} Three unbounded families close the remaining $G(b)$ cells:
-\begin{itemize}
-  \item \code{SG3}: $G(3)$ on height $14+2k$ is a stretch of $G(3)$ on height $14$, at a level above all columns, which only raises the ceiling \leanref{C4W5.seq_G3}.
-  \item \code{SG5Zero} (replacing legacy \code{SG5}): for $b\ge 5$, $G(b)$ on height $2b+2$ (\code{g5_tight}, $M=1$ above the wall) or $2b+4$ (\code{g5_mid}, $M=3$) is closed by a self-contained projection sidegame controller ($197$/$258$ branch nodes, $2{,}448$ merged quotient states). Column~$1$ is kept alternating, the wall gap of even length $D=2(b-6)$ (for $b\ge 6$, and $D=0$ for $b=5$) on columns $3,4,5$ is abstracted by $3$-bit parity flags $q$ and $2$-bit channel flags $d$, and four real-time analytic exits --- immediate $\B$ four ($B$), single-odd-column claim ($C$), single-cell long threat ($L$), and moving diagonal threat across the gap ($D$) --- terminate every branch without explicit terminal witnesses. Its $112{,}900$ reachable projection records are kernel-checked by \code{decide +kernel} across $60$ shards \leanref{C4W5.Compact.SG5Zero.g5_tight, C4W5.Compact.SG5Zero.g5_mid}.
-  \item \code{SGZZero} (replacing legacy \code{SGZ5R}): for $b\ge 5$ and every even height $H=2m\ge 2b+6$, the same gap projection up to zone height $Z=N+D$ is augmented by a $4$-bit high-zone parity tag recording whether each column above $Z$ has odd height, maintaining the zone discipline predicates \code{DiscE} and \code{TCol} directly at height $H$ (eliminating the legacy \code{CapTransfer} layer entirely). A $249$-node self-contained controller closes all $144{,}249$ reachable valuations through the same $B/C/L/D$ exits, kernel-checked across $77$ shards \leanref{C4W5.Compact.SGZZero.g5_wide}.
-\end{itemize}
+\paragraph{The side moves for $b\ge 3$ and \code{SG3}.} After $\Side(b,q)$ with $b\ge 3$, $\B$ claims column $4$, which holds one stone and has the odd remainder $2m-1$. All exceptional white stones and potential exceptional cells lie in the bottom five rows, so the hypotheses of \cref{thm:claims} concern only the bottom eight rows. There the wall looks the same for every $b\ge 4$, so two finite checks, for $b=3$ and $b=4$, settle every $b\ge 3$ and every even height $H\ge 2b+2$. No strategy certificate is needed \leanref{C4W5.wall_family_safe}. Inside the two-parameter family $G(b)$, \code{SG3} continues to use \cref{thm:stretch} ($D=2$): $G(3)$ on height $14+2k$ is a stretch of $G(3)$ on height $14$ at a level above all columns, which only raises the ceiling \leanref{C4W5.seq_G3}. All remaining unbounded positions --- the top-of-wall family $\Top(m)$ and the entire region $b\ge 5$ of $G(b)$ --- are closed by the three core developments in \cref{sec:stopzero,sec:sg5zero,sec:sgzzero}.
 
 \begin{figure}[!htbp]
 \centering
@@ -921,26 +1192,247 @@ with $\W$ to move \leanref{top_of_Dj}. Four cases close every $j$:
   \foreach \m in {7,8,9} {
     \cellat{1}{\m}{accent!30}{Z8} \cellat{2}{\m}{accent!30}{Z10}
     \cellat{3}{\m}{gold!35}{SG3} \cellat{4}{\m}{accent!30}{Z12}}
-  \foreach \b/\m in {5/7,6/7,6/8,7/8,7/9,8/9} {\cellat{\b}{\m}{warn!25}{SG5}}
-  \foreach \b/\m in {5/8,5/9,6/9} {\cellat{\b}{\m}{primary!35}{SZ}}
+  \foreach \b/\m in {5/7,6/7,6/8,7/8,7/9,8/9} {\cellat{\b}{\m}{warn!25}{SG5Z}}
+  \foreach \b/\m in {5/8,5/9,6/9} {\cellat{\b}{\m}{primary!35}{SGZZ}}
   % legend
-  \begin{scope}[xshift=7.6cm,yshift=1.6cm,x=1cm,y=1cm]
+  \begin{scope}[xshift=7.3cm,yshift=1.6cm,x=1cm,y=1cm]
     \foreach \y/\col/\txt in {
       3.6/black!12/{$m\le 4$: inside the direct trees for $T(0)$},
       3.0/primary!14/{tree on the real board ($H=10,12$)},
       2.4/accent!30/{zone certificate \code{Z8_G1}, \code{Z10_G2}, \code{Z12_G4}},
-      1.8/gold!35/{\code{SG3}: stretch above all columns},
-      1.2/warn!25/{\code{SG5Zero}: tight/mid wall stretch, $m\in\{b+1,b+2\}$},
-      0.6/primary!35/{\code{SGZZero}: wide zone-on-stretch, $m\ge b+3$}} {
+      1.8/gold!35/{\code{SG3}: clear-cut stretch above all columns},
+      1.2/warn!25/{\code{SG5Zero}: tight/mid projection, $m\in\{b+1,b+2\}$},
+      0.6/primary!35/{\code{SGZZero}: wide zone projection, $m\ge b+3$}} {
       \fill[\col] (0,\y-0.18) rectangle (0.5,\y+0.18);
       \node[anchor=west] at (0.65,\y) {\txt};}
   \end{scope}
 \end{tikzpicture}
-\caption{The family $G(b)$ on the board of height $2m$, for $1\le b\le m-1$. Each cell is closed by exactly one certificate. The trees are \code{H10_G2}, \code{H10_G3}, \code{H10_G4} for $m=5$ and \code{H12_G3}, \code{H12_G4}, \code{H12_G5} for $m=6$; the zone certificates are \code{Z8_G1} ($b=1$, $m\ge 5$), \code{Z10_G2} ($b=2$, $m\ge 6$) and \code{Z12_G4} ($b=4$, $m\ge 7$).}
+\caption{The family $G(b)$ on the board of height $2m$, for $1\le b\le m-1$. Each cell is closed by exactly one certificate. The trees are \code{H10_G2}, \code{H10_G3}, \code{H10_G4} for $m=5$ and \code{H12_G3}, \code{H12_G4}, \code{H12_G5} for $m=6$; the zone certificates are \code{Z8_G1} ($b=1$, $m\ge 5$), \code{Z10_G2} ($b=2$, $m\ge 6$) and \code{Z12_G4} ($b=4$, $m\ge 7$); all cells with $b\ge 5$ are closed by \code{SG5Zero} (labelled \code{SG5Z}) and \code{SGZZero} (labelled \code{SGZZ}).}
 \label{fig:gwedge}
 \end{figure}
 
-\subsection{Assembly}
+\subsection{Zero-shard analytic closure of \texorpdfstring{$\Top(m)$}{Top(m)} (\texorpdfstring{\code{STopZero}}{STopZero})}
+\label{sec:stopzero}
+
+In \code{v1.0.0}, the top-of-wall family $\Top(m)$ relied on the $172$-shard stretch table \code{STop} together with two finite trees \code{H10_Top} and \code{H12_Top}. Release \code{v1.1.0} replaced all of these by the zero-shard analytic proof \code{STopZero}, settling $\Top(m)$ uniformly for every $m\ge 3$ \leanref{C4W5.Compact.STopZero.top_all_ge3}. The argument consists of Phase~A and a three-way case split on the parameter $j$:
+
+\begin{proposition}[Phase~A: seizing the wall top or reducing to $D(m,j)$]
+\label{prop:stop-phaseA}
+For every $m\ge 3$, if the position
+\[
+  D(m,j) \;=\; \col{\varnothing,\ (\W\B)^{m-1}\W\W,\ \B\W\B,\ \B(\W\B)^j\B,\ \varnothing}
+\]
+is safe for $\B$ at height $2m$ for all $0\le j\le m-1$, then $\Top(m)$ is safe for $\B$ at height $2m$.
+\lean{C4W5.STopZero.grabInv_safe, top_of_Dj}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Starting from $\Top(m)=\col{\varnothing,(\W\B)^{m-1}\W,\B\W\B,\B,\varnothing}$, as long as $\W$ plays consecutively in column~$4$, $\B$ covers in column~$4$ ($j$ pairs in all, $0\le j\le m-1$). If $\W$ next caps column~$2$ at $(2,2m)$, $\B$ answers with $\B_4$ and enters $D(m,j)$ directly. Otherwise $\W$ first plays in $\{1,3,5\}$, and $\B$ immediately seizes $(2,2m)$, entering the invariant \code{GrabInv}: thereafter $\B$ covers every non-filling move and answers any filling move in any open column other than column~$4$. Under this policy, column~$2$ is full with white stones only on odd rows, while column~$4$ has white stones only on even rows. Every non-vertical four on five columns meets columns~$2$ and $4$ in rows of the same parity, so $\W$ can never form a non-vertical four, while \code{NoTopWW} excludes vertical fours.
+\end{proof}
+
+We now close $D(m,j)$ by splitting on $j$. In every $D(m,j)$, column~$2$ is full (ending in $\W\W$), so its only exceptional white stones lie at row~$1$ and at the ceiling row~$2m$ \leanref{wall_full_exc}.
+
+\begin{proposition}[Endpoint cases: $j=m-1$ and $j\in\{0,1\}$]
+\label{prop:stop-edge}
+For every $m\ge 3$, each of $D(m,m-1)$, $D(m,0)$ and $D(m,1)$ is closed at height $2m$ by a zero-state purely analytic invariant.
+\lean{C4W5.STopZero.d_last_safe, d0_safe, d1_safe}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+We handle the three endpoint cases in turn:
+\begin{itemize}
+  \item \emph{$j=m-1$ (\code{BlockB}):} both columns~$2$ and $4$ are full, and column~$4$ holds white stones only on even rows $2,4,\dots,2m-2$. By row-parity opposition between columns~$2$ and $4$, the sole non-vertical line able to meet white stones in both columns is the falling diagonal $(2,2m)$--$(5,2m-3)$ passing through $(2,2m)$ and $(4,2m-2)$. Pure covering on $\{1,3,5\}$ (falling back to $\{1,5\}$ when a column fills) keeps column~$3$ at odd height until it is capped, locking $(3,2m-1)$ as a black stone and killing that unique diagonal \leanref{blockB_noWhiteFour}.
+  \item \emph{$j=1$ (\code{BlockD1}):} after forcing $\W_1\to \B_3$ from $D(m,1)$, $\B$ enters the pure-covering invariant \code{D1Inv}, where immediate Black winning cells at $(5,4)$ and $(5,5)$ bound fallback caps to at most one (column~$1$ capping into column~$5$).
+  \item \emph{$j=0$ (\code{BlockD0}):} after forcing $\W_5\to \B_5$, Phase~0 routes play into Phase~1A or Phase~1B (\code{D0Phase1Inv}), where immediate Black winning cells at $(1,5)$ (and $(4,4)$ in Phase~1B) keep fallback caps to zero throughout Phase~1.
+\end{itemize}
+\end{proof}
+
+The structural centrepiece is the middle regime $2\le j\le m-2$ ($m\ge 4$, \code{BlockC}). In $D(m,j)$, cells $(2,2j)$ and $(4,2j+2)$ already hold black stones, so the two rising diagonals through them,
+\begin{align*}
+  L_0 &= \bigl\{(1,2j-1),\ (2,2j),\ (3,2j+1),\ (4,2j+2)\bigr\},\\
+  L_1 &= \bigl\{(2,2j),\ (3,2j+1),\ (4,2j+2),\ (5,2j+3)\bigr\},
+\end{align*}
+each already contain two black stones. Define the \emph{critical row} of each open column in $\{1,3,5\}$ by
+\[
+  \mathrm{crit}_1 = 2j-1,\qquad \mathrm{crit}_3 = 2j+1,\qquad \mathrm{crit}_5 = 2j+3
+\]
+($2j-2,2j,2j+2$ in Lean's $0$-based rows). Whenever $\B$ owns both $(1,\mathrm{crit}_1)$ and $(3,\mathrm{crit}_3)$, or both $(3,\mathrm{crit}_3)$ and $(5,\mathrm{crit}_5)$, $\B$ wins immediately.
+
+\begin{proposition}[The $112$-state uniform double-diagonal sidegame for $2\le j\le m-2$]
+\label{prop:stop-blockC}
+For all $m\ge 4$ and $2\le j\le m-2$, map each column $c\in\{1,3,5\}$ to its $10$-state abstraction $\mathrm{absCol}(2m,\mathrm{crit}_c,R(c))\in\{0,\dots,9\}$:
+\begin{center}\small
+\begin{tabular}{@{}clcl@{}}
+\toprule
+state & meaning (relative to $\mathrm{crit}_c$) & state & meaning (relative to $\mathrm{crit}_c$) \\
+\midrule
+$0$ & empty column (\code{E}), below critical cell & $5$ & odd height, $\B$ top, past critical cell ($\B$ owns it) \\
+$1$ & single bottom $\W$ (\code{WT}), below critical cell & $6$ & even height, $\B$ top, past critical cell ($\W$ owns it) \\
+$2$ & odd height, $\B$ top (\code{BO}), below critical cell & $7$ & even height, $\B$ top, past critical cell ($\B$ owns it) \\
+$3$ & even height, $\B$ top (\code{WO}), below critical cell & $8$ & full column, $\W$ owns critical cell \\
+$4$ & odd height, $\B$ top, past critical cell ($\W$ owns it) & $9$ & full column, $\B$ owns critical cell \\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with two boolean flags (whether column~$4$ is full, \code{c4f}, and whether the bottom-row mirror fallback remains available, \code{ref}), there are $10^3\times 4 = 4{,}000$ abstract states. Under a four-line analytic fallback policy --- on a cap, choose the first open column ordered by state class $[\text{\code{E}},\,\text{\code{WT}},\,\text{\code{WO}},\,\text{\code{BO}}]$ and tie-broken by column order $[1,5,3]$ --- there is a closed invariant \code{SG.inSafe} of just $112$ reachable states ($64$ active and $48$ immediate Black-win states satisfying $(\mathrm{gotB}_1\wedge\mathrm{gotB}_3)\vee(\mathrm{gotB}_3\wedge\mathrm{gotB}_5)$), verified in one shot by pure kernel \code{decide}, closing every $D(m,j)$.
+\lean{C4W5.STopZero.SG.allClosed_true, C4W5.STopZero.d_mid_safe}
+\end{proposition}
+
+\subsection{Tight and mid wall families via projection sidegames (\texorpdfstring{\code{SG5Zero}}{SG5Zero})}
+\label{sec:sg5zero}
+
+Using the gap compression and $D\le 8$ union/intersection static projections of \cref{sec:static-proj}, \code{SG5Zero} replaces the $697$-shard \code{SG5LongPacked} table of \code{v1.1.0} ($802{,}510$ strategy rows and $220{,}630$ terminal witnesses). It is organized in three layers: the board-to-projection invariant \code{PInvAt}, non-deterministic abstract transitions across the seam, and four real-time analytic exits $B/C/L/D$.
+
+\paragraph{Projection records and the board invariant.} A projection record $r=(\vec b,\vec h,q,d)$ stores the $85$-bit visible black-stone masks and visible heights of the five columns (with column~$1$ constrained to even height $h_1\le 8$ and strict alternation $(\W\B)^{h_1/2}$), together with two tiny bit-fields summarizing the unrecorded seam:
+\begin{itemize}
+  \item a $3$-bit \emph{gap-parity mask} $q$ (one bit each for columns~$3,4,5$): while the real height of column $c\in\{3,4,5\}$ lies in the seam range $[K_c, K_c+D]$, its visible height freezes at $h_c=K_c$ and $q_c=(|R(c)|-K_c)\bmod 2$ tracks the parity of its real height; once $|R(c)|>K_c+D$, the visible height resumes as $h_c=|R(c)|-D$ with $q_c=0$;
+  \item a $2$-bit \emph{channel-damage mask} $d$ (one bit each for columns~$3$ and $5$): records whether $\B$ has ever voluntarily moved inside the seam of column $c\in\{3,5\}$. As long as $d_c=0$, the invariant \code{d_inv} guarantees that \emph{every occupied odd row inside the seam ($K_c+1\le r\le K_c+D$) of column $c$ holds a black stone} (because $K_3=K_5=7$, the first cell in the seam is the even row~$8$, so pure covering puts $\W$ on even rows and $\B$ on odd rows).
+\end{itemize}
+The invariant \code{PInvAt cfg D bank R r} binds a real board $R$ of height $H=N+D$ to a record $r$ in the checked bank \code{bank} (\code{BoardGeom}): column~$1$ remains an even-height alternating stack $(\W\B)^*$; the bottom $13+D=2b+1$ rows of column~$2$ remain the fixed wall $(\W\B)^b\B$; and columns~$3,4,5$ satisfy \emph{no white exceptional stone in the seam} (\code{gap_no_exc}: for all $K_c+1\le r\le K_c+D+1$, if $(c,r)$ holds $\W$ then $(c,r-1)$ holds $\B$) and \emph{black top in the seam} (\code{gap_top}: whenever $K_c\le |R(c)|\le K_c+D$, the top stone is $\B$).
+
+These two seam conditions yield two immediate geometric consequences \leanref{potExc_to_ex, bad_sound}:
+\begin{enumerate}
+  \item \emph{Exemption of the first row above the seam (\code{nonFirstMask}):} because column $c\in\{3,4,5\}$ exits the seam with a black stone at $(c,K_c+D)$, the cells $(3,8+D),(4,9+D),(5,8+D)$ directly above the seam (visible coordinates $(3,8),(4,9),(5,8)$) can never be exceptional white stones or potential exceptional cells, so the checker masks them out of the exceptional bitmask \code{ex}.
+  \item \emph{Automatic anchor hypothesis:} every exceptional white stone and potential exceptional cell of $R$ lies at $r\le 8$ (low band, bottom $8$ rows of column~$1$, or wall foot $(2,1)$) or at $r\ge 8+D$ (high band or above the wall). Hence the anchor hypothesis of \cref{thm:d8-stable} holds automatically, and the finite union $W_0\cup W_1$ soundly excludes every non-vertical White four at every height $H=N+D$.
+\end{enumerate}
+
+\paragraph{Non-deterministic seam transitions and the \code{bOnly} rule.} In the abstract step \code{checkCol}, when $\W$ plays in an open column $i$:
+\begin{itemize}
+  \item If $q_i=1$ (column $i$ is inside the seam at odd offset), $\B$ covers $\W$'s move inside the seam; because the projection cannot tell whether this cover stays inside the seam or crosses the seam top $K_i+D$, the abstraction advances conservatively to ``$\B$ exits the seam top'' and clears $q_i$ (if the real cover stays in the seam, it is a parity-preserving self-loop on the same projection record requiring no extra state).
+  \item If $q_i=0$, $\W$ plays on a visible cell (checked incrementally against \code{wAt0}/\code{wAt1} for White fours), and $\B$ answers in the controller's column $j$:
+  \begin{itemize}
+    \item \emph{The \code{bOnly} rule:} if $\W$'s move brings column $i\in\{3,4,5\}$ to the seam floor $K_i$ and $\B$ does not cover ($j\ne i$), the top stone of column $i$ becomes $\W$, violating \code{gap_top}; the checker therefore sets $\mathrm{bOnly}=\mathrm{true}$, permitting only an immediate Black-win exit $B$ and forbidding all other exits or bank transitions.
+    \item \emph{Non-deterministic branch split:} when $\B$ replies in $j\in\{3,4,5\}$ at visible height $h_j=K_j$, the projection does not know whether the real height is still below the seam top ($|R_1(j)|<K_j+D$) or already at the seam top ($|R_1(j)|=K_j+D$). The abstraction therefore splits the reply into two successors: \code{uGap} staying inside the seam (toggling $q_j$, and setting $d_j:=1$ if $j\in\{3,5\}$ to relinquish \code{d_inv}) and \code{uVis} stepping into the visible high band (writing $\B$ at the visible bit). When $q_j=0$, the bank must supply a valid exit or successor for \emph{both} \code{uGap} and \code{uVis}. Moreover, if $j=4$ with $q_4=1$ beforehand, $\B$'s real stone necessarily lands on an even row $r_4\in\{10,12,\dots,8+D\}$ inside column~$4$'s seam, setting $\mathrm{fresh}=\mathrm{true}$ for exit $D$ below.
+  \end{itemize}
+\end{itemize}
+
+\paragraph{Four real-time analytic exits ($B/C/L/D$).} After $\B$'s reply produces record $u$, \code{checkOutcome} requires no external terminal witness tree; instead it verifies one of four analytic exits on the fly \leanref{stop_B_sound, stop_C_sound, stop_L_sound, stop_D_sound}:
+\begin{enumerate}
+  \item \textbf{Exit $B$ (static Black win):} some $m\in B$ satisfies $m\subseteq b$ (visible black stones cover a static Black-win mask), immediately giving $\HasFour_H(R,\B)$.
+  \item \textbf{Exit $C$ (single odd-column claim):} no open column has $\W\W\W$ on top (\code{ntrOK}), and some odd-height column $t$ (\code{colIsOdd}) has every unblocked dangerous White mask in $W_0\cup W_1$ hitting the visible odd empty cells of $t$ (\code{evenM t} $\cap$ \code{emp}), invoking \cref{thm:claims}.
+  \item \textbf{Exit $L$ (static single-cell long threat):} \code{ntrOK} holds and some $m\in TL$ misses exactly one visible empty cell $u_{\text{hole}}=m\setminus b$ (no $\W$ stone, single bit) on an odd row $\rho$ of an odd-height column $t$; if every dangerous White mask hits the protected mask $(\mathrm{guardMask}\cup\mathrm{evenM}_t\cup\mathrm{above}_\rho)\cap\mathrm{emp}$, then \cref{thm:longthreat} applies directly.
+  \item \textbf{Exit $D$ (moving diagonal threat across the seam):} specialized to $\mathrm{stretch}=\mathrm{true}$, using the fixed wall and \code{d_inv} to invoke either an immediate Black win or \cref{thm:longthreat} \emph{without knowing the real row coordinate}.
+\end{enumerate}
+
+\begin{proposition}[Moving-diagonal exit $D$ across the seam]
+\label{prop:moving-diag}
+Suppose $\mathrm{stretch}=\mathrm{true}$, the real board $R$ satisfies \code{BoardGeom} and \code{ntrOK}, and column~$4$ holds a known black pivot stone $(4,r_4)$ on an even $1$-based row $r_4$ in one of two modes:
+\begin{itemize}
+  \item \emph{Static pivot (\code{pivot9 = false}):} $r_4 = 8$ (visible bit $(4,8)$ holds $\B$);
+  \item \emph{Floating pivot (\code{pivot9 = true}):} $\mathrm{fresh}=\mathrm{true}$, so $\B$ has just played on some unknown even row $r_4\in\{10,12,\dots,8+D\}$ inside column~$4$'s seam.
+\end{itemize}
+Fix the upper end column $j\in\{3,5\}$ ($j=3$ gives the falling diagonal $\Delta y=-1$, $j=5$ gives the rising diagonal $\Delta y=+1$), and consider the diagonal through $(4,r_4)$,
+\[
+  L(r_4,j) \;=\; \bigl\{(2,r_2),\ (3,r_3),\ (4,r_4),\ (5,r_5)\bigr\},
+\]
+where $r_j=r_4+1$, $r_{8-j}=r_4-1$ and $r_2=r_4\pm 2$ (\cref{fig:moving-diag}). Then:
+\begin{enumerate}
+  \item $(2,r_2)$ lies on an even row of the fixed wall in column~$2$ ($6\le r_2\le 10+D<13+D$), so it always holds $\B$;
+  \item for each $i\in\{3,5\}$, $r_i$ is odd; from the visible bits and channel bit $d_i$ ($d_i=0$ ensures via \code{d_inv} that every occupied odd seam row holds $\B$), the helper \code{chkCol i} returns a ternary status $s_i\in\{0,1,2\}$ satisfying:
+    \begin{itemize}
+      \item $s_i=1 \implies \mathrm{stone}(R(i),r_i)=\B$ (definitely occupied by $\B$);
+      \item $s_i=2 \implies \mathrm{stone}(R(i),r_i)=\B\ \vee\ |R(i)|<r_i$ (either $\B$ or still empty, never $\W$).
+    \end{itemize}
+  \item Consequently, if $(s_3,s_5)=(1,1)$ then all four cells hold $\B$ and $\HasFour_H(R,\B)$; if $(s_3,s_5)=(2,1)$ (or $(1,2)$), the pending column $t=3$ (or $t=5$) has odd height, and every dangerous White mask is covered by $(\mathrm{guardMask}\cup\mathrm{evenM}_t)\cap\mathrm{emp}$, then either $(t,r_t)$ already holds $\B$ (Black win) or \cref{thm:longthreat} yields $\Safe_H(R)$.
+\end{enumerate}
+\lean{C4W5.Compact.SG5Zero.movingDiag_col_sound, checkOutcome_exit_sound}
+\end{proposition}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.90cm,y=0.48cm,font=\scriptsize,
+  bs/.style={circle,fill=stoneB,draw=black,inner sep=0pt,minimum size=4.2mm}]
+  % Columns 2,3,4,5 drawn as x=0..4
+  \fill[gold!16]    (0,0) rectangle (1,10.5);
+  \fill[primary!10] (1,0) rectangle (2,2.2);
+  \fill[warn!12]    (1,2.2) rectangle (2,8.2);
+  \fill[primary!10] (1,8.2) rectangle (2,10.5);
+  \fill[primary!10] (2,0) rectangle (3,3.0);
+  \fill[warn!12]    (2,3.0) rectangle (3,9.0);
+  \fill[primary!10] (2,9.0) rectangle (3,10.5);
+  \fill[primary!10] (3,0) rectangle (4,2.2);
+  \fill[warn!12]    (3,2.2) rectangle (4,8.2);
+  \fill[primary!10] (3,8.2) rectangle (4,10.5);
+
+  \draw[thick] (0,10.5) -- (0,0) -- (4,0) -- (4,10.5) -- cycle;
+  \foreach \x in {1,2,3} \draw[gridgray] (\x,0) -- (\x,10.5);
+  \draw[warn,thick,dashed] (1,2.2) -- (2,2.2) -- (2,3.0) -- (3,3.0) -- (3,2.2) -- (4,2.2);
+  \draw[warn,thick,dashed] (1,8.2) -- (2,8.2) -- (2,9.0) -- (3,9.0) -- (3,8.2) -- (4,8.2);
+
+  % Column headers & numbers
+  \foreach \x/\c in {0/2,1/3,2/4,3/5} \node at (\x+0.5,-0.6) {\c};
+  \node[text=gold!75!black] at (0.5,1.0) {wall};
+  \node[text=warn!80!black] at (2.5,9.75) {high};
+  \node[text=primary!85!black] at (2.5,1.1) {low};
+
+  % Floating rising diagonal (j=5, dy=+1)
+  \draw[accent,very thick] (0.5,3.8) -- (3.5,6.8);
+  % Floating falling diagonal (j=3, dy=-1) dotted
+  \draw[primary,thick,dotted] (0.5,7.8) -- (3.5,4.8);
+
+  % Stones on rising diagonal
+  \node[bs] (p2) at (0.5,3.8) {};
+  \node[bs] (p3) at (1.5,4.8) {};
+  \node[bs,draw=accent,very thick] (p4) at (2.5,5.8) {};
+  \node[circle,draw=accent,very thick,fill=white,inner sep=0pt,minimum size=4.6mm] (p5) at (3.5,6.8) {\textbf{?}};
+
+  % Annotations on right
+  \node[anchor=west,text=black!85] at (4.3,8.9) {\textbf{Floating rising diagonal} ($j=5,\ \Delta y=+1$, solid):};
+  \node[anchor=west] at (4.3,7.7) {$(2,r_4-2)$: even row of fixed wall, always $\B$};
+  \node[anchor=west] at (4.3,6.4) {$(3,r_4-1)$: odd seam row, $d_3=0 \wedge h_3>7 \Rightarrow \B$ ($s_3=1$)};
+  \node[anchor=west,text=accent!90!black] at (4.3,5.1) {$(4,r_4)$: just-played \code{fresh} pivot $\B$ (even $r_4\in[10,8{+}D]$)};
+  \node[anchor=west,text=accent!90!black] at (4.3,3.8) {$(5,r_4+1)$: odd seam row, $d_5=0 \Rightarrow$ non-$\W$ pending ($s_5=2$)};
+  \node[anchor=west,text=primary] at (4.3,2.2) {$\Longrightarrow$ when col.~$5$ is odd and danger lines are covered,};
+  \node[anchor=west,text=primary] at (4.3,1.1) {invoke \cref{thm:longthreat} (Exit~$D$) without knowing $r_4$.};
+
+  % Small labels near cells
+  \node[anchor=east,font=\tiny,text=black!75] at (-0.1,3.8) {$r_4{-}2$};
+  \node[anchor=east,font=\tiny,text=black!75] at (-0.1,5.8) {$r_4$};
+  \node[anchor=east,font=\tiny,text=black!75] at (-0.1,7.8) {$r_4{+}2$};
+\end{tikzpicture}
+\caption{Coordinate-free geometry of the moving-diagonal exit $D$ across the seam (\cref{prop:moving-diag}). When $\B$ plays on an unknown even row $r_4$ inside column~$4$'s seam (\code{fresh = true}), the fixed wall in column~$2$ supplies a black stone at $r_4\pm 2$, while \code{d_inv} guarantees under $d_i=0$ that every occupied odd seam row in columns~$3$ and $5$ holds $\B$. The dotted line shows the mirror case $j=3$ ($\Delta y=-1$).}
+\label{fig:moving-diag}
+\end{figure}
+
+Plugging \code{PInvAt} and its single-step closure \code{pInv_step} into the two-ply invariant rule \code{safe_of_inv2L}, and verifying bank closure and root membership by kernel reduction across configurations \code{C0}--\code{C3}, yields the full tight- and mid-height theorem for $b\ge 5$:
+
+\begin{theorem}[Tight and mid closure via \code{SG5Zero}]
+\label{thm:sg5zero}
+For every $b\ge 5$, the position $G(b)$ is safe for $\B$ at height $2b+2$ (\code{g5_tight}) and at height $2b+4$ (\code{g5_mid}).
+\lean{C4W5.Compact.SG5Zero.pInv_safe, g5_tight, g5_mid}
+\end{theorem}
+
+\subsection{Direct zone-on-projection closure for wide heights (\texorpdfstring{\code{SGZZero}}{SGZZero})}
+\label{sec:sgzzero}
+
+In \code{v1.0.0}--\code{v1.1.0}, the wide-gap regime ($b\ge 5$ and every even height $H=2m\ge 2b+6$) stacked two layers of abstraction: a $787$-shard zone-on-stretch table \code{SGZ5R} under \cref{thm:sz}, plus $24$ \code{CapTransfer}/\code{ZoneEnd} modules translating the zone certificate to arbitrary heights $H$. In \code{v1.2.0}, \code{SGZZero} eliminates this intermediate translation completely by fusing \emph{gap-compressed static projection} directly with \emph{real-height zone discipline at height $H$}:
+
+\paragraph{High-zone parity tags \code{tags} and invariant \code{ZInvAt}.} For any $b\ge 5$ and any even height $H\ge Z+2$ (where the zone boundary is $Z=N+D=2b+4$: \code{Z0} has $b=5, N=14, D=0$, and \code{Z1} has $b\ge 6, N=16, D=2(b-6)$), \code{SGZZero} reuses the same $85$-bit gap-compressed window with two targeted adjustments:
+\begin{enumerate}
+  \item the visible truncation of column~$1$ is tightened to $c_0=6$ (because column~$1$ remains strictly alternating $(\W\B)^*$ at even height, no exceptional stone ever arises at row~$7$ or above), giving capacities $(6,3,N,N,N)$, with visible heights capped at $\mathrm{size}_c$ whenever a column exceeds $Z$;
+  \item each record carries a $4$-bit \emph{high-zone parity tag} \code{tags} (for columns~$2,3,4,5$; column~$1$ always has even height so its bit is $0$), tracking
+  \[
+    \mathrm{tags}_c = 1 \iff |R(c)| > Z \ \wedge\ |R(c)| \equiv 1 \pmod 2
+  \]
+  \leanref{SGZZero.BoardGeom.tags_hi}. The invariant \code{ZInvAt cfg D H bank R r} conjoins \code{BoardGeom}, the zone discipline \code{DiscE Z R} (all exceptional white stones lie at row $Z-3$ or below), the column-top discipline \code{TCol Z H R} (all potential exceptional cells lie at row $Z-3$ or below), and \code{Contains bank r.key} directly at height $H$.
+\end{enumerate}
+
+\paragraph{Four high-zone events and the extended \code{bOnly} rule.} Because \code{DiscE} and \code{TCol} keep every White four strictly below the zone boundary $Z=N+D$ (\cref{lem:zone-low}), everything above row $Z$ reduces to four events on \code{tags} \leanref{SGZZero.checkCol}:
+\begin{itemize}
+  \item \emph{Even high-zone self-loop (\code{even_cover_or_full}):} when $h_i=\mathrm{size}_i$ and $\mathrm{tags}_i=0$, column $i$ is either full or above $Z$ with positive even remainder; $\W$ cannot fill it, $\B$ covers, and both the record $r$ and all discipline predicates remain unchanged.
+  \item \emph{Odd high-zone stutter or cap (\code{odd_noncap_stutter} / \code{odd_cap}):} when $\mathrm{tags}_i=1$, a non-filling move of $\W$ is covered as a self-loop; if $\W$ fills column $i$ at row $H$, $\mathrm{tags}_i$ flips to $0$ and the checker verifies $\B$'s reply in another column $j\ne i$ (either turning another odd high column $\mathrm{tags}_j=1$ dead via \code{black_odd_dead}, or playing in a visible or seam column).
+  \item \emph{Leaving the zone (\code{black_low_odd}):} when $\W$ plays at the zone ceiling (row $Z$) and $\B$ covers at row $Z+1$ ($j=i\ne 1$), the column now has odd height above $Z$, flipping $\mathrm{tags}_i$ to $1$ (always legal since $Z+2\le H$).
+  \item \emph{Extended \code{bOnly} rule:} in addition to \code{SG5Zero}'s seam-floor guard ($h_i+1=K_i$), whenever $\W$ plays on a compressed visible row $\tilde r \ge N-3$ (real row $\ge Z-3$), failing to cover ($j\ne i$) would create a potential exceptional cell at row $\ge Z-2$, violating \code{TCol}; the checker therefore sets $\mathrm{bOnly}=\mathrm{true}$, allowing only an immediate Black win (Exit $B$).
+\end{itemize}
+The four exits $B/C/L/D$ mirror \cref{sec:sg5zero} identically and are verified directly at real height $H\ge Z+2$ \leanref{SGZZero.checkOutcome_exit_sound}, yielding:
+
+\begin{theorem}[Wide-gap all-height closure via \code{SGZZero}]
+\label{thm:sgzzero}
+For every $b\ge 5$ and every integer $m\ge b+3$, the position $G(b)$ is safe for $\B$ at height $2m$.
+\lean{C4W5.Compact.SGZZero.zInv_safe, g5_wide}
+\end{theorem}
+
+\subsection{Assembly and unbounded wall-family statistics}
 
 For a fixed height $2m$ with $m\ge 5$, the main line is closed from the top of the wall downwards: first $T(m-1)$, whose move $\W_2$ leads to $\Top(m)$, then $T(b)$ for decreasing $b$, whose move $\W_2$ leads to $T(b+1)$, and finally $T(0)$ \leanref{C4W5.T_safe_pos, C4W5.T0_safe}. All other moves lead to the positions of \cref{tab:coverage}. Together with the trees for $m\le 4$, the opening and mirror symmetry, this proves:
 
@@ -950,7 +1442,7 @@ At every even height $h\ge 2$, the first player does not lose.
 \lean{C4W5.black_nonloss_five_columns}
 \end{theorem}
 
-With \cref{prop:white-even} this gives the draw at every positive even height \leanref{C4W5.five_columns_even_draw}. With $\Top(m)$ proved analytically by \code{STopZero} and both legacy giant tables (\code{SG5} and \code{SGZ5R}) retired in favour of \code{SG5Zero} and \code{SGZZero}, the final \code{v1.2.0} unbounded even-height closure is summarized in \cref{tab:even-certs}.
+With \cref{prop:white-even} this gives the draw at every positive even height \leanref{C4W5.five_columns_even_draw}. With $\Top(m)$ proved analytically by \code{STopZero} and both legacy giant tables (\code{SG5} and \code{SGZ5R}) retired in favour of \code{SG5Zero} and \code{SGZZero}, the final \code{v1.2.0} unbounded even-height closure is summarized in \cref{tab:even-certs}, and the per-bank record counts, shard counts and real-time exit hits are broken down in \cref{tab:proj-stats}.
 
 \begin{table}[!htbp]
 \centering
@@ -970,7 +1462,27 @@ With \cref{prop:white-even} this gives the draw at every positive even height \l
 \end{tabularx}
 \end{table}
 
-Compared with \code{v1.1.0} ($1{,}708{,}021$ strategy rows, $493{,}172$ terminal witnesses, $1{,}484$ shards across \code{SG5} and \code{SGZ5R}), \code{SG5Zero} and \code{SGZZero} cut shard count by $90.8\%$ and eliminate all explicit terminal witnesses as well as $24$ obsolete \code{CapTransfer}/\code{ZoneEnd} support modules. All $137$ shards, all $17$ hand-written \code{SG5Zero}/\code{SGZZero} theory modules, \code{STopZero.top_all_ge3} and all endpoints are accepted by the Lean kernel. The \code{SG3} entry in Figure~\ref{fig:gwedge} is retained as its own stretch package ($106$ archived modules) and is not included in the $137$-shard count above. The final dependency audit traces the even-height theorem through \code{C4W5.Compact.stretch_families} to \code{C4W5.Compact.STopZero.top_all_ge3}, \code{C4W5.Compact.SG5Zero.g5_tight}, \code{g5_mid} and \code{C4W5.Compact.SGZZero.g5_wide}. Earlier baselines --- the $37$-family build ($12{,}554$ modules), \code{v1.0.0} ($3{,}204$ modules, $1{,}656$ long-range shards) and \code{v1.1.0} ($3{,}002$ modules, $1{,}484$ shards) --- remain preserved under their respective tags.
+\begin{table}[!htbp]
+\centering
+\caption{Projected records, shards and real-time analytic exit hits ($B/C/L/D$) across the six configurations of \code{SG5Zero} and \code{SGZZero}, matching the independent Python closure verifiers entry for entry. In \code{SGZZero}, the independent verifier groups wall states by $4$-column key (\code{Z0}: $11{,}112$ keys / $20{,}391$ valuations; \code{Z1}: $68{,}080$ keys / $123{,}858$ valuations), while the Lean banks check all $144{,}249$ valuations explicitly.}
+\label{tab:proj-stats}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l Y r r r r r r@{}}
+\toprule
+\textbf{Bank} & \textbf{Configuration} & \textbf{Records} & \textbf{Shards} & \textbf{Exit $B$} & \textbf{Exit $C$} & \textbf{Exit $L$} & \textbf{Exit $D$} \\
+\midrule
+\code{C0} & tight, $b=5$ ($N=12,M=1$) & 4{,}566 & 4 & 3{,}673 & 2{,}340 & 2{,}858 & 0 \\
+\code{C1} & tight, $b\ge 6$ ($N=14,M=1$, stretch) & 32{,}647 & 16 & 20{,}921 & 19{,}818 & 17{,}274 & 1{,}946 \\
+\code{C2} & mid, $b=5$ ($N=14,M=3$) & 10{,}733 & 8 & 8{,}511 & 5{,}673 & 7{,}369 & 0 \\
+\code{C3} & mid, $b\ge 6$ ($N=16,M=3$, stretch) & 64{,}954 & 32 & 44{,}551 & 39{,}487 & 37{,}715 & 4{,}104 \\
+\midrule
+\code{Z0} & wide, $b=5$ ($N=14,H\ge 16$) & 20{,}391 & 16 & 14{,}830 & 10{,}419 & 12{,}015 & 0 \\
+\code{Z1} & wide, $b\ge 6$ ($N=16,H\ge 2b+6$, stretch) & 123{,}858 & 61 & 77{,}000 & 58{,}152 & 64{,}471 & 3{,}089 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Compared with \code{v1.1.0} ($1{,}708{,}021$ strategy rows, $493{,}172$ terminal witnesses, $1{,}484$ shards across \code{SG5} and \code{SGZ5R}), \code{SG5Zero} and \code{SGZZero} cut shard count by $90.8\%$ and eliminate all explicit terminal witnesses as well as $24$ obsolete \code{CapTransfer}/\code{ZoneEnd} support modules; as \cref{tab:proj-stats} shows, the new single-cell long-threat exit $L$ ($141{,}702$ hits in total) and moving-diagonal exit $D$ ($9{,}139$ hits in total) absorb vast endgame subtrees that previously required deep search and explicit tabulation. All $137$ shards, all $17$ hand-written \code{SG5Zero}/\code{SGZZero} theory modules, \code{STopZero.top_all_ge3} and all endpoints are accepted by the Lean kernel. The \code{SG3} entry in Figure~\ref{fig:gwedge} is retained as its own stretch package ($106$ archived modules) and is not included in the $137$-shard count above. The final dependency audit traces the even-height theorem through \code{C4W5.Compact.stretch_families} to \code{C4W5.Compact.STopZero.top_all_ge3}, \code{C4W5.Compact.SG5Zero.g5_tight}, \code{g5_mid} and \code{C4W5.Compact.SGZZero.g5_wide}. Earlier baselines --- the $37$-family build ($12{,}554$ modules), \code{v1.0.0} ($3{,}204$ modules, $1{,}656$ long-range shards) and \code{v1.1.0} ($3{,}002$ modules, $1{,}484$ shards) --- remain preserved under their respective tags.
 
 % ===== sec7_formal.tex =====
 \section{The formalization}
@@ -1050,7 +1562,7 @@ The even-height theorem is also stated against a second copy of the rules. \code
 
 \subsection{How the certificates are checked}
 
-A certificate is a finite table, stored as a balanced binary search tree of natural numbers, that maps encoded positions to replies (or, for the controller certificates of \cref{sec:odd-black}, only lists positions). For each kind of certificate there is a checker, a Lean function that returns \code{true} only if every stored position passes the closure condition of the relevant theorem in \cref{sec:tools}, and a soundness theorem stating that \code{true} implies non-loss. The kernel evaluates the checker on the certificate by \code{decide +kernel}. Large certificates are split into chunks that are checked separately and merged. \Cref{app:kernel} describes the encoding and the techniques that make kernel evaluation fast enough.
+The formalization uses two generations of kernel-reduction checkers (both strictly via \code{decide +kernel}, never compiled code). The odd-height packages, finite trees, fixed-zone tables and \code{SG3} are stored as balanced binary search trees of natural numbers mapping encoded positions to replies (or, for the controller certificates of \cref{sec:odd-black}, listing positions only); the \code{v1.2.0} projection sidegames \code{SG5Zero} and \code{SGZZero} instead use delta-compressed radix-block banks \code{KeyBank} with one-shot hinted lookup \code{memAt}, paired with \code{checkCfgSpec} to verify the static geometry in the kernel. Each certificate family has a Lean checker and a soundness theorem showing that \code{true} implies the closure condition and non-loss of the corresponding reduction in \cref{sec:tools}. Large certificates are split into chunks that are checked separately and merged. \Cref{app:kernel} details both encodings and the techniques that keep kernel evaluation fast.
 
 \subsection{Build receipts and independent checks}
 \label{sec:receipts}
@@ -1171,12 +1683,17 @@ Lean~4 sources, certificates and kernel acceptance logs for five-column Connect 
 
 % ===== app.tex =====
 \appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
 
 \section{Making the kernel do the work}
 \label{app:kernel}
 
-Every certificate is checked by kernel reduction (\code{decide +kernel}), never by compiled code (\code{native_decide}). The kernel reduces terms lazily and has fast arithmetic only for natural-number literals, so the checkers are written to keep all data in literals and to force evaluation early.
+Every certificate is checked by kernel reduction (\code{decide +kernel}), never by compiled code (\code{native_decide}). The kernel reduces terms lazily and has fast arithmetic only for natural-number literals, so the checkers are written to keep all data in literals and to force evaluation early. This appendix describes both generations of kernel checkers used in the formalization.
 
+\subsection{Binary search tree checkers for finite trees, zones and clear-cut stretching}
+
+All $18$ odd-height packages, the even-height finite trees and fixed-zone tables, and \code{SG3} use the following balanced binary search tree architecture:
 \begin{itemize}
   \item \emph{Positions.} A position is ten natural numbers: for each column a bit mask of its black stones and its height. The mask of white stones is $(2^{h_c}-1)\oplus b_c$. A four is detected by eleven bitwise conjunctions of shifted masks, and a lemma proves that this test agrees with $\HasFour$ \leanref{hasFourF_iff}.
   \item \emph{Forcing.} A continuation-passing helper \code{force n f} matches on the literal \code{n} before \code{f} runs, so that the kernel's arithmetic on literals evaluates it instead of unfolding definitions.
@@ -1184,6 +1701,18 @@ Every certificate is checked by kernel reduction (\code{decide +kernel}), never 
   \item \emph{Claims.} The twelve non-vertical lines through a cell are checked by six scans of four-column windows over the masks \leanref{checkLinesG}; the same code serves both parity regimes \leanref{fastOdd_sound, fastEven_sound}.
   \item \emph{Stretching.} To test membership up to stretching, the checker proposes an un-stretched position and verifies it by stretching it forward again \leanref{normAt, stretchPos}, so the search for the preimage need not be trusted.
   \item \emph{Modules.} A large certificate is cut into chunks of at most $512$ positions. The chunks live in data modules (as subtrees declared \code{noncomputable}, so that no compiled code is generated for them; kernel reduction is unaffected); each chunk is checked by its own kernel theorem in a check module, and merge theorems combine the results along the top of the search tree. The check modules can be built one at a time to bound memory.
+\end{itemize}
+
+\subsection{Fast kernel checkers for the \texorpdfstring{\code{SG5Zero}}{SG5Zero} and \texorpdfstring{\code{SGZZero}}{SGZZero} projection sidegames}
+\label{app:kernel-v12}
+
+While maintaining zero use of \code{native_decide}, \code{SG5Zero} and \code{SGZZero} introduce a reusable checker suite tuned specifically for Lean~4 kernel WHNF reduction \leanref{SG5Zero.Check, SGZZero.Check}:
+\begin{itemize}
+  \item \emph{Injective collision-free key packing ($63$-bit / $66$-bit).} Each column $(b,h)$ is encoded as $\mathrm{colKey}(b,h)=(2^h-1)+b$; since $0\le b<2^h$, a four-step binary comparison \code{colHeight16} recovers both $h$ and $b$ uniquely from the integer alone. Because column~$1$ stays even and alternating, only $h_1/2$ is stored ($3$ bits in \code{SG5Zero}, $2$ bits in \code{SGZZero}); column~$2$ takes $4$ bits ($h_2\le 3$), columns~$3,4,5$ take $17$ bits each ($h_c\le 16$), and the low bits pack the $3$-bit $q$ and $2$-bit $d$ (plus $4$-bit \code{tags} in \code{SGZZero}), giving keys of only $63$ bits (\code{SG5Zero}) or $66$ bits (\code{SGZZero}). The injectivity theorem \code{decodeKey_recKey} proves that decoding inverts encoding.
+  \item \emph{Delta-compressed radix-block banks \code{KeyBank} and one-shot hinted lookup \code{memAt}.} Each bank leaf \code{.block n lr bias payload} subtracts \code{bias} from $n\le 32$ sorted keys and folds the deltas in local radix \code{lr} into a single natural-number literal \code{payload} (at most $64$ leaf blocks, roughly $2{,}048$ records per shard), sharply shrinking Lean source size. More importantly, successor membership never performs a $63$-bit binary search: every non-terminal outcome is encoded as an $18$-bit code $\mathrm{out}\ge 128$, with $\mathrm{idx}=\mathrm{out}-128$ split into a tree path \code{path = idx >> 5} and a $5$-bit in-block slot \code{slot = idx \& 31}. The function \code{memAt} follows the path bits straight to the leaf block and checks a single equality; \code{memAt_sound} proves that \code{true} implies \code{Contains}. Binary search \code{mem} is invoked only once, for root membership \code{root_mem}.
+  \item \emph{$195$-bit five-column hint words \code{hw}.} Each record carries a $195$-bit hint word \code{hw} packing $39$ bits per column (likewise concatenated per block into a single \code{hintPayload}). Each $39$-bit lane splits into a $3$-bit reply column $j$ and two $18$-bit outcome codes \code{outA}, \code{outB}, accommodating both branches of a non-deterministic seam split (\code{uGap}/\code{uVis}) in one word. Codes $<128$ uniformly encode the four analytic exits: $1\dots n_B$ for Exit~$B$ (static Black-win mask index), $76\dots 80$ for Exit~$C$ (odd claim column $t$), $81\dots 80+n_{TL}$ for Exit~$L$ (static threat mask index), and $116\dots 119$ for Exit~$D$ ($2\times 2$ encoding of \code{pivot9} and upper column $j\in\{3,5\}$).
+  \item \emph{Incremental per-cell White-four checks (\code{wAt0}/\code{wAt1}) and static configuration verification.} When $\W$ plays on visible cell $(i,h)$, the checker updates $(b,\mathrm{occ},w,\mathrm{ex})$ incrementally by bitwise operations and scans only the pre-indexed local mask lists \code{wAt0 i h} and \code{wAt1 i h} ($2$--$6$ masks per cell rather than all of $W_0\cup W_1$). Completeness of these tables together with the $D\in\{0,2,4,6,8\}$ static projections is verified once in the kernel by \code{checkCfgSpec} via \code{decide +kernel} (\code{c0_spec}--\code{c3_spec}, \code{z0_spec}--\code{z1_spec}), with \code{force}/\code{forceBool}/\code{forceRec} enforcing strict call-by-value reduction throughout.
+  \item \emph{Compact decision-DAG controllers under $20$~KB.} All $149$ generated modules ($68$ in \code{SG5Zero}, $81$ in \code{SGZZero}) are deterministically exported from compact self-contained backward-branch binary decision programs in the repository: \code{tools/tables/sg5zero/sg5.py} has $197$ tight and $258$ mid nodes ($2{,}448$ merged quotient states and $19{,}165$ edges), and \code{tools/tables/sgzzero/sgz.py} has $249$ nodes. None of these generators is trusted: any error in exported data causes the kernel check \code{checkBlock} to return \code{false}.
 \end{itemize}
 
 \section{Claim leaves in the finite trees}
@@ -1257,33 +1786,45 @@ $6\times4$, $6\times5$, $6\times6$ & empty & second player; draw; second player 
 \section{Index of Lean declarations}
 \label{app:index}
 
-\Cref{tab:index} lists, for each result of this paper, the Lean modules that contain it and the declarations that state or prove it; names are given without their namespaces.
+\Cref{tab:index} lists, for each result of this paper, the Lean modules that contain it and the declarations that state or prove it; names are given without their namespaces. Module paths are relative to \code{C4W5/} unless marked ``top level''.
 
-\begin{table}[!htbp]
-\centering
-\caption{Results of this paper and the Lean declarations that state them. Module paths are relative to \code{C4W5/} unless marked ``top level''.}
-\label{tab:index}
-\scriptsize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}L{3.3cm} L{3.9cm} Y@{}}
+{\scriptsize
+\renewcommand{\UrlFont}{\scriptsize\ttfamily}
+\renewcommand{\code}[1]{{\upshape\scriptsize\ttfamily\nolinkurl{#1}}}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}L{3.2cm} L{4.0cm} L{8.5cm}@{}}
+\caption{Results of this paper and the Lean declarations that state them.}
+\label{tab:index}\\
 \toprule
 \textbf{Result} & \textbf{Modules} & \textbf{Declarations} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{Result (continued)} & \textbf{Modules} & \textbf{Declarations} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 Rules, non-loss, draw (\cref{sec:rules}) & \code{experiments/NarrowBoards} (top level) & \code{Board}, \code{play}, \code{HasFour}, \code{SafeFor}, \code{CanAvoidLoss}, \code{IsDraw}, \code{WinFor}, \code{draw_excludes_forced_wins} \\
 Ceiling-free strip (\cref{prop:inf-black,prop:white-even}, \cref{thm:main-inf}) & \code{FiveColumnsInfinite_PureCore} (top level) & \code{SafeForInf}, \code{IsDrawInf}, \code{BInfInv}, \code{black_nonloss_inf}, \code{WInfInv}, \code{white_nonloss_inf}, \code{five_columns_inf_draw} \\
 Second player, even heights (\cref{prop:white-even}) & \code{Allis/Columns}, \code{Allis/Geometry}, \code{Allis/Strategy} & \code{SOdd}, \code{SEven}, \code{SQ}, \code{SOpen}, \code{WD}, \code{W2}, \code{W3}, \code{white_nonloss_five} \\
 Shift-down, claims (\cref{lem:shiftdown}, \cref{thm:claims}) & \code{Theory/ShiftDownGen}, \code{Theory/ClaimGen} & \code{ExceptionalP}, \code{PotExcP}, \code{exists_exceptional_in_line_gen}, \code{CInvGen}, \code{ClaimOddHyp}, \code{ClaimEvenHyp}, \code{claim_odd_safe}, \code{claim_even_safe} \\
+Single-cell long threats and even-column guard (\cref{def:longthreat}, \cref{thm:longthreat}) & \code{Compact/SG5Zero/LongThreat} & \code{LClaimed}, \code{LLineOK}, \code{LLinesDead}, \code{LInv}, \code{linv_white}, \code{linv_step}, \code{longThreat_safe} \\
 Zones (\cref{thm:zones}) & \code{Theory/ZoneGen}, \code{Theory/ClaimLeafBridge} & \code{truncG}, \code{LabG}, \code{DiscEP}, \code{TColP}, \code{ZoneCert2P}, \code{oppFour_low}, \code{zone_safeL_gen}, \code{claimOdd_zoneLeafSound}, \code{claimEven_zoneLeafSound} \\
 Versions for $\B$ as defender & \code{Theory/ShiftDown}, \code{Theory/Claim}, \code{Theory/Zone}, \code{Theory/ZoneL} & \code{exists_exceptional_in_line}, \code{claim_safe}, \code{zone_safeL} \\
-Stretching (\cref{lem:stretchA,lem:stretchB}, \cref{thm:stretch,thm:sz}) & \code{Theory/Stretch}, \code{Theory/StretchB}, \code{Theory/StretchGame}, \code{Theory/StretchZone} & \code{Landmark}, \code{ClearCut}, \code{stretch}, \code{hasFour_stretch_iff}, \code{SEq}, \code{SEq.play}, \code{exists_variant}, \code{stretch_safe}, \code{stretch_safeL}, \code{SZCert}, \code{zoneCert2_of_sz}, \code{sz_safe} \\
+Clear-cut stretching (\cref{lem:stretchA}--\cref{thm:sz}) & \code{Theory/Stretch}, \code{Theory/StretchB}, \code{Theory/StretchGame}, \code{Theory/StretchZone} & \code{Landmark}, \code{ClearCut}, \code{stretch}, \code{hasFour_stretch_iff}, \code{SEq}, \code{SEq.play}, \code{exists_variant}, \code{stretch_safe}, \code{stretch_safeL}, \code{SZCert}, \code{zoneCert2_of_sz}, \code{sz_safe} \\
+Gap compression and $D\ge 8$ static geometry (\cref{def:gap-proj,def:static-union-inter}, \cref{thm:d8-stable}) & \code{Compact/SG5Zero/Geometry}, \code{Compact/SGZZero/Geometry}, \code{CfgSpecs} & \code{projCellW}, \code{projLineW}, \code{projCellB}, \code{checkWAtD}, \code{checkTLEntry}, \code{checkCfgSpec}, \code{projCellW_low_eq8}, \code{projCellW_high_eq8}, \code{projLineW_in_W}, \code{c0_spec}--\code{c3_spec}, \code{z0_spec}, \code{z1_spec} \\
 Checkers and keys (\cref{app:kernel}) & \code{Odd/FastKey}, \code{Odd/ClaimBitsGen}, \code{Odd/RealGen}, \code{Odd/ZoneFastGen} & \code{key9}, \code{raw_sound}, \code{fastOdd_sound}, \code{fastEven_sound}, \code{safeP_of_real_tree}, \code{zone_safeP_of_tree} \\
+Projection-sidegame kernel checkers (\cref{app:kernel-v12}) & \code{Compact/SG5Zero/Check}, \code{Compact/SGZZero/Check} & \code{KeyBank}, \code{Contains}, \code{memAt}, \code{memAt_sound}, \code{decodeKey}, \code{decodeKey_recKey}, \code{checkOutcome}, \code{checkCol}, \code{checkKey}, \code{checkBlock_sound} \\
 First player, odd heights (\cref{thm:odd-black}) & \code{Odd/OddBlackController}, \code{Odd/OddBlackExplicit} & \code{oddBlackCap4Line}, \code{oddBlackRealReply}, \code{oddBlackZoneCapReply}, \code{odd_black_nonloss} \\
 Second player, odd heights (\cref{thm:odd-white}) & \code{Odd/OddWhite} & \code{empty_white_safe_of}, \code{b2w3_white_safe_of}, \code{odd_white_nonloss} \\
-First player, even heights (\cref{thm:even-black}) & \code{Compact/*}, \code{Compact/STopZero/*}, \code{Compact/SG5Zero/*}, \code{Compact/SGZZero/*} & \code{T_safe_pos}, \code{T0_safe}, \code{wall_family_safe}, \code{top_all_ge3}, \code{grabInv_safe}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{d_mid_safe}, \code{allClosed_true}, \code{longThreat_safe}, \code{pInv_safe}, \code{zInv_safe}, \code{stretch_families}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide}, \code{five_columns_even_draw} \\
+\code{STopZero} zero-shard wall-top proof (\cref{sec:stopzero}) & \code{Compact/STopZero/*} & \code{GrabInv}, \code{grabInv_safe}, \code{top_of_Dj}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{absCol}, \code{SG.inSafe}, \code{SG.allClosed_true}, \code{d_mid_safe}, \code{top_all_ge3} \\
+\code{SG5Zero} projection sidegame (\cref{sec:sg5zero}) & \code{Compact/SG5Zero/*} & \code{BoardGeom}, \code{realRow}, \code{potExc_to_ex}, \code{bad_sound}, \code{stop_B/C/L/D_sound}, \code{movingDiag_col_sound}, \code{checkOutcome_exit_sound}, \code{PInvAt}, \code{pInv_safe}, \code{root_pInv}, \code{g5_tight}, \code{g5_mid} \\
+\code{SGZZero} direct wide-gap projection (\cref{sec:sgzzero}) & \code{Compact/SGZZero/*} & \code{BoardGeom}, \code{tags_hi}, \code{potExc_to_ex}, \code{checkOutcome_exit_sound}, \code{ZInvAt}, \code{zInv_safe}, \code{root_zInv}, \code{g5_wide} \\
+Even-height assembly (\cref{thm:even-black}) & \code{Compact/*} & \code{T_safe_pos}, \code{T0_safe}, \code{wall_family_safe}, \code{stretch_families}, \code{black_nonloss_five_columns}, \code{five_columns_even_draw} \\
 Opening (\cref{cor:centre}), second copy of the rules (\cref{sec:frozen}) & \code{FiveColumns/OptimalOpening}, \code{FiveColumns/FrozenBridge} (top level) & \code{draw_after_center}, \code{nonloss_same_column_reply}, \code{draw_iff_narrowBoards}, \code{five_even_draw_by_stretch} \\
 All heights (\cref{thm:main-finite}) & \code{Odd/Main}, \code{FiveColumnsUnified} & \code{five_columns_zero_draw}, \code{five_columns_odd_draw}, \code{five_columns_draw_of_even}, \code{five_columns_draw}, \code{five_columns_neither_player_wins} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+}
 
 \end{document}
