@@ -15,8 +15,9 @@ Uniform 10-state encoding per side column (`0..9`):
 - `8`: `(z=2, F,  gotB=false)`   (full, White owns critical cell)
 - `9`: `(z=2, F,  gotB=true)`    (full, Black owns critical cell)
 
-Under the 4-line pure analytic policy (`top_order = [E, WT, WO, BO]`, `col_order = [0, 4, 2]`),
-the closed invariant has only **112 reachable states** (out of 4,000), verified in pure kernel `decide`.
+Under the 4-line pure analytic fallback policy (`top_order = [E, WT, WO, BO]`, `col_order = [0, 4, 2]`),
+the closed invariant `inSafe` is expressed directly as a 4-line Boolean parity/flank formula
+(`live`, `level`, `flanks`, `inSafe`) with zero state bitmap and zero `decide` table enumeration.
 -/
 
 namespace C4W5.STopZero.SG
@@ -59,42 +60,27 @@ def chooseFb (c0 c1 c2 : Nat) : Option Nat :=
     | some (pa, ia), some (pb, ib) => if pa ≤ pb then some (pa, ia) else some (pb, ib)
   (pick (pick cand0 cand2) cand1).map Prod.snd
 
-def encode (c0 c1 c2 : Nat) (c4f ref : Bool) : Nat :=
-  (((c0 * 10 + c1) * 10 + c2) * 2 + (if c4f then 1 else 0)) * 2 + (if ref then 1 else 0)
+/-- An unfilled odd column that is still on track to secure its critical cell,
+    including a single uncovered bottom White stone. -/
+def live (c : Nat) : Bool := c == 1 || c == 2 || c == 5
 
-def safeWord (w : Nat) : UInt64 :=
-  match w with
-  | 1 => 655360
-  | 3 => 2560
-  | 7 => 22523495694991360
-  | 9 => 87982405058560
-  | 13 => 382805968326492160
-  | 14 => 80
-  | 15 => 5766102858848010240
-  | 18 => 16557114657280
-  | 20 => 343597383680
-  | 22 => 1342177280
-  | 24 => 87982405058560
-  | 32 => 22523839292375040
-  | 34 => 87983747235840
-  | 36 => 720575940379279360
-  | 37 => 252641520
-  | 39 => 5242880
-  | 41 => 20480
-  | 43 => 1342504960
-  | 45 => 343597383680
-  | 47 => 1342177280
-  | 51 => 22517998136852480
-  | 53 => 87960930222080
-  | 55 => 5766014897917788160
-  | 57 => 6124983454154096640
-  | 58 => 85
-  | 59 => 6148821209841664000
-  | _ => 0
+/-- A nonempty column of even height, including full columns. -/
+def level (c : Nat) : Bool := c == 3 || c == 6 || c == 7 || c == 8 || c == 9
 
-def inSafe (c0 c1 c2 : Nat) (c4f ref : Bool) : Bool :=
-  let id := encode c0 c1 c2 c4f ref
-  ((safeWord (id / 64) >>> (id % 64).toUInt64) &&& 1) == 1
+/-- Outer-flank relation while the center column remains open on odd height. -/
+def flanks (a b : Nat) (ref : Bool) : Bool :=
+  (ref && a == 0 && b == 0) ||
+  (live a && live b && !(a == 1 && b == 1)) ||
+  (a == 9 && level b) || (level a && b == 9)
+
+/-- Pure parity invariant replacing the 112-state bitmap: before the center fills it stays
+    on odd height (`2` or `5`); after a successful center cap (`9`) only one live flank (`2`)
+    is needed while the other flank is empty or `level`. -/
+def inSafe (a c b : Nat) (_full ref : Bool) : Bool :=
+  isBWin a c b ||
+  ((c == 2 || c == 5) && flanks a b ref) ||
+  (c == 9 && ((a == 2 && (b == 0 || level b)) ||
+    ((a == 0 || level a) && b == 2)))
 
 def checkFb (c0 c1 c2 : Nat) (c4f ref : Bool) : Bool :=
   match chooseFb c0 c1 c2 with
@@ -138,29 +124,39 @@ def stateClosed (c0 c1 c2 : Nat) (c4f ref : Bool) : Bool :=
     okFill0 && okFill1 && okFill2 && okFill3 &&
     okEmp0 && okEmp2 && okStk0 && okStk2
 
-def allClosed : Bool :=
-  (List.range 10).all fun c0 =>
-  (List.range 10).all fun c1 =>
-  (List.range 10).all fun c2 =>
-    stateClosed c0 c1 c2 false false &&
-    stateClosed c0 c1 c2 false true &&
-    stateClosed c0 c1 c2 true false &&
-    stateClosed c0 c1 c2 true true
+set_option maxHeartbeats 3000000
 
-theorem init_inSafe : inSafe 0 2 0 false true = true := by decide
+theorem init_inSafe : inSafe 0 2 0 false true = true := by rfl
 
-theorem allClosed_true : allClosed = true := by decide
+lemma live_cases {c : Nat} (s : live c = true) : c = 1 ∨ c = 2 ∨ c = 5 := by
+  simpa [live, or_assoc] using s
 
-theorem stateClosed_of_lt {c0 c1 c2 : Nat} (h0 : c0 < 10) (h1 : c1 < 10) (h2 : c2 < 10)
+lemma level_cases {c : Nat} (s : level c = true) :
+    c = 3 ∨ c = 6 ∨ c = 7 ∨ c = 8 ∨ c = 9 := by
+  simpa [level, or_assoc] using s
+
+theorem stateClosed_of_lt {c0 c1 c2 : Nat} (_h0 : c0 < 10) (_h1 : c1 < 10) (_h2 : c2 < 10)
     (c4f ref : Bool) : stateClosed c0 c1 c2 c4f ref = true := by
-  have hall := allClosed_true
-  unfold allClosed at hall
-  rw [List.all_eq_true] at hall
-  have h0' := hall c0 (List.mem_range.mpr h0)
-  rw [List.all_eq_true] at h0'
-  have h1' := h0' c1 (List.mem_range.mpr h1)
-  rw [List.all_eq_true] at h1'
-  have h2' := h1' c2 (List.mem_range.mpr h2)
-  cases c4f <;> cases ref <;> simp_all
+  by_cases safe : inSafe c0 c1 c2 c4f ref = true
+  · by_cases win : isBWin c0 c1 c2 = true
+    · unfold stateClosed; rw [win]; simp only [Bool.or_true, ite_true]
+    simp only [inSafe, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at safe
+    rcases safe with ((z | ⟨k, g⟩) | ⟨rfl, g⟩)
+    · contradiction
+    · simp only [flanks, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at g
+      rcases g with ((⟨⟨rfl, rfl⟩, rfl⟩ | ⟨⟨a, b⟩, sep⟩) | ⟨rfl, b⟩) | ⟨a, rfl⟩
+      · rcases k with rfl | rfl <;> cases c4f <;> rfl
+      · rcases live_cases a with rfl | rfl | rfl <;> rcases live_cases b with rfl | rfl | rfl <;>
+          first | (solve | simp at sep) | (rcases k with rfl | rfl <;> cases c4f <;> cases ref <;> rfl)
+      · rcases level_cases b with rfl | rfl | rfl | rfl | rfl <;>
+          rcases k with rfl | rfl <;> cases c4f <;> cases ref <;> rfl
+      · rcases level_cases a with rfl | rfl | rfl | rfl | rfl <;>
+          rcases k with rfl | rfl <;> cases c4f <;> cases ref <;> rfl
+    · rcases g with ⟨rfl, h | h⟩ | ⟨h | h, rfl⟩
+      · subst c2; cases c4f <;> cases ref <;> rfl
+      · rcases level_cases h with rfl | rfl | rfl | rfl | rfl <;> cases c4f <;> cases ref <;> rfl
+      · subst c0; cases c4f <;> cases ref <;> rfl
+      · rcases level_cases h with rfl | rfl | rfl | rfl | rfl <;> cases c4f <;> cases ref <;> rfl
+  unfold stateClosed; rw [show inSafe c0 c1 c2 c4f ref = false by simpa using safe]; rfl
 
 end C4W5.STopZero.SG

@@ -183,7 +183,7 @@
 \title{\vspace{-10mm}\textbf{五列四子棋在任意有限高度上都是和棋}\\[6pt]
 \large 奇偶认领、长威胁、分区、净切拉伸、静态投影与 Lean~4 内核证明}
 \author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
-\date{\normalsize 2026 年 12 月 7 日}
+\date{\normalsize 2026 年 12 月 13 日}
 
 \begin{document}
 \maketitle
@@ -191,7 +191,7 @@
 
 \begin{abstract}
 \noindent
-我们证明：五列空盘重力四子棋在任意有限高度 $h\ge 0$ 上都是和棋：双方都有永不落败的策略，因此任何一方都无法强制取胜。我们也给出有底无顶五列条带上的显式 Lean 形式化不败策略；任意有限宽度的无穷高条带和棋已有先前结果。在无顶条带上，以及在每个偶数有限高度上的后手，策略都是基于同列跟盖与两列配对的简短显式论证。其余有限高度情形（偶数高度的先手、奇数高度的双方）依靠六个可复用的归约：下移引理把进攻方一切可能的四连限制在经过无支撑棋子的线上；奇偶认领让防守方预留选定列中相间的格子；单格长威胁引理利用奇高列天花板下的必胜威胁同时解锁全部偶高列的偶认领保护；分区让底部 $K$~行内的策略对所有同奇偶的高度同时成立；净切拉伸把任意高的交替墙压缩到固定高度；缝隙压缩与 $D\le 8$ 并/交集静态投影通过一条关于偶数缝宽 $D\ge 8$ 的几何稳定定理，将任意高度的无限墙族一次性压入固定 $85$-bit 可见窗口上的少量静态位掩码（至多 $54$~条白方危险线与 $31$~条黑方威胁线）。最终偶数高度证明用零分片解析证明 \code{STopZero} 闭合墙顶局面族 $\Top(m)$（仅在中间情形归约到一个由 Lean 内核 \code{decide} 检查的 $112$ 态抽象副博弈），并用自包含投影旁博弈控制器 \code{SG5Zero} 与 \code{SGZZero} 取代旧版 $1{,}484$ 片的 \code{SG5}/\code{SGZ5R} 巨表（以 $137$ 个内核检查投影分片、四类实时解析退场 $B/C/L/D$ 与零显式终止见证完成全部 $b\ge 5$ 墙族闭合）；全部分片、解析模块、主声明与端点均已通过 Lean 内核验收。统一的任意有限高度定理也已通过内核检查，相关声明只依赖 Lean 的三条标准公理。
+我们证明：五列空盘重力四子棋在任意有限高度 $h\ge 0$ 上都是和棋：双方都有永不落败的策略，因此任何一方都无法强制取胜。我们也给出有底无顶五列条带上的显式 Lean 形式化不败策略；任意有限宽度的无穷高条带和棋已有先前结果。在无顶条带上，以及在每个偶数有限高度上的后手，策略都是基于同列跟盖与两列配对的简短显式论证。其余有限高度情形（偶数高度的先手、奇数高度的双方）依靠六个可复用的归约：下移引理把进攻方一切可能的四连限制在经过无支撑棋子的线上；奇偶认领让防守方预留选定列中相间的格子；单格长威胁引理利用奇高列天花板下的必胜威胁同时解锁全部偶高列的偶认领保护；分区让底部 $K$~行内的策略对所有同奇偶的高度同时成立；净切拉伸把任意高的交替墙压缩到固定高度；缝隙压缩与 $D\le 8$ 并/交集静态投影通过一条关于偶数缝宽 $D\ge 8$ 的几何稳定定理，将任意高度的无限墙族一次性压入固定 $85$-bit 可见窗口上的少量静态位掩码（至多 $54$~条白方危险线与 $31$~条黑方威胁线）。最终偶数高度证明用零分片、零位图解析证明 \code{STopZero} 闭合墙顶局面族 $\Top(m)$（中间情形直接由抽象副博弈上的四行奇偶与两翼不变量 \code{SG.inSafe} 闭合，无需任何状态位图），并用自包含投影旁博弈控制器 \code{SG5Zero} 与 \code{SGZZero} 取代旧版 $1{,}484$ 片的 \code{SG5}/\code{SGZ5R} 巨表（以 $137$ 个内核检查投影分片、四类实时解析退场 $B/C/L/D$ 与零显式终止见证完成全部 $b\ge 5$ 墙族闭合）；全部分片、解析模块、主声明与端点均已通过 Lean 内核验收。统一的任意有限高度定理也已通过内核检查，相关声明只依赖 Lean 的三条标准公理。
 
 \medskip
 \noindent\textbf{关键词：}重力四子棋；和棋；奇偶性；配对策略；长威胁；分区抽象；净切拉伸；静态投影；紧凑证书；Lean~4。
@@ -1321,7 +1321,7 @@ $G(b)$ & & \multicolumn{3}{l}{见 \cref{fig:gwedge}} \\
 \]
 （Lean $0$-起始行号为 $2j-2,2j,2j+2$）。只要 $\B$ 占得关键格 $(1,\mathrm{crit}_1)$ 与 $(3,\mathrm{crit}_3)$，或占得 $(3,\mathrm{crit}_3)$ 与 $(5,\mathrm{crit}_5)$，$\B$ 就立刻连成四连获胜。
 
-\begin{proposition}[中间情形 $2\le j\le m-2$ 的 $112$ 态统一双线副博弈]
+\begin{proposition}[中间情形 $2\le j\le m-2$ 的四行奇偶不变量]
 \label{prop:stop-blockC}
 对一切 $m\ge 4$ 与 $2\le j\le m-2$，把 $\{1,3,5\}$ 中每列 $c$ 映射为其 $10$~态抽象 $\mathrm{absCol}(2m,\mathrm{crit}_c,R(c))\in\{0,\dots,9\}$：
 \begin{center}\small
@@ -1337,8 +1337,23 @@ $4$ & 奇高黑顶，已过关键格且 $\W$ 占之 & $9$ & 已满，且 $\B$ �
 \bottomrule
 \end{tabular}
 \end{center}
-加上两个布尔标志（第~$4$~列是否已满 \code{c4f}，以及是否保留底格镜像退让权 \code{ref}），共 $10^3\times 4 = 4{,}000$~个抽象态。在四行纯解析回退策略下——封顶时优先选择状态类按 $[\text{\code{E}},\,\text{\code{WT}},\,\text{\code{WO}},\,\text{\code{BO}}]$ 排序、同优先级按列序 $[1,5,3]$ 的首个未满列——存在仅含 $112$~个可达状态（$64$~个活跃态与 $48$~个满足 $(\mathrm{gotB}_1\wedge\mathrm{gotB}_3)\vee(\mathrm{gotB}_3\wedge\mathrm{gotB}_5)$ 的 $\B$ 即胜态）的封闭不变量 \code{SG.inSafe}，由纯内核 \code{decide} 一次性验证，从而闭合所有 $D(m,j)$。
-\lean{C4W5.STopZero.SG.allClosed_true, C4W5.STopZero.d_mid_safe}
+记 $\mathrm{live}(s)\iff s\in\{1,2,5\}$（仍沿奇高轨道争夺关键格的未满列）与 $\mathrm{level}(s)\iff s\in\{3,6,7,8,9\}$（非空偶高或已满列），并定义外侧两翼关系
+\begin{align*}
+  \mathrm{flanks}(a,b,\mathrm{ref}) \;\iff\;&
+  (\mathrm{ref}\wedge a=0\wedge b=0)
+  \;\lor\; \bigl(\mathrm{live}(a)\wedge\mathrm{live}(b)\wedge\neg(a=1\wedge b=1)\bigr)\\
+  &\lor\; (a=9\wedge\mathrm{level}(b))
+  \;\lor\; (\mathrm{level}(a)\wedge b=9)
+\end{align*}
+以布尔标志 \code{ref} 记录底格镜像退让权是否仍在。在四行纯解析回退策略下——封顶时优先选择状态类按 $[\text{\code{E}},\,\text{\code{WT}},\,\text{\code{WO}},\,\text{\code{BO}}]$ 排序、同优先级按列序 $[1,5,3]$ 的首个未满列——显式奇偶谓词
+\begin{align*}
+  \mathrm{inSafe}(a,c,b,\mathrm{ref}) \;\iff\;&
+  \mathrm{isBWin}(a,c,b)
+  \;\lor\; \bigl(c\in\{2,5\}\wedge\mathrm{flanks}(a,b,\mathrm{ref})\bigr)\\
+  &\lor\; \Bigl(c=9\wedge\bigl[(a=2\wedge(b=0\lor\mathrm{level}(b)))\lor((a=0\lor\mathrm{level}(a))\wedge b=2)\bigr]\Bigr)
+\end{align*}
+（其中 $\mathrm{isBWin}(a,c,b)\iff (\mathrm{gotB}_a\wedge\mathrm{gotB}_c)\lor(\mathrm{gotB}_c\wedge\mathrm{gotB}_b)$，且完全不依赖第~$4$~列是否已满）经直接分情况归约即在一切抽象转移下封闭，无需任何状态位图（取代了 \code{v1.1.0}--\code{v1.3.3} 中的 $112$~态位图），从而闭合所有 $D(m,j)$。
+\lean{C4W5.STopZero.SG.inSafe, C4W5.STopZero.SG.stateClosed_of_lt, C4W5.STopZero.d_mid_safe}
 \end{proposition}
 
 \subsection{紧/中高度墙族的投影旁博弈（\texorpdfstring{\code{SG5Zero}}{SG5Zero}）}
@@ -1516,7 +1531,7 @@ $4$ & 奇高黑顶，已过关键格且 $\W$ 占之 & $9$ & 已满，且 $\B$ �
 \toprule
 \textbf{模块} & \textbf{通过内核检查的端点声明} & \textbf{投影记录} & \textbf{终止见证} & \textbf{分片} \\
 \midrule
-\code{STopZero} & \code{top_all_ge3}（$\forall m\ge 3$） & 112 态 & 0 & 0 \\
+\code{STopZero} & \code{top_all_ge3}（$\forall m\ge 3$） & 0（4 行奇偶） & 0 & 0 \\
 \code{SG5Zero} & \code{g5_tight}、\code{g5_mid}（$\forall b\ge 5$） & 112{,}900 & 0 & 60 \\
 \code{SGZZero} & \code{g5_wide}（$\forall b\ge 5,\, m\ge b+3$） & 144{,}249 & 0 & 77 \\
 \midrule
@@ -1853,7 +1868,7 @@ $6\times4$、$6\times5$、$6\times6$ & 空盘 & 后手胜；和；后手胜 & �
 \cref{tab:index} 对本文的每个结果列出它所在的 Lean 模块，以及陈述或证明它的声明；声明名省略了命名空间。除标注“顶层”者外，模块路径相对于 \code{C4W5/}。
 
 {\scriptsize
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.18}
 \begin{longtable}{@{}L{3.3cm} L{3.9cm} L{8.4cm}@{}}
 \caption{本文的结果及陈述它们的 Lean 声明。}
 \label{tab:index}\\
@@ -1880,7 +1895,7 @@ $6\times4$、$6\times5$、$6\times6$ & 空盘 & 后手胜；和；后手胜 & �
 投影旁博弈内核检查（\cref{app:kernel-v12}） & \code{Compact/SG5Zero/Check}，\code{Compact/SGZZero/Check} & \code{KeyBank}，\code{Contains}，\code{memAt}，\code{memAt_sound}，\code{decodeKey}，\code{decodeKey_recKey}，\code{checkOutcome}，\code{checkCol}，\code{checkKey}，\code{checkBlock_sound} \\
 奇数高度先手（\cref{thm:odd-black}） & \code{Odd/OddBlackController}，\code{Odd/OddBlackExplicit} & \code{oddBlackCap4Line}，\code{oddBlackRealReply}，\code{oddBlackZoneCapReply}，\code{odd_black_nonloss} \\
 奇数高度后手（\cref{thm:odd-white}） & \code{Odd/OddWhite} & \code{empty_white_safe_of}，\code{b2w3_white_safe_of}，\code{odd_white_nonloss} \\
-\code{STopZero} 零分片墙顶证明（\cref{sec:stopzero}） & \code{Compact/STopZero/*} & \code{GrabInv}，\code{grabInv_safe}，\code{top_of_Dj}，\code{d_last_safe}，\code{d0_safe}，\code{d1_safe}，\code{absCol}，\code{SG.inSafe}，\code{SG.allClosed_true}，\code{d_mid_safe}，\code{top_all_ge3} \\
+\code{STopZero} 零分片墙顶证明（\cref{sec:stopzero}） & \code{Compact/STopZero/*} & \code{GrabInv}，\code{grabInv_safe}，\code{top_of_Dj}，\code{d_last_safe}，\code{d0_safe}，\code{d1_safe}，\code{absCol}，\code{SG.live}，\code{SG.level}，\code{SG.flanks}，\code{SG.inSafe}，\code{SG.stateClosed_of_lt}，\code{d_mid_safe}，\code{top_all_ge3} \\
 \code{SG5Zero} 投影旁博弈（\cref{sec:sg5zero}） & \code{Compact/SG5Zero/*} & \code{BoardGeom}，\code{realRow}，\code{potExc_to_ex}，\code{bad_sound}，\code{stop_B/C/L/D_sound}，\code{movingDiag_col_sound}，\code{checkOutcome_exit_sound}，\code{PInvAt}，\code{pInv_safe}，\code{root_pInv}，\code{g5_tight}，\code{g5_mid} \\
 \code{SGZZero} 宽间隙直连投影（\cref{sec:sgzzero}） & \code{Compact/SGZZero/*} & \code{BoardGeom}，\code{tags_hi}，\code{potExc_to_ex}，\code{checkOutcome_exit_sound}，\code{ZInvAt}，\code{zInv_safe}，\code{root_zInv}，\code{g5_wide} \\
 偶数高度先手组装（\cref{thm:even-black}） & \code{Compact/*} & \code{T_safe_pos}，\code{T0_safe}，\code{wall_family_safe}，\code{stretch_families}，\code{black_nonloss_five_columns}，\code{five_columns_even_draw} \\

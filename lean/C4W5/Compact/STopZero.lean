@@ -9,7 +9,7 @@ Replaces the 172-shard, 197,869-row + 37,785-witness `STopLongPacked` certificat
 - Block B (`D m (m - 1)`): pure analytic `BlackInvariant` (0 states)
 - Block D0 (`D m 0`): pure analytic `BlackInvariant` (0 states, 0 caps in Phase 1)
 - Block D1 (`D m 1`): pure analytic `BlackInvariant` (0 states, ≤ 1 cap)
-- Block C (`D m j`, `2 ≤ j ≤ m - 2`): unified 2-line sidegame (112 reachable states, pure kernel `decide`)
+- Block C (`D m j`, `2 ≤ j ≤ m - 2`): unified 2-line sidegame (4-line pure parity invariant, zero bitmap)
 
 Drop-in replacement for `STopLongPacked.top_all` in `C4W5/Compact/StretchComplete.lean`.
 -/

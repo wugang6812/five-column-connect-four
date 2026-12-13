@@ -47,7 +47,7 @@ Release **`v1.3.3`** deeply expands **Paper 1 in-place** (both [English, 39 pp.]
 
 | Module | What it proves | Controller nodes | Projected records | Terminal witnesses | Shards |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [`C4W5.Compact.STopZero`](lean/C4W5/Compact/STopZero.lean) | `top_all_ge3` ($\forall m \ge 3$) | analytic (4 blocks) | 112 states | 0 | 0 |
+| [`C4W5.Compact.STopZero`](lean/C4W5/Compact/STopZero.lean) | `top_all_ge3` ($\forall m \ge 3$) | analytic (4 blocks) | 0 (4-line parity) | 0 | 0 |
 | [`C4W5.Compact.SG5Zero`](lean/C4W5/Compact/SG5Zero.lean) | `g5_tight`, `g5_mid` ($\forall b \ge 5$) | 197 / 258 | 112,900 | 0 | 60 |
 | [`C4W5.Compact.SGZZero`](lean/C4W5/Compact/SGZZero.lean) | `g5_wide` ($\forall b \ge 5, m \ge b+3$) | 249 | 144,249 | 0 | 77 |
 | **Total (`SG5Zero` + `SGZZero`)** | **3 unbounded declarations** | **~20 KB Python** | **257,149** | **0** | **137** |

@@ -115,7 +115,7 @@
 \title{\vspace{-10mm}\textbf{Five-Column Connect Four Is a Draw at Every Finite Height}\\[6pt]
 \large Parity claims, long threats, zones, clear-cut stretching, static projections, and a kernel-checked Lean~4 proof}
 \author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
-\date{\normalsize December 7, 2026}
+\date{\normalsize December 13, 2026}
 
 \begin{document}
 \maketitle
@@ -123,7 +123,7 @@
 
 \begin{abstract}
 \noindent
-We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on six reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; a single-cell long-threat lemma, by which a winning threat below the ceiling of an odd-height column simultaneously locks that column against capping and guards every even-height column; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; clear-cut stretching, which collapses arbitrarily tall alternating walls; and gap compression with $D\le 8$ union/intersection static projections, where a geometric stabilization theorem for even gap widths $D\ge 8$ collapses an infinite wall family into a small set of static bitmasks on a fixed $85$-bit visible window (at most $54$ White threat lines and $31$ Black threat lines). The final even-height proof closes the top-of-wall family $\Top(m)$ analytically without sharded tables (\code{STopZero}, reducing the sole middle case to a $112$-state abstract side game checked by pure kernel \code{decide}), and closes the remaining wall-stretch families $G(b)$ ($b\ge 5$) via compact self-contained projection sidegame controllers (\code{SG5Zero} and \code{SGZZero}, replacing the $1{,}484$-shard legacy \code{SG5}/\code{SGZ5R} tables with $137$ kernel-checked projection shards, four real-time analytic exits $B/C/L/D$, and zero explicit terminal witnesses); all shards, analytic modules, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
+We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on six reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; a single-cell long-threat lemma, by which a winning threat below the ceiling of an odd-height column simultaneously locks that column against capping and guards every even-height column; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; clear-cut stretching, which collapses arbitrarily tall alternating walls; and gap compression with $D\le 8$ union/intersection static projections, where a geometric stabilization theorem for even gap widths $D\ge 8$ collapses an infinite wall family into a small set of static bitmasks on a fixed $85$-bit visible window (at most $54$ White threat lines and $31$ Black threat lines). The final even-height proof closes the top-of-wall family $\Top(m)$ analytically without sharded tables or state bitmaps (\code{STopZero}, closing the sole middle case directly by a four-line parity-and-flank invariant \code{SG.inSafe} on the abstract side game), and closes the remaining wall-stretch families $G(b)$ ($b\ge 5$) via compact self-contained projection sidegame controllers (\code{SG5Zero} and \code{SGZZero}, replacing the $1{,}484$-shard legacy \code{SG5}/\code{SGZ5R} tables with $137$ kernel-checked projection shards, four real-time analytic exits $B/C/L/D$, and zero explicit terminal witnesses); all shards, analytic modules, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
 
 \medskip
 \noindent\textbf{Keywords:} gravity Connect Four; draw; parity; pairing strategies; long threats; zone abstraction; clear-cut stretching; static projections; compact certificates; Lean~4.
@@ -1258,7 +1258,7 @@ each already contain two black stones. Define the \emph{critical row} of each op
 \]
 ($2j-2,2j,2j+2$ in Lean's $0$-based rows). Whenever $\B$ owns both $(1,\mathrm{crit}_1)$ and $(3,\mathrm{crit}_3)$, or both $(3,\mathrm{crit}_3)$ and $(5,\mathrm{crit}_5)$, $\B$ wins immediately.
 
-\begin{proposition}[The $112$-state uniform double-diagonal sidegame for $2\le j\le m-2$]
+\begin{proposition}[Four-line parity invariant for the uniform double-diagonal sidegame ($2\le j\le m-2$)]
 \label{prop:stop-blockC}
 For all $m\ge 4$ and $2\le j\le m-2$, map each column $c\in\{1,3,5\}$ to its $10$-state abstraction $\mathrm{absCol}(2m,\mathrm{crit}_c,R(c))\in\{0,\dots,9\}$:
 \begin{center}\small
@@ -1274,8 +1274,23 @@ $4$ & odd height, $\B$ top, past critical cell ($\W$ owns it) & $9$ & full colum
 \bottomrule
 \end{tabular}
 \end{center}
-Together with two boolean flags (whether column~$4$ is full, \code{c4f}, and whether the bottom-row mirror fallback remains available, \code{ref}), there are $10^3\times 4 = 4{,}000$ abstract states. Under a four-line analytic fallback policy --- on a cap, choose the first open column ordered by state class $[\text{\code{E}},\,\text{\code{WT}},\,\text{\code{WO}},\,\text{\code{BO}}]$ and tie-broken by column order $[1,5,3]$ --- there is a closed invariant \code{SG.inSafe} of just $112$ reachable states ($64$ active and $48$ immediate Black-win states satisfying $(\mathrm{gotB}_1\wedge\mathrm{gotB}_3)\vee(\mathrm{gotB}_3\wedge\mathrm{gotB}_5)$), verified in one shot by pure kernel \code{decide}, closing every $D(m,j)$.
-\lean{C4W5.STopZero.SG.allClosed_true, C4W5.STopZero.d_mid_safe}
+Let $\mathrm{live}(s)\iff s\in\{1,2,5\}$ (an unfilled odd-height column still on track for its critical cell) and $\mathrm{level}(s)\iff s\in\{3,6,7,8,9\}$ (a nonempty even-height or full column), and define the outer-flank relation
+\begin{align*}
+  \mathrm{flanks}(a,b,\mathrm{ref}) \;\iff\;&
+  (\mathrm{ref}\wedge a=0\wedge b=0)
+  \;\lor\; \bigl(\mathrm{live}(a)\wedge\mathrm{live}(b)\wedge\neg(a=1\wedge b=1)\bigr)\\
+  &\lor\; (a=9\wedge\mathrm{level}(b))
+  \;\lor\; (\mathrm{level}(a)\wedge b=9).
+\end{align*}
+With the boolean flag \code{ref} tracking whether the bottom-row mirror fallback remains available, under the four-line analytic fallback policy --- on a cap, choose the first open column ordered by state class $[\text{\code{E}},\,\text{\code{WT}},\,\text{\code{WO}},\,\text{\code{BO}}]$ and tie-broken by column order $[1,5,3]$ --- the explicit parity predicate
+\begin{align*}
+  \mathrm{inSafe}(a,c,b,\mathrm{ref}) \;\iff\;&
+  \mathrm{isBWin}(a,c,b)
+  \;\lor\; \bigl(c\in\{2,5\}\wedge\mathrm{flanks}(a,b,\mathrm{ref})\bigr)\\
+  &\lor\; \Bigl(c=9\wedge\bigl[(a=2\wedge(b=0\lor\mathrm{level}(b)))\lor((a=0\lor\mathrm{level}(a))\wedge b=2)\bigr]\Bigr)
+\end{align*}
+(where $\mathrm{isBWin}(a,c,b)\iff (\mathrm{gotB}_a\wedge\mathrm{gotB}_c)\lor(\mathrm{gotB}_c\wedge\mathrm{gotB}_b)$, independent of whether column~$4$ is full) is closed under every abstract transition by direct case reduction --- requiring no state bitmap (superseding the $112$-state bitmap of \code{v1.1.0}--\code{v1.3.3}) --- and closes every $D(m,j)$.
+\lean{C4W5.STopZero.SG.inSafe, C4W5.STopZero.SG.stateClosed_of_lt, C4W5.STopZero.d_mid_safe}
 \end{proposition}
 
 \subsection{Tight and mid wall families via projection sidegames (\texorpdfstring{\code{SG5Zero}}{SG5Zero})}
@@ -1453,7 +1468,7 @@ With \cref{prop:white-even} this gives the draw at every positive even height \l
 \toprule
 \textbf{Module} & \textbf{Kernel-checked endpoint declarations} & \textbf{Projected records} & \textbf{Terminal witnesses} & \textbf{Shards} \\
 \midrule
-\code{STopZero} & \code{top_all_ge3} ($\forall m\ge 3$) & 112 states & 0 & 0 \\
+\code{STopZero} & \code{top_all_ge3} ($\forall m\ge 3$) & 0 (4-line parity) & 0 & 0 \\
 \code{SG5Zero} & \code{g5_tight}, \code{g5_mid} ($\forall b\ge 5$) & 112{,}900 & 0 & 60 \\
 \code{SGZZero} & \code{g5_wide} ($\forall b\ge 5,\, m\ge b+3$) & 144{,}249 & 0 & 77 \\
 \midrule
@@ -1818,7 +1833,7 @@ Checkers and keys (\cref{app:kernel}) & \code{Odd/FastKey}, \code{Odd/ClaimBitsG
 Projection-sidegame kernel checkers (\cref{app:kernel-v12}) & \code{Compact/SG5Zero/Check}, \code{Compact/SGZZero/Check} & \code{KeyBank}, \code{Contains}, \code{memAt}, \code{memAt_sound}, \code{decodeKey}, \code{decodeKey_recKey}, \code{checkOutcome}, \code{checkCol}, \code{checkKey}, \code{checkBlock_sound} \\
 First player, odd heights (\cref{thm:odd-black}) & \code{Odd/OddBlackController}, \code{Odd/OddBlackExplicit} & \code{oddBlackCap4Line}, \code{oddBlackRealReply}, \code{oddBlackZoneCapReply}, \code{odd_black_nonloss} \\
 Second player, odd heights (\cref{thm:odd-white}) & \code{Odd/OddWhite} & \code{empty_white_safe_of}, \code{b2w3_white_safe_of}, \code{odd_white_nonloss} \\
-\code{STopZero} zero-shard wall-top proof (\cref{sec:stopzero}) & \code{Compact/STopZero/*} & \code{GrabInv}, \code{grabInv_safe}, \code{top_of_Dj}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{absCol}, \code{SG.inSafe}, \code{SG.allClosed_true}, \code{d_mid_safe}, \code{top_all_ge3} \\
+\code{STopZero} zero-shard wall-top proof (\cref{sec:stopzero}) & \code{Compact/STopZero/*} & \code{GrabInv}, \code{grabInv_safe}, \code{top_of_Dj}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{absCol}, \code{SG.live}, \code{SG.level}, \code{SG.flanks}, \code{SG.inSafe}, \code{SG.stateClosed_of_lt}, \code{d_mid_safe}, \code{top_all_ge3} \\
 \code{SG5Zero} projection sidegame (\cref{sec:sg5zero}) & \code{Compact/SG5Zero/*} & \code{BoardGeom}, \code{realRow}, \code{potExc_to_ex}, \code{bad_sound}, \code{stop_B/C/L/D_sound}, \code{movingDiag_col_sound}, \code{checkOutcome_exit_sound}, \code{PInvAt}, \code{pInv_safe}, \code{root_pInv}, \code{g5_tight}, \code{g5_mid} \\
 \code{SGZZero} direct wide-gap projection (\cref{sec:sgzzero}) & \code{Compact/SGZZero/*} & \code{BoardGeom}, \code{tags_hi}, \code{potExc_to_ex}, \code{checkOutcome_exit_sound}, \code{ZInvAt}, \code{zInv_safe}, \code{root_zInv}, \code{g5_wide} \\
 Even-height assembly (\cref{thm:even-black}) & \code{Compact/*} & \code{T_safe_pos}, \code{T0_safe}, \code{wall_family_safe}, \code{stretch_families}, \code{black_nonloss_five_columns}, \code{five_columns_even_draw} \\
