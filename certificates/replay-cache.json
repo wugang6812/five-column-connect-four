@@ -1,5 +1,5 @@
 {
- "release": "v1.3.3",
+ "release": "v1.3.4",
  "binds": {
   "certificates/modules.json": "9337de95f0043747a0c9fc3798551015717732c821187515bedcbd75cb2d96ce",
   "certificates/imports.json": "a8727d94ae0c9dff2645750b84f71bfe8ade5d9c13786d072d5c6bba8e146d0f",
