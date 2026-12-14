@@ -19,6 +19,10 @@ ENDPOINTS = (
     "C4W5.five_columns_even_draw",
     "C4W5.five_columns_draw",
     "C4W5.five_columns_neither_player_wins",
+    "C4W5.OddCompact.five_all_odd_draw",
+    "C4W5Gen.five_columns_odd_draw",
+    "C4W5Gen.odd_black_nonloss",
+    "C4W5Gen.odd_white_nonloss",
     "Grand.Quick.black_nonloss_five_columns",
     "Grand.Quick.safe_edge_iff",
     "Grand.Quick.draw_edge_iff",
@@ -123,7 +127,12 @@ def build(args, files):
         replay_cache(args.assets, obj)
         cached = {n[:-6].replace("/", ".") for n in manifest("objects.json")}
         fresh_theory = (
-            "C4W5.Even", "C4W5.FiveColumnsUnified", "C4W5.Compact.Contracts",
+            "C4W5.Even", "C4W5.FiveColumnsUnified", "C4W5.Odd.Main",
+            "C4W5.OddCompact.Helpers", "C4W5.OddCompact.BlindRoof",
+            "C4W5.OddCompact.PackedBlind", "C4W5.OddCompact.Small",
+            "C4W5.OddCompact.TinyFive", "C4W5.OddCompact.OddCompactInterface",
+            "C4W5.OddCompact.C4W5OddCompact",
+            "C4W5.Compact.Contracts",
             "C4W5.Compact.StretchRoutes", "C4W5.Compact.StretchComplete",
             "C4W5.Edge.All", "C4W5.Edge.UnifiedKernel", "C4W5.Edge.LongZone",
             "C4W5.Edge.ExitKernel", "C4W5.Edge.OpeningKernel", "C4W5.Edge.LossKernel",

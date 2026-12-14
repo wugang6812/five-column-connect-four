@@ -1,19 +1,18 @@
-import C4W5.Odd.OddBlackExplicit
-import C4W5.Odd.OddWhite
+import C4W5.OddCompact.C4W5OddCompact
 
 /-!
 # Five-Column Odd-Height Connect Four Is a Draw (`C4W5.Odd.Main`)
 
-Colab input filename: `OddMain.lean`; install as `C4W5/Odd/Main.lean`.
+Exports the backward-compatible `C4W5Gen` odd-height API backed by the decoupled
+bit-packed `C4W5.OddCompact` proof (`C4W5.OddCompact.five_all_odd_draw`):
+- `odd_black_nonloss`
+- `odd_white_nonloss`
+- `five_columns_odd_draw`
+- `five_columns_odd_neither_player_wins`
+- `five_columns_zero_draw`
+- `five_columns_draw_of_even`
 
-Combines:
-- `odd_black_nonloss` (direct Claim entries, a finite H=5 strategy tree, and
-  explicit-controller reachable sets with Claim/Zone exits)
-- `odd_white_nonloss` (direct Claim entries, finite and Zone certificates, and reflection)
-
-to establish `five_columns_odd_draw : ∀ {h : Nat}, 1 ≤ h → h % 2 = 1 → IsDraw h (emptyBoard 5)`
-and the conditional assembly lemma `five_columns_draw_of_even`. It assumes the positive-even
-result as a premise: this odd-only module neither imports nor builds the even certificate tree.
+This odd-only assembly neither imports nor builds the even-height certificate tree.
 -/
 
 namespace C4W5Gen
@@ -32,6 +31,24 @@ private theorem noFour_zero (b : Board 5) (p : Player) : ¬ HasFour 0 b p := by
   · exact noDir x y 1 0 h
   · exact noDir x y 1 1 h
   · exact noDir x y 1 (-1) h
+
+/-- **Odd-Height First-Player Non-Loss Theorem**:
+    On five columns and every positive odd height `h`, Black does not lose from the empty board. -/
+theorem odd_black_nonloss {h : Nat} (h1 : 1 ≤ h) (ho : h % 2 = 1) :
+    CanAvoidLoss h .black (emptyBoard 5) := by
+  have _ := h1
+  have heq : 2 * (h / 2) + 1 = h := by omega
+  rw [← heq]
+  exact (C4W5.OddCompact.five_all_odd_draw (h / 2)).1
+
+/-- **Odd-Height Second-Player Non-Loss Theorem**:
+    On five columns and every positive odd height `h`, White does not lose from the empty board. -/
+theorem odd_white_nonloss {h : Nat} (h1 : 1 ≤ h) (ho : h % 2 = 1) :
+    CanAvoidLoss h .white (emptyBoard 5) := by
+  have _ := h1
+  have heq : 2 * (h / 2) + 1 = h := by omega
+  rw [← heq]
+  exact (C4W5.OddCompact.five_all_odd_draw (h / 2)).2
 
 /-- **Main Odd-Height Theorem**:
     On five columns, Gravity Connect Four `5 × h` is a game-theoretic draw from the empty board
@@ -68,12 +85,5 @@ theorem five_columns_draw_of_even
   · by_cases he : h % 2 = 0
     · exact heven (h := h) (by omega) he
     · exact five_columns_odd_draw (by omega) (by omega)
-
-#print axioms odd_black_nonloss
-#print axioms odd_white_nonloss
-#print axioms five_columns_odd_draw
-#print axioms five_columns_odd_neither_player_wins
-#print axioms five_columns_zero_draw
-#print axioms five_columns_draw_of_even
 
 end C4W5Gen

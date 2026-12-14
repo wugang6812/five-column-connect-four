@@ -2618,416 +2618,8 @@
  "C4W5.Odd.FastKey": [
   "C4W5.Cert.Tree"
  ],
- "C4W5.Odd.Gen.B5_B2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.B5_B2.K0": [
-  "C4W5.Odd.Gen.B5_B2.Top"
- ],
- "C4W5.Odd.Gen.B5_B2.Main": [
-  "C4W5.Odd.Gen.B5_B2.K0"
- ],
- "C4W5.Odd.Gen.B5_B2.Top": [
-  "C4W5.Odd.Gen.B5_B2.D0"
- ],
- "C4W5.Odd.Gen.B7_B2_Explicit.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.B7_B2_Explicit.K0": [
-  "C4W5.Odd.Gen.B7_B2_Explicit.Top"
- ],
- "C4W5.Odd.Gen.B7_B2_Explicit.Main": [
-  "C4W5.Odd.Gen.B7_B2_Explicit.K0"
- ],
- "C4W5.Odd.Gen.B7_B2_Explicit.Top": [
-  "C4W5.Odd.Gen.B7_B2_Explicit.D0"
- ],
- "C4W5.Odd.Gen.BZ7_B2_Explicit.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.BZ7_B2_Explicit.K0": [
-  "C4W5.Odd.Gen.BZ7_B2_Explicit.Top"
- ],
- "C4W5.Odd.Gen.BZ7_B2_Explicit.Main": [
-  "C4W5.Odd.Gen.BZ7_B2_Explicit.K0"
- ],
- "C4W5.Odd.Gen.BZ7_B2_Explicit.Top": [
-  "C4W5.Odd.Gen.BZ7_B2_Explicit.D0"
- ],
- "C4W5.Odd.Gen.W5_B1W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W5_B1W2.K0": [
-  "C4W5.Odd.Gen.W5_B1W2.Top"
- ],
- "C4W5.Odd.Gen.W5_B1W2.Main": [
-  "C4W5.Odd.Gen.W5_B1W2.K0"
- ],
- "C4W5.Odd.Gen.W5_B1W2.Top": [
-  "C4W5.Odd.Gen.W5_B1W2.D0"
- ],
- "C4W5.Odd.Gen.W5_B2W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W5_B2W2.K0": [
-  "C4W5.Odd.Gen.W5_B2W2.Top"
- ],
- "C4W5.Odd.Gen.W5_B2W2.Main": [
-  "C4W5.Odd.Gen.W5_B2W2.K0"
- ],
- "C4W5.Odd.Gen.W5_B2W2.Top": [
-  "C4W5.Odd.Gen.W5_B2W2.D0"
- ],
- "C4W5.Odd.Gen.W5_B3W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W5_B3W2.K0": [
-  "C4W5.Odd.Gen.W5_B3W2.Top"
- ],
- "C4W5.Odd.Gen.W5_B3W2.Main": [
-  "C4W5.Odd.Gen.W5_B3W2.K0"
- ],
- "C4W5.Odd.Gen.W5_B3W2.Top": [
-  "C4W5.Odd.Gen.W5_B3W2.D0"
- ],
- "C4W5.Odd.Gen.W7_B1W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W7_B1W2.K0": [
-  "C4W5.Odd.Gen.W7_B1W2.Top"
- ],
- "C4W5.Odd.Gen.W7_B1W2.Main": [
-  "C4W5.Odd.Gen.W7_B1W2.K0"
- ],
- "C4W5.Odd.Gen.W7_B1W2.Top": [
-  "C4W5.Odd.Gen.W7_B1W2.D0"
- ],
- "C4W5.Odd.Gen.W7_B2W3.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W7_B2W3.K0": [
-  "C4W5.Odd.Gen.W7_B2W3.Top"
- ],
- "C4W5.Odd.Gen.W7_B2W3.K1": [
-  "C4W5.Odd.Gen.W7_B2W3.Top"
- ],
- "C4W5.Odd.Gen.W7_B2W3.K2": [
-  "C4W5.Odd.Gen.W7_B2W3.Top"
- ],
- "C4W5.Odd.Gen.W7_B2W3.K3": [
-  "C4W5.Odd.Gen.W7_B2W3.Top"
- ],
- "C4W5.Odd.Gen.W7_B2W3.Main": [
-  "C4W5.Odd.Gen.W7_B2W3.K0",
-  "C4W5.Odd.Gen.W7_B2W3.K1",
-  "C4W5.Odd.Gen.W7_B2W3.K2",
-  "C4W5.Odd.Gen.W7_B2W3.K3"
- ],
- "C4W5.Odd.Gen.W7_B2W3.Top": [
-  "C4W5.Odd.Gen.W7_B2W3.D0"
- ],
- "C4W5.Odd.Gen.W7_B3W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W7_B3W2.K0": [
-  "C4W5.Odd.Gen.W7_B3W2.Top"
- ],
- "C4W5.Odd.Gen.W7_B3W2.Main": [
-  "C4W5.Odd.Gen.W7_B3W2.K0"
- ],
- "C4W5.Odd.Gen.W7_B3W2.Top": [
-  "C4W5.Odd.Gen.W7_B3W2.D0"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.D1": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K0": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K1": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K2": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K3": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K4": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K5": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K6": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.K7": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.Main": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K0",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K1",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K2",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K3",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K4",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K5",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K6",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.K7"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B3W3.Top": [
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.D0",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.D1"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.K0": [
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.K1": [
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.K2": [
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.K3": [
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.Main": [
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.K0",
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.K1",
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.K2",
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.K3"
- ],
- "C4W5.Odd.Gen.W9_B2W3_B4W2.Top": [
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.D0"
- ],
- "C4W5.Odd.Gen.WZ7_B1W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ7_B1W2.K0": [
-  "C4W5.Odd.Gen.WZ7_B1W2.Top"
- ],
- "C4W5.Odd.Gen.WZ7_B1W2.Main": [
-  "C4W5.Odd.Gen.WZ7_B1W2.K0"
- ],
- "C4W5.Odd.Gen.WZ7_B1W2.Top": [
-  "C4W5.Odd.Gen.WZ7_B1W2.D0"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B1W3.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B1W3.K0": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B1W3.Top"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B1W3.Main": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B1W3.K0"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B1W3.Top": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B1W3.D0"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B2W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B2W2.K0": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B2W2.Top"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B2W2.Main": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B2W2.K0"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B2W2.Top": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B2W2.D0"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B5W3.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B5W3.K0": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B5W3.Top"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B5W3.Main": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B5W3.K0"
- ],
- "C4W5.Odd.Gen.WZ7_B2W3_B5W3.Top": [
-  "C4W5.Odd.Gen.WZ7_B2W3_B5W3.D0"
- ],
- "C4W5.Odd.Gen.WZ7_B3W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ7_B3W2.K0": [
-  "C4W5.Odd.Gen.WZ7_B3W2.Top"
- ],
- "C4W5.Odd.Gen.WZ7_B3W2.Main": [
-  "C4W5.Odd.Gen.WZ7_B3W2.K0"
- ],
- "C4W5.Odd.Gen.WZ7_B3W2.Top": [
-  "C4W5.Odd.Gen.WZ7_B3W2.D0"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D1": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D2": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D3": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K0": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K1": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K10": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K11": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K12": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K13": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K14": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K15": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K2": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K3": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K4": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K5": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K6": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K7": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K8": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K9": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.M0": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K0",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K1",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K2",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K3",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K4",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K5",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K6",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K7"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.M1": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K8",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K9",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K10",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K11",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K12",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K13",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K14",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.K15"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Main": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.M0",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.M1"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Top": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D0",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D1",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D2",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.D3"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.D0": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.D1": [
-  "C4W5.Odd.OddBlackController"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K0": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K1": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K2": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K3": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K4": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K5": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K6": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K7": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Main": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K0",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K1",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K2",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K3",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K4",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K5",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K6",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.K7"
- ],
- "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Top": [
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.D0",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.D1"
- ],
  "C4W5.Odd.Main": [
-  "C4W5.Odd.OddBlackExplicit",
-  "C4W5.Odd.OddWhite"
- ],
- "C4W5.Odd.OddBlackController": [
-  "C4W5.Odd.ZoneFastGen"
- ],
- "C4W5.Odd.OddBlackExplicit": [
-  "C4W5.Odd.Gen.B5_B2.Main",
-  "C4W5.Odd.Gen.B7_B2_Explicit.Main",
-  "C4W5.Odd.Gen.BZ7_B2_Explicit.Main"
- ],
- "C4W5.Odd.OddWhite": [
-  "C4W5.Odd.Gen.W5_B1W2.Main",
-  "C4W5.Odd.Gen.W5_B2W2.Main",
-  "C4W5.Odd.Gen.W5_B3W2.Main",
-  "C4W5.Odd.Gen.W7_B1W2.Main",
-  "C4W5.Odd.Gen.W7_B2W3.Main",
-  "C4W5.Odd.Gen.W7_B3W2.Main",
-  "C4W5.Odd.Gen.W9_B2W3_B4W2.Main",
-  "C4W5.Odd.Gen.W9_B2W3_B3W3.Main",
-  "C4W5.Odd.Gen.WZ7_B3W2.Main",
-  "C4W5.Odd.Gen.WZ7_B1W2.Main",
-  "C4W5.Odd.Gen.WZ7_B2W3_B1W3.Main",
-  "C4W5.Odd.Gen.WZ7_B2W3_B2W2.Main",
-  "C4W5.Odd.Gen.WZ7_B2W3_B5W3.Main",
-  "C4W5.Odd.Gen.WZ9_B2W3_B4W2.Main",
-  "C4W5.Odd.Gen.WZ9_B2W3_B3W3.Main"
+  "C4W5.OddCompact.C4W5OddCompact"
  ],
  "C4W5.Odd.RealGen": [
   "C4W5.Base.Mirror",
@@ -3036,6 +2628,157 @@
  ],
  "C4W5.Odd.ZoneFastGen": [
   "C4W5.Odd.RealGen"
+ ],
+ "C4W5.OddCompact.BlindRoof": [
+  "C4W5.OddCompact.Helpers"
+ ],
+ "C4W5.OddCompact.C4W5OddCompact": [
+  "C4W5.OddCompact.OddCompactInterface",
+  "C4W5.OddCompact.Cert.PackedBlackB1",
+  "C4W5.OddCompact.Cert.PackedWhiteB2",
+  "C4W5.OddCompact.Cert.PackedWhiteB0",
+  "C4W5.OddCompact.Cert.PackedBind1202",
+  "C4W5.OddCompact.Cert.PackedBind1211",
+  "C4W5.OddCompact.Cert.PackedBind1242",
+  "C4W5.OddCompact.Cert.PackedBindSide",
+  "C4W5.OddCompact.Cert.PackedBind123133"
+ ],
+ "C4W5.OddCompact.Cert.HighClaim": [
+  "C4W5.OddCompact.Helpers"
+ ],
+ "C4W5.OddCompact.Cert.Left0": [
+  "C4W5.OddCompact.Helpers"
+ ],
+ "C4W5.OddCompact.Cert.Left1": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left2": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left3": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left4": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left5": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left6": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left7": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left8": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.Left9": [
+  "C4W5.OddCompact.Cert.Left0"
+ ],
+ "C4W5.OddCompact.Cert.NineCenter": [
+  "C4W5.OddCompact.Cert.HighClaim"
+ ],
+ "C4W5.OddCompact.Cert.PackedBind1202": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedBind1211": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedBind123133": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedBind1242": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedBindSide": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedBlackB1": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedWhiteB0": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.PackedWhiteB2": [
+  "C4W5.OddCompact.PackedBlind"
+ ],
+ "C4W5.OddCompact.Cert.Right0": [
+  "C4W5.OddCompact.Helpers"
+ ],
+ "C4W5.OddCompact.Cert.Right1": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right2": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right3": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right4": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right5": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right6": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right7": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right8": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.Right9": [
+  "C4W5.OddCompact.Cert.Right0"
+ ],
+ "C4W5.OddCompact.Cert.SevenAtFive": [
+  "C4W5.OddCompact.Helpers"
+ ],
+ "C4W5.OddCompact.Cert.WingSides": [
+  "C4W5.OddCompact.Cert.Left0",
+  "C4W5.OddCompact.Cert.Left1",
+  "C4W5.OddCompact.Cert.Left2",
+  "C4W5.OddCompact.Cert.Left3",
+  "C4W5.OddCompact.Cert.Left4",
+  "C4W5.OddCompact.Cert.Left5",
+  "C4W5.OddCompact.Cert.Left6",
+  "C4W5.OddCompact.Cert.Left7",
+  "C4W5.OddCompact.Cert.Left8",
+  "C4W5.OddCompact.Cert.Left9",
+  "C4W5.OddCompact.Cert.Right0",
+  "C4W5.OddCompact.Cert.Right1",
+  "C4W5.OddCompact.Cert.Right2",
+  "C4W5.OddCompact.Cert.Right3",
+  "C4W5.OddCompact.Cert.Right4",
+  "C4W5.OddCompact.Cert.Right5",
+  "C4W5.OddCompact.Cert.Right6",
+  "C4W5.OddCompact.Cert.Right7",
+  "C4W5.OddCompact.Cert.Right8",
+  "C4W5.OddCompact.Cert.Right9"
+ ],
+ "C4W5.OddCompact.Helpers": [
+  "C4W5.Base.Steps",
+  "C4W5.Base.Mirror",
+  "C4W5.Odd.ZoneFastGen"
+ ],
+ "C4W5.OddCompact.OddCompactInterface": [
+  "C4W5.OddCompact.BlindRoof",
+  "C4W5.OddCompact.Small",
+  "C4W5.OddCompact.TinyFive",
+  "C4W5.OddCompact.Cert.SevenAtFive",
+  "C4W5.OddCompact.Cert.NineCenter",
+  "C4W5.OddCompact.Cert.WingSides"
+ ],
+ "C4W5.OddCompact.PackedBlind": [
+  "C4W5.OddCompact.BlindRoof"
+ ],
+ "C4W5.OddCompact.Small": [
+  "C4W5.OddCompact.Helpers"
+ ],
+ "C4W5.OddCompact.TinyFive": [
+  "C4W5.OddCompact.Helpers"
  ],
  "C4W5.Theory.Claim": [
   "C4W5.Theory.Zone"

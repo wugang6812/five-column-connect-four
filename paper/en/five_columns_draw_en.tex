@@ -113,9 +113,9 @@
 
 % ===== sec0_front.tex =====
 \title{\vspace{-10mm}\textbf{Five-Column Connect Four Is a Draw at Every Finite Height}\\[6pt]
-\large Parity claims, long threats, zones, clear-cut stretching, zero-table wall closures, and a kernel-checked Lean~4 proof}
+\large Parity claims, long threats, blind roofs, zones, clear-cut stretching, zero-table wall closures, and a kernel-checked Lean~4 proof}
 \author{\normalsize GPT \ \& \ Claude \ \& \ Gemini}
-\date{\normalsize December 13, 2026}
+\date{\normalsize December 14, 2026}
 
 \begin{document}
 \maketitle
@@ -123,10 +123,10 @@
 
 \begin{abstract}
 \noindent
-We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on six reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; a single-cell long-threat lemma, by which a winning threat below the ceiling of an odd-height column simultaneously locks that column against capping and guards every even-height column; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; clear-cut stretching, which collapses arbitrarily tall alternating walls; and gap compression with $D\le 8$ union/intersection static projections, where a geometric stabilization theorem for even gap widths $D\ge 8$ collapses an infinite wall family into a small set of static bitmasks on a fixed $85$-bit visible window (at most $54$ White threat lines and $31$ Black threat lines). The final \code{v1.4.0} even-height proof closes \emph{both} unbounded upper wall families purely analytically with zero sharded tables and zero state bitmaps: \code{STopZero} closes the top-of-wall family $\Top(m)$ ($\forall m\ge 3$, closing its sole middle case directly by a four-line parity-and-flank invariant \code{SG.inSafe} on the abstract side game), and \code{LongWallZero} (\code{Phase5.PreUCap.from_G}, $100$ pure analytic Lean modules) closes the entire long-wall family $G(b)$ for every $b\ge 5$ and every even height $H\ge 2b+2$ uniformly via a mobile-$\W_5$ early-swap shield, pre-cap defensive cone, and triangle track lift --- retiring even the $137$-shard static-projection sidegames \code{SG5Zero} and \code{SGZZero} of \code{v1.2.0}--\code{v1.3.4} (whose reusable $D\le 8$ union/intersection static-projection framework is retained in \cref{sec:static-proj,sec:sg5zero,sec:sgzzero} as a general compression tool for wider boards). All analytic modules, remaining finite/zone/\code{SG3} certificates, main declarations and endpoints are accepted by the Lean kernel. The unified finite-height theorem is also kernel-checked, and its declarations depend only on Lean's three standard axioms.
+We prove that gravity Connect Four on an empty board with five columns is a draw at every finite height $h\ge 0$: each player has a strategy that never loses, so neither player can force a win. We also give an explicit, Lean-formalized non-losing strategy on the five-column strip with a floor and no ceiling; the draw result for width-limited infinite-height boards is known from earlier work. On the ceiling-free strip, and for the second player at every even finite height, the strategies are short explicit arguments based on covering the opponent's column and pairing two columns. The remaining finite-height cases --- the first player at even heights and both players at odd heights --- rest on reusable reductions: a shift-down lemma that confines every possible four of the attacker to lines through unsupported stones; parity claims, by which the defender reserves alternate cells of selected columns; a single-cell long-threat lemma, by which a winning threat below the ceiling of an odd-height column simultaneously locks that column against capping and guards every even-height column; zones, which make a strategy on the bottom $K$ rows valid for every height of the same parity; a colour-polymorphic $D=4,\,L=5$ blind roof invariant, which compresses every odd height $H\ge 5$ uniformly for both defenders onto a $5\times 5$ virtual board; clear-cut stretching, which collapses arbitrarily tall alternating walls; and gap compression with $D\le 8$ union/intersection static projections, where a geometric stabilization theorem for even gap widths $D\ge 8$ collapses an infinite wall family into static bitmasks on a fixed $85$-bit visible window. In the even-height proof (\code{v1.4.0}), \emph{both} unbounded upper wall families close purely analytically with zero sharded tables and zero state bitmaps: \code{STopZero} closes $\Top(m)$ ($\forall m\ge 3$) via the four-line parity invariant \code{SG.inSafe}, and \code{LongWallZero} (\code{Phase5.PreUCap.from_G}, $100$ pure analytic modules) closes $G(b)$ for every $b\ge 5$ and every even $H\ge 2b+2$ uniformly --- retiring the $137$-shard projection sidegames \code{SG5Zero} and \code{SGZZero} of \code{v1.2.0}--\code{v1.3.4} (retained here as a reusable methodology). In the odd-height proof (\code{v1.5.0}), \code{C4W5.OddCompact} replaces all $142{,}219$ legacy sharded positions ($122$ modules, $1.22$\,MiB source archive, $37.79$\,MiB of retired cached \code{.olean} objects) with $44$ odd modules ($62{,}828$ stored entries, $548.7$\,KiB source archive, $2.47$\,MiB of cached certificate \code{.olean}s): a single blind-roof soundness theorem discharges $10$ roots via a $128$-bit \code{Nat}-packed \code{BlkTree} DAG kernel compressing the $8$ core DAG \code{.olean}s by $179.8\times$ ($159.7$\,MiB $\to 0.89$\,MiB), paired with zero-table analytic mirror-pairing for $\B$ at $H\in\{1,3\}$, a freshly synthesized $71$-row $H=5$ tree (\code{TinyFive}, retiring all legacy $H=5$ seeds), a $1{,}666$-row $H=7$ tree (\code{SevenAtFive}), and $37{,}132$ bit-packed BST rows for $H\ge 9$. All analytic modules, certificates, main declarations and $50$ audited endpoints are accepted by the Lean kernel and depend only on Lean's three standard axioms.
 
 \medskip
-\noindent\textbf{Keywords:} gravity Connect Four; draw; parity; pairing strategies; long threats; zone abstraction; clear-cut stretching; static projections; zero-table analytic wall closure; Lean~4.
+\noindent\textbf{Keywords:} gravity Connect Four; draw; parity; pairing strategies; long threats; blind roof invariant; bit-packed DAG certificates; zone abstraction; clear-cut stretching; static projections; zero-table analytic wall closure; Lean~4.
 \end{abstract}
 
 \setcounter{tocdepth}{2}
@@ -196,7 +196,7 @@ This dichotomy explains why the six subproblems in \cref{tab:overview} differ so
 \caption{The six subproblems and how each is solved. Certificate sizes count stored positions; ``analytic'' means a short proof without computer search.}
 \label{tab:overview}
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}l c l Y l@{}}
+\begin{tabularx}{\linewidth}{@{}l c L{2.0cm} Y L{4.2cm}@{}}
 \toprule
 \textbf{Board, defender} & $\eps$ & \textbf{Opening} & \textbf{Method} & \textbf{Certificates} \\
 \midrule
@@ -204,9 +204,9 @@ $5\times\infty$, $\B$ & -- & centre & cover forever (\cref{prop:inf-black}) & an
 $5\times\infty$, $\W$ & -- & reactive & cover, and pair columns $3,4$ (\cref{prop:white-even}) & analytic \\
 \midrule
 $5\times 2m$, $\W$ & 0 & reactive & the same pairing plus one post-cap phase (\cref{prop:white-even}) & analytic \\
-$5\times(2m{+}1)$, $\B$ & 0 & column 2 & claims; a fixed controller for replies to filling moves; zones with $K=7$ (\cref{sec:odd-black}) & 3{,}365 positions \\
+$5\times(2m{+}1)$, $\B$ & 0 & col.\ 3 ($H\le 3$); col.\ 2 ($H\ge 5$) & analytic mirror-pairing ($H\le 3$); single $D=4,\,L=5$ blind roof DAG ($\forall H\ge 5$) (\cref{sec:odd-black}) & 1 blind DAG (4{,}952 nodes) \\
 \midrule
-$5\times(2m{+}1)$, $\W$ & 1 & reactive & mirror symmetry, fixed replies, claims, zones with $K\in\{7,9\}$ (\cref{sec:odd-white}) & 138{,}854 positions \\
+$5\times(2m{+}1)$, $\W$ & 1 & reactive & blocker tree ($H\le 3$); $9$ blind roof DAGs ($\forall H\ge 5$); \code{TinyFive} ($H=5$), \code{SevenAtFive} ($H=7$), zones $K\in\{7,9\}$ (\cref{sec:odd-white}) & 9 blind DAGs (19{,}007 nodes) + 38{,}869 BST rows \\
 $5\times 2m$, $\B$ & 1 & centre & spine $333(22)^b$; claims, zones, stretching, zero-table analytic wall closures (\cref{sec:even-black}) & \code{SG3} + \code{STopZero} (0 shards) + \code{LongWallZero} (0 shards, analytic) \\
 \bottomrule
 \end{tabularx}
@@ -223,7 +223,7 @@ The first three rows have short proofs (\cref{sec:easy}). The other three use si
   \item \textbf{Gap compression and $D\le 8$ union/intersection static projections.} For an alternating wall with an even-width gap $D$ growing linearly with the wall height, whenever the attacker's exceptional cells are anchored at the two ends of the gap, taking the union over-approximation for White's dangerous lines and the intersection under-approximation for Black's static threat lines requires scanning only the five finite values $D\in\{0,2,4,6,8\}$: a geometric stability theorem for $D\ge 8$ closes all even $D\ge 0$ at once. Together with gap parity/channel flags $(q,d)$, real-time exits $B/C/L/D$, and high-zone parity tags, this collapses the unbounded wall family $b\ge 5$ into compact projection sidegames on a fixed $85$-bit window (\code{SG5Zero} and \code{SGZZero}, used in \code{v1.2.0}--\code{v1.3.4} before being superseded in \code{v1.4.0} by the zero-table analytic closure \code{LongWallZero}, and documented here as a reusable tool for wider boards).
 \end{enumerate}
 
-Zones remove the dependence on the height of the ceiling; clear-cut stretching and gap-compressed static projections remove the dependence on the height of a wall that the attacker builds below the ceiling; and single-cell long threats trigger analytic exits much earlier in the endgame. Together, all six turn each infinite family of positions into finitely many abstract positions, which a certificate lists and the Lean kernel checks.
+Zones remove the dependence on the height of the ceiling; clear-cut stretching and gap-compressed static projections remove the dependence on the height of a wall that the attacker builds below the ceiling; and single-cell long threats trigger analytic exits much earlier in the endgame. For odd heights, \cref{sec:blind-roof} adds a seventh reusable reduction --- a colour-polymorphic $D=4,\,L=5$ blind roof invariant --- that pushes the explicit cutoff down to four rows and applies uniformly to both defenders across every odd height $H\ge 5$ (including $H=5$). Together, these reductions turn each infinite family of positions into finitely many abstract positions, which a certificate lists and the Lean kernel checks.
 
 \subsection{What is machine-checked}
 
@@ -238,7 +238,7 @@ Columns are numbered $1$ to $5$ from left to right and rows from $1$ at the floo
 
 \subsection{Organization}
 
-\Cref{sec:rules} gives the rules and the formal statements. \Cref{sec:easy} proves the three analytic cases. \Cref{sec:tools} develops the six reusable reductions. \Cref{sec:odd} treats odd heights and \cref{sec:even-black} the first player at even heights (including the active zero-table analytic proofs \code{STopZero} and \code{LongWallZero}, together with the superseded \code{v1.2.0}--\code{v1.3.4} projection-sidegame benchmark \code{SG5Zero} and \code{SGZZero}). \Cref{sec:formal} describes the formalization, and \cref{sec:open} lists open problems. The appendices explain both the active BST checkers and the reusable \code{v1.2.0}--\code{v1.3.4} projection-sidegame kernel checker design, describe the claim-leaf compression used in the compact proof, independently recompute the game values quoted in the text, and index the Lean declarations.
+\Cref{sec:rules} gives the rules and the formal statements. \Cref{sec:easy} proves the three analytic cases. \Cref{sec:tools} develops the six general reductions. \Cref{sec:odd} treats odd heights, introducing the colour-polymorphic $D=4,\,L=5$ blind roof invariant, the $128$-bit \code{Nat}-packed \code{BlkTree} DAG kernel, and the \code{v1.5.0} \code{C4W5.OddCompact} proof. \Cref{sec:even-black} treats the first player at even heights (including the active zero-table analytic proofs \code{STopZero} and \code{LongWallZero}, together with the superseded \code{v1.2.0}--\code{v1.3.4} projection-sidegame benchmark \code{SG5Zero} and \code{SGZZero}). \Cref{sec:formal} describes the formalization, and \cref{sec:open} lists open problems. The appendices explain all three kernel-checker architectures (BSTs, \code{v1.5.0} \code{PackedBlind} \code{BlkTree} DAGs, and the reusable \code{v1.2.0}--\code{v1.3.4} \code{KeyBank} projection checkers), describe the claim-leaf compression used in the compact proof, independently recompute the game values quoted in the text, and index the Lean declarations.
 
 % ===== sec2_rules.tex =====
 \section{Rules and the formal statement}
@@ -524,7 +524,7 @@ An odd value of $\eps$ does not mean that exactly one column has odd remainder: 
 
 \begin{example}
 \label{ex:claim-h3}
-Let $\B$ open in column $2$ on the $5\times 3$ board. With $\W$ to move, $\eps=(3+1)\bmod 2=0$. Column $2$ has remainder $2$ and the other columns have remainder $3$, so $Q=\{2\}$ and the claimed cell is row $3$ of column $2$. There are no white stones, and the potential exceptional cells are the bottom cells of columns $1$, $3$, $4$ and $5$. A horizontal line through row $1$ contains the black stone in column $2$, and a diagonal line needs four rows and leaves the board. So all relevant lines are dead and $\B$ does not lose. The same argument works on the $5\times 1$ board. These are the cases $H=1,3$ of \cref{sec:odd-black}; Lean checks the hypotheses of \cref{thm:claims} by evaluation \leanref{safeP_of_claimEven_run}.
+Let $\B$ open in column $2$ on the $5\times 3$ board. With $\W$ to move, $\eps=(3+1)\bmod 2=0$. Column $2$ has remainder $2$ and the other columns have remainder $3$, so $Q=\{2\}$ and the claimed cell is row $3$ of column $2$. There are no white stones, and the potential exceptional cells are the bottom cells of columns $1$, $3$, $4$ and $5$. A horizontal line through row $1$ contains the black stone in column $2$, and a diagonal line needs four rows and leaves the board. So all relevant lines are dead and $\B$ does not lose. The same argument works on the $5\times 1$ board. This was the $H=1,3$ proof used in \code{v1.0.0}--\code{v1.4.0} \leanref{safeP_of_claimEven_run}; in \code{v1.5.0}, \code{C4W5.OddCompact.small_black} replaces it by a purely analytic mirror-pairing strategy after opening in column~$3$ (\cref{sec:odd-black}).
 \end{example}
 
 \subsection{Single-cell long threats and even-column guard}
@@ -622,7 +622,7 @@ The defender plays the certificate's replies for moves in the zone and for moves
 \emph{Fours.} By \cref{lem:zone-low}, every four of the attacker lies in the bottom $K$ rows, which the abstraction records exactly, and the certificate excludes such fours. Once every column is above row $K$ the bottom $K$ rows no longer change, so no four can appear. When the play reaches a leaf, \cref{thm:claims} applies to the real position: every line through an exceptional stone or a potential exceptional cell lies in rows $1$ to $K$, so a line that is dead on the board of height $K$ is dead on the board of height $H$ \leanref{claimOdd_zoneLeafSound, claimEven_zoneLeafSound}.
 \end{proof}
 
-Together with claims, zones decide all odd heights (\cref{sec:odd}). At even heights for the first player they are not enough: along the main line of \cref{sec:even-black}, $\W$ can build an alternating wall in column $2$ that grows with the height and leaves every fixed zone.
+Together with claims and the $D=4,\,L=5$ blind roof invariant of \cref{sec:blind-roof}, zones decide all odd heights (\cref{sec:odd}). At even heights for the first player they are not enough: along the main line of \cref{sec:even-black}, $\W$ can build an alternating wall in column $2$ that grows with the height and leaves every fixed zone.
 
 \subsection{Clear-cut stretching}
 \label{sec:stretch}
@@ -964,96 +964,320 @@ The proof of \cref{thm:d8-stable} is strategy-independent and relies on only thr
 \section{Odd heights}
 \label{sec:odd}
 
-At odd heights claims and zones suffice; stretching is not needed. All certificates for odd heights together store $142{,}219$ positions (\cref{tab:odd-certs}).
+At odd heights stretching is not needed. In releases \code{v1.1.0}--\code{v1.4.0}, odd-height non-loss was proved by $18$ sharded BST packages spanning $349$ chunks and $122$ Lean modules ($114$ generated \code{C4W5.Odd.Gen.*} shards plus $8$ framework modules, $142{,}219$ stored positions, $1.22$\,MiB of zipped Lean source, and $37.79$\,MiB of retired cached \code{.olean} objects --- $41.41$\,MiB including the four shared BST framework modules), with separate finite trees for $H=5$ and $H=7$, separate $K=7$ and $K=9$ zone families, and a dedicated controller for $\B$ (\code{OddBlackController}/\code{OddWhite}).
 
-\subsection{The first player}
+Release \code{v1.5.0} replaces that entire subsystem with the unified architecture \code{C4W5.OddCompact}: $44$ odd-height modules in total ($7$ Git-tracked fresh-compiled \code{C4W5.OddCompact.*} core, soundness and \code{TinyFive} modules, $32$ archive-backed \code{C4W5.OddCompact.Cert.*} shards in a $548.7$\,KiB source archive and $2.47$\,MiB of cached \code{.olean}s, plus the $4$ retained shared BST framework modules \code{C4W5.Odd.ClaimBitsGen}, \code{FastKey}, \code{RealGen}, \code{ZoneFastGen} and the updated \code{C4W5.Odd.Main} adapter, retiring $117$ legacy odd modules). The reduction rests on two new components:
+\begin{enumerate}
+  \item a single \emph{colour-polymorphic $D=4,\,L=5$ blind roof invariant} (\cref{sec:blind-roof}), whose single soundness theorem lifts a finite virtual $5\times 5$ certificate uniformly to \emph{every} odd height $H\ge 5$ (including $H=5$ itself, closing the $H\ge K+2$ gap of \cref{thm:zones}) and for \emph{both} defenders $\B$ and $\W$;
+  \item a \emph{$128$-bit \code{Nat}-packed \code{BlkTree} DAG kernel} (\cref{sec:odd-packed,app:kernel-packed}), which packs $10$ blind-roof roots ($23{,}959$ DAG nodes and $4{,}734$ deduplicated forcing-line steps) into $8$ shards totalling $0.89$\,MiB of \code{.olean}s ($931{,}760$\,B) --- a $179.8\times$ reduction from $159.7$\,MiB unpacked --- strictly inside \code{decide +kernel} with no \code{native_decide} and no extra axioms.
+\end{enumerate}
+Combined with a zero-table analytic mirror-pairing proof for $\B$ at $H\in\{1,3\}$, a freshly synthesized $71$-row $H=5$ exact tree (\code{TinyFive}, retiring all legacy $H=5$ seeds), a $1{,}666$-row $H=7$ exact tree (\code{SevenAtFive}), and $37{,}132$ bit-packed BST rows for the remaining $H\ge 9$ centre and wing branches, all odd-height certificates together store $62{,}828$ nodes and rows ($23{,}959$ blind DAG nodes plus $38{,}869$ BST rows, a $55.8\%$ / $2.26\times$ reduction from $142{,}219$; \cref{tab:odd-certs,tab:odd-v14-v15}).
+
+\subsection{The colour-polymorphic \texorpdfstring{$D=4, L=5$}{D=4, L=5} blind roof invariant}
+\label{sec:blind-roof}
+
+Zone certificates (\cref{thm:zones}) require $H\ge K+2$, so $K=7$ applies only from $H=9$ upwards and $K=9$ only from $H=11$ upwards, forcing separate finite tables at $H=5,7,9$. A \emph{blind roof} lowers the explicit cutoff all the way to $D=4$ rows on a virtual board of height $L=5$ by pairing every non-capping attacker move above row~$4$ silently in the same column, while encoding odd-height capping and upper-column parity locks in the single fifth virtual row.
+
+Let $\mathrm{tgt}\in\{\B,\W\}$ denote the defender and $\overline{\mathrm{tgt}}$ the attacker. Throughout this subsection we state coordinates in $1$-based paper rows $r\in\{1,\dots,H\}$ (corresponding to $0$-based Lean indices $y=r-1\in\{0,\dots,H-1\}$).
+
+\begin{definition}[Blind roof predicates and closed books]
+\label{def:blind-roof}
+Let $V$ be a five-column virtual board with $|V(c)|\le 5$ for every $c\in\{1,\dots,5\}$. Write $\mathrm{Full}_5(V)\iff \forall c,\ |V(c)|\ge 5$, and call a direction $(\Delta x,\Delta y)$ \emph{non-vertical} (\code{Dir}) if $\Delta x=1$ and $\Delta y\in\{-1,0,1\}$. Define:
+\begin{enumerate}
+  \item \emph{Low gap} (\code{Gap4}): for $r\in\{2,3,4\}$ ($1\le y<4$ in Lean), $\mathrm{Gap}_4(\mathrm{tgt},V,c,r)$ holds if $(c,r)$ contains $\overline{\mathrm{tgt}}$ and $(c,r-1)$ does not contain $\mathrm{tgt}$.
+  \item \emph{Even-locked column} (\code{Locked4}): $\mathrm{Locked}_4(\mathrm{tgt},V,c)$ holds if $|V(c)|=4$ or $(c,5)$ contains $\overline{\mathrm{tgt}}$ (Lean: \code{stone (V c) 4 = some (opponent tgt)}).
+  \item \emph{Upper reachability} (\code{PossHigh4}): for $r\ge 5$ ($y=r-1\ge 4$), $\mathrm{PossHigh}_4(\mathrm{tgt},V,c,r)$ holds if $|V(c)|\ge 4$, and:
+  \begin{itemize}
+    \item $r=5 \implies \mathrm{stone}(V(c),4)=\mathrm{tgt}$ (row~$4$ holds a defender stone);
+    \item $r\ge 6 \implies \bigl(\mathrm{Locked}_4(\mathrm{tgt},V,c)\Rightarrow r\text{ is odd}\bigr)\ \wedge\ \bigl(|V(c)|=5 \wedge \mathrm{stone}(V(c),4)=\overline{\mathrm{tgt}} \Rightarrow r\text{ is even}\bigr)$
+    (in Lean $0$-based indices: $y\bmod 2=0$ and $y\bmod 2=1$, respectively).
+  \end{itemize}
+  \item \emph{Crossing candidate and clearance} (\code{CrossCand4}, \code{Clear4}): a non-vertical four-cell line $L$ is a \emph{crossing candidate} if at least one cell of $L$ lies at $r\ge 5$, every cell of $L$ with $r\le 4$ holds $\overline{\mathrm{tgt}}$ in $V$, and every cell of $L$ with $r\ge 5$ satisfies $\mathrm{PossHigh}_4(\mathrm{tgt},V,c,r)$. Because horizontal lines remain in a single row, every crossing candidate is one of the $12$ crossing diagonals spanning level~$4$ across windows $W_0$ and $W_1$. The board $V$ is \emph{clear} (\code{Clear4}) if no cell $(c,r)$ with $r\le 4$ on any crossing candidate satisfies $\mathrm{Gap}_4(\mathrm{tgt},V,c,r)$.
+  \item \emph{Freeze candidate and clearance} (\code{FreezeCand4}, \code{ClearFreeze4}): a non-vertical four-cell line $L$ is a \emph{freeze candidate} if at least one cell of $L$ lies at $r\ge 6$ ($y\ge 5$; one of $8$ diagonals), every cell with $r\le 4$ holds $\overline{\mathrm{tgt}}$, and any cell with $r=5$ has $\mathrm{stone}(V(c),4)=\mathrm{tgt}$. The board is \emph{freeze-clear} (\code{ClearFreeze4}) if no cell with $r\le 4$ on any freeze candidate satisfies $\mathrm{Gap}_4$.
+  \item \emph{Blind closure and blind book} (\code{BlindClosed4}, \code{BlindBook4}): a set $I$ of virtual boards is \emph{blind-closed for $\mathrm{tgt}$} if every $V\in I$ has $\neg\HasFour_4(V,\overline{\mathrm{tgt}})$, and whenever $V\in I$ and $\neg\HasFour_4(V,\mathrm{tgt})$, either $\mathrm{Full}_5(V)\wedge\mathrm{ClearFreeze}_4(\mathrm{tgt},V)$, or else $\neg\mathrm{Full}_5(V)\wedge\mathrm{Clear}_4(\mathrm{tgt},V)$ and for every legal attacker move $i$ on height-$5$ board $V$, writing $W=\mathrm{play}(V,i,\overline{\mathrm{tgt}})$, we have $\neg\HasFour_4(W,\overline{\mathrm{tgt}})\wedge\mathrm{Clear}_4(\mathrm{tgt},W)$ and either:
+  \begin{itemize}
+    \item $\mathrm{Full}_5(W)\wedge\mathrm{ClearFreeze}_4(\mathrm{tgt},W)$ (entry into freeze mode), or
+    \item there exists a legal defender reply $j$ in $W$ such that $\mathrm{play}(W,j,\mathrm{tgt})$ either contains a low defender four $\HasFour_4$ or satisfies both the \emph{row-$4$ cover rule} ($|V(i)|=3\implies j=i$) and $\mathrm{play}(W,j,\mathrm{tgt})\in I$.
+  \end{itemize}
+  A board $R_0$ admits a blind book, written $\mathrm{BlindBook}_4(\mathrm{tgt},R_0)$, if $\exists I,\ \mathrm{BlindClosed}_4(\mathrm{tgt},I)\wedge R_0\in I$.
+\end{enumerate}
+(Lean: \code{Gap4}, \code{Locked4}, \code{PossHigh4}, \code{CrossCand4}, \code{Clear4}, \code{ClearFreeze4}, \code{BlindClosed4}, \code{BlindBook4}.)
+\end{definition}
+
+To connect any real odd-height board $R$ ($H\ge 5$ odd) to its compressed $5\times 5$ virtual image $V$, define the parity-preserving height compression
+\[
+  \mathrm{count}_4(n) \;=\; \begin{cases} n, & n < 4,\\ 4 + (n\bmod 2), & n\ge 4. \end{cases}
+\]
+
+\begin{definition}[Real-to-virtual watch-lock and freeze invariants]
+\label{def:watchlock}
+Let $H\ge 5$ be odd. A real board $R$ of height $H$ and a virtual board $V$ satisfy $\mathrm{View}_4(R,V)$ if $|V(c)|=\mathrm{count}_4(|R(c)|)$ for every column $c$ and $V$ agrees with $R$ on rows $1,\dots,4$. They satisfy $\mathrm{WatchLock}_4(H,\mathrm{tgt},R,V)$ if:
+\begin{enumerate}
+  \item \code{view}: $\mathrm{View}_4(R,V)$;
+  \item \code{cap_def}: whenever $|V(c)|=4$, cell $(c,4)$ holds $\mathrm{tgt}$;
+  \item \code{watch}: for every $r$ with $5\le r\le H$, if cell $(c,r)$ holds $\overline{\mathrm{tgt}}$ in $R$ or would receive $\overline{\mathrm{tgt}}$ on the next attacker move in column $c$, then $(c,r-1)$ holds $\mathrm{tgt}$;
+  \item \code{top}: if virtual slot $(c,5)$ holds $\overline{\mathrm{tgt}}$, then $|R(c)|=H$ (column $c$ is already capped);
+  \item \code{even_lock}: if $\mathrm{Locked}_4(\mathrm{tgt},V,c)$, every attacker stone in $R(c)$ at row $r\ge 5$ lies on an odd row;
+  \item \code{odd_lock}: if $|V(c)|=5$ and $(c,4)$ holds $\overline{\mathrm{tgt}}$, every attacker stone in $R(c)$ at row $r\ge 5$ lies on an even row.
+\end{enumerate}
+Finally, $R$ satisfies $\mathrm{FreezeWatch}_4(H,\mathrm{tgt},R)$ if $|R(c)|\ge 5$ for every column $c$ (\code{Covered4}) and the \code{watch} property holds for every $5\le r\le H$.
+\leanref{count4, View4, WatchLock4, Covered4, FreezeWatch4}
+\end{definition}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.56cm,y=0.48cm,font=\scriptsize,
+  dst/.style={circle,fill=primary,draw=primary!80!black,inner sep=0pt,minimum size=3.1mm},
+  ast/.style={circle,fill=white,draw=warn,very thick,inner sep=0pt,minimum size=3.1mm}]
+  % ===== Left panel: Real odd-height board H >= 5 (schematic H = 9) =====
+  \begin{scope}
+    \node[anchor=south,font=\bfseries\small,text=primary] at (2.5,9.5) {(a) Real board (any odd $H\ge 5$)};
+    \fill[primary!11] (0,0) rectangle (5,4);
+    \fill[gold!16] (0,3) rectangle (5,4);
+    \fill[warn!10] (0,4) rectangle (5,8);
+    \fill[accent!20] (0,8) rectangle (5,9);
+
+    \draw[gridgray] (0,0) grid (5,9);
+    \draw[thick] (0,9) -- (0,0) -- (5,0) -- (5,9) -- cycle;
+    \draw[primary,very thick] (0,4) -- (5,4);
+    \draw[accent,thick,dashed] (0,8) -- (5,8);
+
+    \node[ast] at (0.5,0.5) {}; \node[dst] at (0.5,1.5) {};
+    \node[dst] at (1.5,0.5) {}; \node[ast] at (1.5,1.5) {}; \node[dst] at (1.5,2.5) {}; \node[dst] at (1.5,3.5) {};
+    \node[ast] at (1.5,4.5) {}; \node[dst] at (1.5,5.5) {};
+    \node[dst] at (2.5,0.5) {}; \node[ast] at (2.5,1.5) {}; \node[dst] at (2.5,2.5) {}; \node[ast] at (2.5,3.5) {};
+    \node[dst] at (2.5,4.5) {}; \node[ast] at (2.5,5.5) {}; \node[dst] at (2.5,6.5) {};
+    \node[ast] at (3.5,0.5) {}; \node[dst] at (3.5,1.5) {}; \node[ast] at (3.5,2.5) {}; \node[dst] at (3.5,3.5) {};
+    \node[ast] at (3.5,4.5) {}; \node[dst] at (3.5,5.5) {}; \node[ast] at (3.5,6.5) {}; \node[dst] at (3.5,7.5) {};
+    \node[ast] at (3.5,8.5) {};
+    \node[ast] at (4.5,0.5) {}; \node[dst] at (4.5,1.5) {}; \node[ast] at (4.5,2.5) {};
+
+    \draw[warn,very thick,dotted] (1.5,4.5) -- (4.5,1.5);
+
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.55) {\c};
+    \node[anchor=east,text=black!75] at (-0.12,0.5) {$1$};
+    \node[anchor=east,text=gold!75!black] at (-0.12,3.5) {$4$};
+    \node[anchor=east,text=warn!85!black] at (-0.12,4.5) {$5$};
+    \node[anchor=east,text=accent!85!black] at (-0.12,8.5) {$H$};
+
+    \draw[decorate,decoration={brace,amplitude=3pt},primary,thick]
+      (5.2,4.0) -- (5.2,0.0)
+      node[midway,right=3pt,align=left,text=primary]
+      {visible rows $1{\cdots}4$\\exact copy (\code{View4})\\row $4$: force $j{=}i$};
+    \draw[decorate,decoration={brace,amplitude=3pt},warn,thick]
+      (5.2,8.0) -- (5.2,4.0)
+      node[midway,right=3pt,align=left,text=warn!85!black]
+      {blind pairing band\\cover ($V$ fixed)\\\code{watch} + parity lock};
+    \draw[accent,thick] (5.05,8.5) -- (5.35,8.5)
+      node[right=1pt,align=left,text=accent!85!black] {odd cap $\to$ slot $5$};
+  \end{scope}
+
+  % ===== Compression arrow =====
+  \draw[-{Latex},very thick,primary] (11.6,5.5) -- node[above=2pt,align=center,font=\scriptsize]{\code{count4}\\$D{=}4,\,L{=}5$} (14.4,5.5);
+
+  % ===== Right panel: Compressed 5x5 virtual board V =====
+  \begin{scope}[xshift=8.75cm,yshift=1.45cm]
+    \node[anchor=south,font=\bfseries\small,text=primary] at (2.5,5.5) {(b) Virtual board $V$ ($5\times 5$)};
+    \fill[primary!11] (0,0) rectangle (5,4);
+    \fill[gold!16] (0,3) rectangle (5,4);
+    \fill[accent!16] (0,4) rectangle (5,5);
+    \draw[gridgray] (0,0) grid (5,5);
+    \draw[thick] (0,5) -- (0,0) -- (5,0) -- (5,5) -- cycle;
+    \draw[primary,very thick] (0,4) -- (5,4);
+
+    \node[ast] at (0.5,0.5) {}; \node[dst] at (0.5,1.5) {};
+    \node[dst] at (1.5,0.5) {}; \node[ast] at (1.5,1.5) {}; \node[dst] at (1.5,2.5) {}; \node[dst] at (1.5,3.5) {};
+    \node[dst] at (2.5,0.5) {}; \node[ast] at (2.5,1.5) {}; \node[dst] at (2.5,2.5) {}; \node[ast] at (2.5,3.5) {};
+    \node[dst] at (2.5,4.5) {};
+    \node[ast] at (3.5,0.5) {}; \node[dst] at (3.5,1.5) {}; \node[ast] at (3.5,2.5) {}; \node[dst] at (3.5,3.5) {};
+    \node[ast] at (3.5,4.5) {};
+    \node[ast] at (4.5,0.5) {}; \node[dst] at (4.5,1.5) {}; \node[ast] at (4.5,2.5) {};
+
+    \foreach \c in {1,...,5} \node at (\c-0.5,-0.55) {\c};
+    \node[anchor=east,text=black!75] at (-0.12,0.5) {$1$};
+    \node[anchor=east,text=gold!75!black] at (-0.12,3.5) {$4$};
+    \node[anchor=east,text=accent!85!black] at (-0.12,4.5) {$5$};
+
+    \node[anchor=north,align=left,font=\scriptsize,text=black!85] at (2.1,-1.15) {%
+      \tikz[baseline=-0.6ex]\node[dst]{}; defender ($\mathrm{tgt}$)\quad
+      \tikz[baseline=-0.6ex]\node[ast]{}; attacker ($\overline{\mathrm{tgt}}$)\\[2pt]
+      col.\,2: $|V|{=}4\Rightarrow$ \code{Locked4} (odd $r{\ge}5$)\\
+      col.\,3: $|V|{=}5$, row $4{=}\overline{\mathrm{tgt}}\Rightarrow$ \code{odd_lock} (even $r{\ge}6$)\\
+      col.\,4: row $5{=}\overline{\mathrm{tgt}}\Rightarrow$ \code{Locked4} + \code{top} (capped)\\
+      \code{Full5} $\wedge$ \code{ClearFreeze4} $\Rightarrow$ blind freeze forever
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{The colour-polymorphic $D=4,\,L=5$ blind roof compression (\cref{def:blind-roof,def:watchlock}, $1$-based rows). Left: a real board of arbitrary odd height $H\ge 5$ (illustrated at $H=9$), showing all column regimes under \code{WatchLock4}, together with a crossing diagonal (dotted) across level~$4$. Right: its compressed $5\times 5$ virtual image $V$ under \code{count4}. Every non-capping move above row~$4$ is covered silently without altering $V$, while an attacker cap at odd row~$H$ advances slot~$5$ visibly.}
+\label{fig:blind-roof}
+\end{figure}
+
+\begin{theorem}[Unified odd-height blind roof soundness]
+\label{thm:blind-roof}
+Let $H\ge 5$ be odd and let $\mathrm{tgt}\in\{\B,\W\}$. Suppose $R_0$ is a five-column position with $\mathrm{toMove}(R_0)=\overline{\mathrm{tgt}}$, $\neg\HasFour_H(R_0,\overline{\mathrm{tgt}})$, $|R_0(c)|\le 4$ for every column $c$, and $\mathrm{stone}(R_0(c),4)=\mathrm{tgt}$ whenever $|R_0(c)|=4$. If $\mathrm{BlindBook}_4(\mathrm{tgt},R_0)$ holds, then $\CanAvoidLoss_H(\mathrm{tgt},R_0)$. The same holds from a defender-to-move position $R$ whose reply $j$ reaches such a root $R_0=\mathrm{play}(R,j,\mathrm{tgt})$.
+\lean{C4W5.OddCompact.blindBook4_defend, blindBook4_defend_move}
+\end{theorem}
+
+\begin{proof}
+We summarize the four stages formalized in \code{BlindRoof.lean}.
+
+\emph{Initialization.} Because $|R_0(c)|\le 4$ for every $c$ and every height-$4$ column ends with $\mathrm{tgt}$, taking $V=R_0$ gives $\mathrm{WatchLock}_4(H,\mathrm{tgt},R_0,R_0)$ immediately \leanref{watchLock4_initial}.
+
+\emph{No attacker four via shift-down.} Suppose $R$ satisfies $\mathrm{WatchLock}_4(H,\mathrm{tgt},R,V)$ with $\neg\HasFour_H(R,\mathrm{tgt})$, and after an attacker move $i$ the real board $R_1=\mathrm{play}(R,i,\overline{\mathrm{tgt}})$ has an attacker four while the corresponding virtual image $W$ satisfies $\neg\HasFour_4(W,\overline{\mathrm{tgt}})$ and $\mathrm{Clear}_4(\mathrm{tgt},W)$ \leanref{normal_attack_low}. No vertical four can reach row~$5$ or higher, because \code{watch} puts a defender stone directly below every attacker stone at $r\ge 5$ \leanref{vertical_below4}; and no four can stay inside rows $1\dots 4$ by $\neg\HasFour_4(W,\overline{\mathrm{tgt}})$. Thus the four is a non-vertical line with at least one cell at $r\ge 5$. Every cell at $r\ge 5$ satisfies $\mathrm{PossHigh}_4$ by \code{watch}, \code{even_lock} and \code{odd_lock} \leanref{WatchLock4.silent_poss, WatchLock4.visible_poss}, so the line is a $\mathrm{CrossCand}_4$. Moreover, because a four spans at most three vertical steps from a cell at $r\ge 5$, \emph{every cell of the line lies in row $r\ge 2$}. By \code{watch} (for $r\ge 5$) and $\mathrm{Clear}_4$ forbidding $\mathrm{Gap}_4$ (for $r\in\{2,3,4\}$), every stone of the attacker's four sits directly on a defender stone in $R$. Shifting the line down one row produces a four of $\mathrm{tgt}$ in $R$, contradicting $\neg\HasFour_H(R,\mathrm{tgt})$.
+
+\emph{Silent pairing vs.\ visible and capping moves.} We prove $\CanAvoidLoss_H(\mathrm{tgt},R)$ by induction on the remaining empty cells $\mathrm{remaining}(H,R)$ \leanref{lift_blind4}. At a non-freeze state $V\in I$, let the attacker play in legal column $i$:
+\begin{itemize}
+  \item \emph{Silent move ($4\le |R(i)|$ and $|R(i)|+1<H$):} the defender immediately covers in column~$i$. Because $\mathrm{count}_4(|R(i)|+2)=\mathrm{count}_4(|R(i)|)$ and rows $1\dots 4$ are untouched, the virtual board $V$ does \emph{not change}, \code{watch} holds on the newly added pair, and adding $2$ preserves row parities for \code{even_lock} and \code{odd_lock} \leanref{WatchLock4.step_silent}.
+  \item \emph{Visible move or odd-height cap ($|R(i)|<4$ or $|R(i)|+1=H$):} when $|R(i)|=H-1\ge 4$, the oddness of $H$ forces $|R(i)|$ to be even, hence $|V(i)|=4$ by $\mathrm{count}_4$ \leanref{View4.visible}. Thus move $i$ is always legal in height-$5$ board $V$, advancing $V$ to $W=\mathrm{play}(V,i,\overline{\mathrm{tgt}})$ (and recording \code{top} and $\mathrm{Locked}_4$ on a cap). The closed book \code{BlindClosed4} supplies either freeze entry or a legal defender reply $j$ (also legal in $R$ by \code{View4.legal}). Whenever $|V(i)|=3$ (the attacker lands on row~$4$), the mandatory rule $j=i$ covers at row~$5$, restoring \code{watch} and establishing \code{odd_lock} for every subsequent silent pair in column~$i$ \leanref{WatchLock4.step_visible}.
+\end{itemize}
+
+\emph{Freeze mode.} Once $\mathrm{Full}_5\wedge\mathrm{ClearFreeze}_4$ is reached, every column satisfies $|R(c)|\ge 5$ (\code{Covered4}) and $\mathrm{FreezeWatch}_4$ holds \leanref{freezeWatch4_of_full, freezeWatch4_of_visible_cap_full}. Thereafter the defender abandons the book completely: it covers every non-capping attacker move in the same column (\code{FreezeWatch4.step_pair}) and answers any cap at row~$H$ in an arbitrary legal column (\code{FreezeWatch4.step_cap_handoff}). Because every subsequent attacker stone lands at row $r\ge 6$, any new attacker four must reach $r\ge 6$ (hence every cell has $r\ge 3$) and forms a $\mathrm{FreezeCand}_4$ line; \code{watch} and $\mathrm{ClearFreeze}_4$ again put a defender stone beneath every cell, giving a shift-down contradiction \leanref{freeze_attack_safe, freeze_canAvoidLoss}.
+\end{proof}
+
+Crucially, nothing in \cref{def:blind-roof,def:watchlock,thm:blind-roof} requires $H\ge 7$ or fixes the colour of $\mathrm{tgt}$: a single $D=4,\,L=5$ blind certificate works down to $H=5$ itself and serves both players through the same proof.
+
+\subsection{The first player at odd heights}
 \label{sec:odd-black}
 
-The first player opens in column $2$ at every odd height. With $\W$ to move after this move, $\eps=(H+1)\bmod 2=0$, so $\B$ is in the regime where every column with an even remainder can be claimed.
+With \cref{thm:blind-roof}, first-player odd-height non-loss collapses from three height regimes and $3{,}365$ stored positions (\code{B5_B2}, \code{B7_B2_Explicit}, \code{BZ7_B2_Explicit} in \code{v1.1.0}--\code{v1.4.0}) into two clean components:
 
-\paragraph{Why column 2.} After $\B_2$, column $2$ has odd height and column $4$ even height. As long as $\B$ covers, stones of $\W$ in column $2$ land on even rows and stones of $\W$ in column $4$ on odd rows. Every non-vertical line meets both columns $2$ and $4$, and in rows of the same parity: the same row for a horizontal line, rows two apart for a diagonal one. So no such line can be completed by $\W$, and vertical lines are stopped by covering. This breaks down only when $\W$ fills a column and $\B$ has to reply elsewhere. The replies to such moves below were found by search; they use column $4$ only as a last resort.
-
-\paragraph{The strategy.} The proof is split by height.
 \begin{itemize}
-  \item $H=1$ and $H=3$: the position after $\B_2$ satisfies the claim theorem directly (\cref{ex:claim-h3}).
-  \item $H=5$: a finite certificate with $324$ positions, ending in claim leaves.
-  \item $H=7$, and every odd $H\ge 9$: a fixed controller. If $\B$ can complete a four, it does so (in the lowest-numbered such column). Otherwise, if the last move of $\W$ did not fill its column, $\B$ covers it. Otherwise $\W$ has just filled a column $c$, and $\B$ plays in the first column of the following list that is not full:
-  \begin{center}
-  \small
-  \begin{tabular}{@{}ll@{}}
-    $c=1$: & $3,\ 2,\ 5,\ 4$\\
-    $c=3$: & $2$ if column $2$ holds at most $3$ stones and column $5$ at most $2$;\\
-           & otherwise $5,\ 1,\ 2,\ 4$\\
-    $c=5$: & $3,\ 1,\ 2,\ 4$\\
-    $c\in\{2,4\}$:\ \ & $1,\ 3,\ 5,\ 2,\ 4$
-  \end{tabular}
-  \end{center}
-  \leanref{oddBlackCap4Line, oddBlackRealReply}
+  \item \emph{$H=1$ and $H=3$ (zero-table analytic mirror pairing):} $\B$ opens in the centre column~$3$ (Lean column~$2$) and answers every move of $\W$ in its mirror partner ($1\leftrightarrow 5$, $2\leftrightarrow 4$, $3\leftrightarrow 3$, \code{smallPartner}). On odd $H\le 3$, the invariant \code{SmallBlackInv} maintains odd height in column~$3$, equal column heights $|R(1)|=|R(5)|$ and $|R(2)|=|R(4)|$, and row separation between columns~$2$ and $4$ (\code{sep13}: $\W$ never owns both $(2,r)$ and $(4,r)$). Since $H\le 3$ admits no vertical or diagonal four and every horizontal four meets both columns~$2$ and $4$, $\W$ never completes a four \leanref{C4W5.OddCompact.small_black}.
+  \item \emph{All odd $H\ge 5$ (one blind roof DAG):} $\B$ opens in column~$2$ (\code{rootBlackB1}, Lean column~$1$). As before, $\eps=(H+1)\bmod 2=0$ and columns~$2$ and $4$ begin with opposite heights, so same-column covering keeps $\W$ on opposite row parities in columns~$2$ and $4$ until a column fills. Rather than splitting $H=5$, $H=7$ and $H\ge 9$ across a finite tree and two controller certificates, a \emph{single} bit-packed blind DAG \code{C4W5.OddCompact.Cert.PackedBlackB1} (\code{bookBlackB1}: $4{,}952$ nodes, $1{,}347$ deduplicated line steps, $166.7$\,KiB \code{.olean}) establishes $\mathrm{BlindBook}_4(\B,\mathrm{rootBlackB1})$ and discharges every odd $H\ge 5$ simultaneously via \cref{thm:blind-roof} \leanref{C4W5.OddCompact.odd_black_ge5_of}.
 \end{itemize}
-For $H=7$ the controller is checked on the real board, and for all odd $H\ge 9$ at once in the zone game with $K=7$ (\cref{thm:zones}). The two certificates store the $947$ and $2{,}094$ positions that the controller can reach before an exit, and no replies. The kernel computes the controller's reply in each stored position and checks that every successor is stored, satisfies the claim theorem, or, in the zone game, leaves the zone. After such an exit the claim theorem or the zone theorem takes over; we do not claim that the controller itself is followed beyond the exits.
 
 \begin{theorem}
 \label{thm:odd-black}
 At every odd height $h\ge 1$, the first player does not lose.
-\lean{C4W5Gen.odd_black_nonloss}
+\lean{C4W5.OddCompact.odd_black_all_of, C4W5Gen.odd_black_nonloss}
 \end{theorem}
 
-\subsection{The second player}
+\subsection{The second player at odd heights and height-regime decomposition}
 \label{sec:odd-white}
 
-With $\B$ to move at an odd height, $\eps=1$, so $\W$ can claim only one column. By mirror symmetry it suffices to answer the first moves $\B_1$, $\B_2$ and $\B_3$; the answers to $\B_4$ and $\B_5$ are the mirror images of those to $\B_2$ and $\B_1$ \leanref{safeP_mirror}. The replies of $\W$ in the opening are fixed:
+With $\B$ to move at an odd height, $\eps=1$, so $\W$ can claim only one column. In \code{v1.5.0}, the legacy $138{,}854$-row second-player tables ($15$ packages / $338$ chunks) are reorganized around nine second-player blind roof DAGs and a sharp height-regime decomposition:
+
+\begin{itemize}
+  \item \emph{$H=1$ and $H=3$ (\code{Small.small_white}):} because $H\le 3$ rules out vertical and diagonal fours, any position satisfying the horizontal-blocker predicate \code{Block} ($\W$ owns at least one stone in both windows $W_0$ and $W_1$ on every row $1\dots H$) guarantees $\CanAvoidLoss_H(\W,B)$ for arbitrary subsequent play \leanref{protected_game}. For $H=3$, a single natural-number literal \code{pack3} encoding a $53$-bit-per-node decision tree (\code{reply3}, \code{kid3}, \code{check3}) reaches \code{Block} or a horizontal $\W$ four against all five Black openings $\B_1,\dots,\B_5$; $H=1$ is discharged in one ply \leanref{all_three, all_one, small_white}.
+  \item \emph{Centre and outer openings for all odd $H\ge 5$ (\code{bookWhiteB2}, \code{bookWhiteB0} and mirror symmetry):}
+  \begin{itemize}
+    \item Against $\B_3$ (centre), $\W$ replies $\W_2$ (\code{rootWhiteB2}, Lean \code{21}), closed simultaneously for all odd $H\ge 5$ by one blind DAG ($5{,}756$ nodes, $1{,}272$ line steps) \leanref{odd_white_b2_ge5_of}.
+    \item Against $\B_1$ (left edge), \code{v1.5.0} switches from the legacy reply $\W_2$ to \emph{$\W_4$} (\code{rootWhiteB0}, Lean \code{03}), which admits a single blind DAG ($5{,}961$ nodes, $907$ line steps) covering all odd $H\ge 5$ at once \leanref{odd_white_b0_ge5_of}. Mirror symmetry (\code{canAvoidLoss_mirror}, \code{mirror_first}) then answers $\B_5$ with $\W_2$ for free \leanref{odd_white_b4_ge5_of}, retiring all separate $H=5$, $H=7$ and $K=7$ edge-opening tables.
+  \end{itemize}
+  \item \emph{Column-$2$ opening $\B_2$ (and mirror $\B_4$) across odd $H\ge 5$ (\code{b1_white_all_odd_of}):}
+  \begin{enumerate}
+    \item \emph{$H=5$ (\code{C4W5.OddCompact.TinyFive}, $71$ rows, zero legacy seeds):} $\W$ switches to $\W_2$ (Lean \code{11}), certified by a Git-tracked, freshly synthesized $71$-row exact BST with claim leaves (\code{tinyFiveWord}, \code{tinyFiveDag}, \code{tinyFiveChecked}, \code{playM}, \code{b1_white_five}, decoded by \code{read76}). Together with \code{bookBlackB1}, \code{bookWhiteB0} and \code{bookWhiteB2} already covering $H=5$, this retires all five legacy $H=5$ seed tables ($3{,}095$ rows $\to 71$ rows, a $43.6\times$ reduction). The tree is reproduced bit for bit with zero legacy opening policies by the $171$-line self-contained C++17 AND--OR claim-leaf solver \code{tools/synth5.cpp} (compiled with \code{-DHEIGHT=5} and invoked as \code{1 2 11}).
+    \item \emph{$H=7$ (\code{Cert.SevenAtFive}, $1{,}666$ rows):} $\W$ plays $\W_3$ (\code{seed}, Lean \code{12}), certified by a single $1{,}666$-row bit-packed exact BST (\code{exact12}, \code{read76}, down $8.5\times$ from $14{,}124$ rows in legacy \code{W7_B2W3}) \leanref{b1_white_seven}.
+    \item \emph{All odd $H\ge 9$ (\code{b1_white_ge9_of}):} after $\B_2\W_3$, $\W$ answers $\B$'s third ply with the fixed replies $\B_1\W_3$, $\B_2\W_2$, $\B_3\W_3$, $\B_4\W_2$, $\B_5\W_3$:
+    \begin{itemize}
+      \item the three outer $4$-ply branches $\B_2\W_3\B_1\W_3$ (\code{b1202}, $1{,}090$ nodes), $\B_2\W_3\B_2\W_2$ (\code{b1211}, $2{,}101$ nodes) and $\B_2\W_3\B_5\W_3$ (\code{b1242}, $1{,}642$ nodes) are closed uniformly by three blind DAGs (\code{won_third_of});
+      \item the remaining two $4$-ply lines $\B_2\W_3\B_3\W_3$ and $\B_2\W_3\B_4\W_2$ expand into ten $5$-ply continuations:
+        four $6$-ply continuations ($\B_2\W_3\B_3\W_3\B_2\W_2$, $\B_2\W_3\B_4\W_2\B_1\W_3$, $\B_2\W_3\B_4\W_2\B_4\W_4$, $\B_2\W_3\B_4\W_2\B_5\W_3$) are closed by four small blind DAGs (\code{won_fifth_of}, $2{,}457$ nodes total across \code{PackedBind123133} and \code{PackedBindSide});
+        three central continuations live in \code{Cert.HighClaim} ($2{,}172$ zone rows, \code{read84}) and \code{Cert.NineCenter} ($1{,}185$ real rows, \code{read76}) --- with $\B_2\W_3\B_3\W_3\B_4\W_2$ and $\B_2\W_3\B_4\W_2\B_3\W_3$ proved board-identical by exact transposition (\code{transposed}) so both share a single $721$-row $K=7$ zone tree, while $\B_2\W_3\B_4\W_2\B_2\W_3$ pairs $1{,}185$ $H=9$ real rows with $1{,}288$ $K=9$ zone rows ($\forall H\ge 11$);
+        and the two wing branches $\B_2\W_3\B_3\W_3\B_1\W_3$ (\code{side_left}, $17{,}106$ rows) and $\B_2\W_3\B_3\W_3\B_5\W_2$ (\code{side_right}, $16{,}669$ rows) split one more ply in \code{Cert.WingSides} (\code{Left0}--\code{Left9}, \code{Right0}--\code{Right9}: $3{,}268$ $K=7$ zone rows, $10{,}432$ $H=9$ real rows and $20{,}075$ $K=9$ zone rows, totalling $33{,}775$ rows).
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
 \toprule
-first move of $\B$ & reply of $\W$ & then \\
+first move of $\B$ & reply of $\W$ ($H\ge 5$ odd) & certificate \\
 \midrule
-$\B_1$ & $\W_2$ & certificate \\
-$\B_2$ & $\W_3$ (but $\W_2$ if $H=5$) & certificate; for $H\ge 9$ one more fixed reply: \\
- & & \quad $\B_1\W_3$, $\B_2\W_2$, $\B_3\W_3$, $\B_4\W_2$, $\B_5\W_3$ \\
-$\B_3$ & $\W_2$ & certificate \\
+$\B_1$ (mirror $\B_5$) & $\W_4$ (mirror $\W_2$) & single blind DAG \code{bookWhiteB0} ($\forall$ odd $H\ge 5$) \\
+$\B_2$ (mirror $\B_4$) & $\W_2$ ($H=5$); $\W_3$ ($H\ge 7$) & $H=5$: \code{TinyFive} ($71$); $H=7$: \code{SevenAtFive} ($1{,}666$); \\
+ & & $H\ge 9$: $7$ bind DAGs + \code{HighClaim}/\code{NineCenter} + \code{WingSides} \\
+$\B_3$ & $\W_2$ & single blind DAG \code{bookWhiteB2} ($\forall$ odd $H\ge 5$) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-After these replies the proof is split by height.
-\begin{itemize}
-  \item $H=1$ and $H=3$: after the reply, the claim theorem applies directly (no stored positions).
-  \item $H=5$ and $H=7$: three finite certificates each, for the openings $\B_1\W_2$, $\B_2\W_2$ or $\B_2\W_3$, and $\B_3\W_2$.
-  \item $H=9$: five zone certificates with $K=7$, which hold at every odd $H\ge 9$, and two finite certificates for the continuations $\B_2\W_3\B_3\W_3$ and $\B_2\W_3\B_4\W_2$.
-  \item odd $H\ge 11$: the same five zone certificates with $K=7$, and two zone certificates with $K=9$ for those two continuations.
-\end{itemize}
-The two continuations need $K=9$, and a zone certificate for $K=9$ applies only from $H=11$ on, since \cref{thm:zones} requires $K+2\le H$; the two finite certificates for $H=9$ fill exactly this gap.
+\paragraph{The switch at height 5.} On the $5\times 5$ board the reply $\W_3$ to $\B_2$ loses: $\B$ wins after $\B_2\W_3$. This is why $\W$ answers $\B_2$ with $\W_2$ at height~$5$ (\code{TinyFive}). The other reply is not uniform either: an independent search (\cref{app:recheck}) shows that $\B$ also wins after $\B_2\W_2$ on the $5\times 9$ board. So neither of the two natural answers to $\B_2$ works at every odd height.
 
 \begin{theorem}
 \label{thm:odd-white}
-At every odd height $h\ge 1$, the second player does not lose.
-\lean{C4W5Gen.odd_white_nonloss}
+At every odd height $h\ge 1$, the second player does not lose. Together with \cref{thm:odd-black}, five-column Connect Four is a draw at every odd height $2m+1$.
+\lean{C4W5.OddCompact.five_all_odd_draw, C4W5Gen.odd_white_nonloss}
 \end{theorem}
 
-\paragraph{The switch at height 5.} On the $5\times5$ board the reply $\W_3$ to $\B_2$ loses: $\B$ wins after $\B_2\W_3$. This is why $\W$ answers $\B_2$ with $\W_2$ at height $5$. The other reply is not uniform either: an independent search (\cref{app:recheck}) shows that $\B$ also wins after $\B_2\W_2$ on the $5\times 9$ board. So neither of the two natural answers to $\B_2$ works at every odd height. We did not examine $\W_1$, $\W_4$ and $\W_5$.
+\subsection{128-bit \texorpdfstring{\code{Nat}}{Nat}-packed \texorpdfstring{\code{BlkTree}}{BlkTree} DAGs and the \texorpdfstring{\code{v1.4.0}}{v1.4.0} vs.\ \texorpdfstring{\code{v1.5.0}}{v1.5.0} ledger}
+\label{sec:odd-packed}
+
+Representing the ten $D=4,\,L=5$ blind DAGs as ordinary Lean algebraic terms (inductive decision nodes and structured reply records) compiles to $159.7$\,MiB of \code{.olean} files across eight modules, because every constructor node is serialized as a separate kernel expression. \code{C4W5.OddCompact.PackedBlind} eliminates that overhead by bit-packing each DAG into two balanced binary trees of large natural-number literals (\code{BlkTree}, $64$ entries per leaf):
+\begin{itemize}
+  \item \emph{$128$-bit DAG node slots (\code{dag.entries}):} bits $0\dots 79$ pack five $16$-bit \code{ReplyCode} lanes (\code{kind = 0}: column full; \code{kind} $\in\{1,\dots,5\}$: defender reply $j=\mathrm{kind}-1$ plus a $13$-bit \code{OppCode}; \code{kind = 6}: immediate visible defender win \code{hasFourVis}); bits $80\dots 94$ pack the five $3$-bit virtual heights $h_0\dots h_4$; bits $96\dots 124$ pack the $29$-bit attacker bitboard $a$ (stride~$6$, rows $0\dots 4$). The $28$-bit defender bitboard $d$ (rows $0\dots 3$) is not stored at all: it is reconstructed on the fly by \code{deriveD} as $\mathrm{fillVis5}(h)\oplus(a\mathbin{\&}\mathrm{visMask})$ (\code{visMask = 0x0F3CF3CF}) and checked by exact \code{Nat} equality on \code{.ref} lookup.
+  \item \emph{$20$-bit deduplicated forcing-line steps (\code{dag.lines}):} forcing-threat continuations (where the defender threatens an immediate win in column~$t$, forcing the attacker into $t$, after which the defender replies in $j$ and jumps to \code{nextOpp}) are stored once in a $20$-bit/slot \code{BlkTree} ($4{,}734$ steps across all $10$ roots), rather than duplicating full $5$-way DAG entries.
+  \item \emph{$13$-bit \code{OppCode} micro-ISA:} terminal and chained exits are encoded directly inside the $13$-bit field --- $0$ invokes \code{safeForever5 d} ($29$ bitwise \code{Nat.land} checks covering all $17$ low four-in-a-row lines and all $12$ crossing diagonals, monotonic under defender moves via \code{safeForever5_mono}); $1$ invokes \code{isFull5 && clearFreeze5}; $2\dots 6$ invoke \code{oneColLeftLoop} (closing a single remaining open column by alternating cover); $64\dots 127$ invoke \code{isFork3Pair} (double immediate winning threats); $128\dots 191$ invoke \code{lineWin1} (single forcing threat into a $1$-move win); and codes $\ge 192$ index either a DAG node in \code{dag.entries} (when $\mathrm{opp}-192 < \mathrm{dag}.N$) or a chained forcing step in \code{dag.lines} (when $\mathrm{opp}-192 \ge \mathrm{dag}.N$).
+\end{itemize}
+Because Lean stores each \code{BlkTree.leaf} as a single \code{Nat} literal (declared \code{private noncomputable def}) and checks ranges via chunked \code{checkRange}/\code{cr_join} inside \code{decide +kernel} (\code{packed_to_book}), the $8$ core blind-DAG \code{.olean} files shrink by \textbf{$179.8\times$} --- from $159.7$\,MiB down to \textbf{$0.89$\,MiB} ($931{,}760$\,B) --- while keeping $100\%$ kernel reduction and only Lean's three standard axioms (\cref{tab:odd-dags,app:kernel-packed}).
 
 \begin{table}[!htbp]
 \centering
-\caption{The $18$ certificate packages for odd heights. ``Positions'' counts stored positions; the two controller certificates store positions without replies. A chunk is a subtree of at most $512$ positions with its own kernel check. In total the packages form $114$ Lean modules.}
+\caption{The eight $128$-bit \code{Nat}-packed $D=4,\,L=5$ blind-roof DAG shards under \code{C4W5.OddCompact.Cert.*} ($10$ roots). ``Opening'' is in $1$-based paper notation (with Lean $0$-based string in parentheses). Across all eight shards, bit-packing reduces compiled \code{.olean} size by $179.8\times$ ($159.7$\,MiB $\to 0.89$\,MiB) strictly inside \code{decide +kernel}.}
+\label{tab:odd-dags}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l Y r r r@{}}
+\toprule
+\textbf{Shard} & \textbf{Root(s)} & \textbf{Defender, opening ($1$-based / Lean)} & \textbf{Nodes} & \textbf{Line steps} & \textbf{\code{.olean}} \\
+\midrule
+\code{PackedBlackB1} & \code{blackB1} & $\B$: $\B_2$ (\code{1}), all odd $H\ge 5$ & 4{,}952 & 1{,}347 & 166.7\,KiB \\
+\code{PackedWhiteB0} & \code{whiteB0} & $\W$: $\B_1\W_4$ (\code{03}; mirror $\B_5\W_2$), $\forall H\ge 5$ & 5{,}961 & 907 & 195.2\,KiB \\
+\code{PackedWhiteB2} & \code{whiteB2} & $\W$: $\B_3\W_2$ (\code{21}), all odd $H\ge 5$ & 5{,}756 & 1{,}272 & 190.2\,KiB \\
+\code{PackedBind1202} & \code{b1202} & $\W$: $\B_2\W_3\B_1\W_3$ (\code{1202}) & 1{,}090 & 208 & 55.7\,KiB \\
+\code{PackedBind1211} & \code{b1211} & $\W$: $\B_2\W_3\B_2\W_2$ (\code{1211}) & 2{,}101 & 320 & 84.1\,KiB \\
+\code{PackedBind1242} & \code{b1242} & $\W$: $\B_2\W_3\B_5\W_3$ (\code{1242}) & 1{,}642 & 274 & 71.9\,KiB \\
+\code{PackedBind123133} & \code{b123133} & $\W$: $\B_2\W_3\B_4\W_2\B_4\W_4$ (\code{123133}) & 898 & 147 & 52.6\,KiB \\
+\code{PackedBindSide} & \code{b122211}, \code{b123102}, \code{b123142} & $\W$: $3$ roots ($600+497+462$ nodes; $89+82+88$ steps) & 1{,}559 & 259 & 93.6\,KiB \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total} ($8$ shards, $10$ roots; $179.8\times$ smaller than $159.7$\,MiB unpacked)} & \textbf{23{,}959} & \textbf{4{,}734} & \textbf{0.89\,MiB} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete \code{v1.5.0} odd-height certificate ledger (\code{C4W5.OddCompact}). ``Stored entries'' counts bit-packed blind DAG nodes and BST rows (including $96$ internal wing BST splitters); $4{,}734$ deduplicated forcing-line steps and the single $H=3$ \code{pack3} literal are noted in the Content column.}
 \label{tab:odd-certs}
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}l l Y r r@{}}
+\begin{tabularx}{\linewidth}{@{}l l Y r@{}}
 \toprule
-\textbf{Defender, scope} & \textbf{Package} & \textbf{Content} & \textbf{Positions} & \textbf{Chunks} \\
+\textbf{Defender, scope} & \textbf{Module(s)} & \textbf{Content} & \textbf{Stored entries} \\
 \midrule
-$\B$, $H=5$ & \code{B5_B2} & tree after $\B_2$, claim leaves & 324 & 1 \\
-$\B$, $H=7$ & \code{B7_B2_Explicit} & controller, real board & 947 & 2 \\
-$\B$, odd $H\ge 9$ & \code{BZ7_B2_Explicit} & controller, zone game $K=7$ & 2{,}094 & 8 \\
+$\B$, $H\in\{1,3\}$ & \code{Small} & analytic mirror-pairing (\code{SmallBlackInv}), $0$ tables & 0 \\
+$\B$, odd $H\ge 5$ & \code{Cert.PackedBlackB1} & $D=4,\,L=5$ blind DAG after $\B_2$ ($1{,}347$ line steps) & 4{,}952 \\
 \midrule
-$\W$, $H=5$ & \code{W5_B1W2}, \code{W5_B2W2}, \code{W5_B3W2} & trees: $99+2{,}656+16$ & 2{,}771 & 10 \\
-$\W$, $H=7$ & \code{W7_B1W2}, \code{W7_B2W3}, \code{W7_B3W2} & trees: $326+14{,}124+22$ & 14{,}472 & 34 \\
-$\W$, $H=9$ & \code{W9_B2W3_B4W2}, \code{W9_B2W3_B3W3} & trees: $10{,}668+20{,}593$ & 31{,}261 & 96 \\
-$\W$, odd $H\ge 9$ & \code{WZ7_*} (5 packages) & zone $K=7$: \code{B3W2} 28, \code{B1W2} 538, \code{B2W3_B1W3} 85, \code{B2W3_B2W2} 112, \code{B2W3_B5W3} 260 & 1{,}023 & 6 \\
-$\W$, odd $H\ge 11$ & \code{WZ9_B2W3_B4W2} & zone $K=9$ & 30{,}602 & 64 \\
-$\W$, odd $H\ge 11$ & \code{WZ9_B2W3_B3W3} & zone $K=9$ & 58{,}725 & 128 \\
+$\W$, $H\in\{1,3\}$ & \code{Small} & horizontal blocker \code{Block} + $1$ \code{Nat} literal \code{pack3} & 0 \\
+$\W$, odd $H\ge 5$ (outer/ctr) & \code{Cert.PackedWhiteB0}, \code{B2} & $2$ blind DAGs: $\B_1\W_4$ ($5{,}961$), $\B_3\W_2$ ($5{,}756$); $2{,}179$ steps & 11{,}717 \\
+$\W$, $H=5$ ($\B_2\W_2$) & \code{TinyFive} (Git-tracked) & fresh \code{tools/synth5.cpp} exact BST (\code{read76}), $0$ legacy seeds & 71 \\
+$\W$, $H=7$ ($\B_2\W_3$) & \code{Cert.SevenAtFive} & exact BST (\code{read76}), down from $14{,}124$ rows & 1{,}666 \\
+$\W$, odd $H\ge 9$ ($7$ binds) & \code{Cert.PackedBind*} ($5$ shards) & $7$ blind DAGs ($4{,}833$ at $4$-ply + $2{,}457$ at $6$-ply; $1{,}208$ steps) & 7{,}290 \\
+$\W$, odd $H\ge 9$ (centre) & \code{Cert.HighClaim}, \code{NineCenter} & $K=7$ ($163+721$, transposed) + $H=9$ ($1{,}185$) + $K=9$ ($1{,}288$) & 3{,}357 \\
+$\W$, odd $H\ge 9$ (wings) & \code{Cert.Left0}--\code{9}, \code{Right0}--\code{9}, \code{WingSides} & $7\times K=7$ ($3{,}268$) + $3\times H=9$ ($10{,}432$) + $3\times K=9$ ($20{,}075$) & 33{,}775 \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Total} (first player $3{,}365$, second player $138{,}854$)} & \textbf{142{,}219} & \textbf{349} \\
+\multicolumn{3}{@{}l}{\textbf{Total} ($23{,}959$ blind DAG nodes + $38{,}869$ BST rows; plus $4{,}734$ line steps)} & \textbf{62{,}828} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Odd-height and repository-wide ledger comparing \code{v1.4.0} (legacy sharded \code{C4W5.Odd.*}) against \code{v1.5.0} (\code{C4W5.OddCompact}). For cached odd \code{.olean}s, the $4$ retained shared BST framework modules (\code{ClaimBitsGen}, \code{FastKey}, \code{RealGen}, \code{ZoneFastGen}) are unchanged; the row compares the $117$ retired legacy odd \code{.olean}s ($37.79$\,MiB; $41.41$\,MiB incl.\ shared framework) against the $32$ new cached \code{Cert.*} \code{.olean}s ($2.47$\,MiB).}
+\label{tab:odd-v14-v15}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\textbf{Metric} & \textbf{\code{v1.4.0}} & \textbf{\code{v1.5.0}} & \textbf{Change} \\
+\midrule
+Odd-height stored positions / DAG nodes & 142{,}219 & 62{,}828 & $-55.8\%$ ($2.26\times$) \\
+Odd-height Lean modules (incl.\ generated shards) & 122 & 44 & $-78$ ($-63.9\%$) \\
+Odd-height source archive (\code{c4w5-odd-source.zip}) & 1.22\,MiB (114 mods) & 548.7\,KiB (32 mods) & $-56.1\%$ ($2.28\times$) \\
+Retired vs.\ new cached odd \code{.olean}s (uncomp.) & 37.79\,MiB (117 mods) & 2.47\,MiB (32 mods) & $-93.5\%$ ($15.3\times$) \\
+\midrule
+Total repository Lean modules (Paper~1 + Paper~2) & 1{,}386 & 1{,}308 & $-78$ ($-5.6\%$) \\
+Linux replay cache (\code{c4w5-linux-x86_64-replay-cache.zip}) & 211.50\,MiB & 201.76\,MiB & $-9.75$\,MiB \\
+\code{quick} replay split (cold-compiled / cached objects) & 171 / 1{,}215 & 178 / 1{,}130 & $+7$ fresh / $-85$ cached \\
+Audited public endpoints (\code{CheckEndpoints.lean}) & 46 & 50 & $+4$ odd endpoints \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1141,7 +1365,7 @@ At the top of the wall $\B$ must not cover: on the boards of height $10$ and $12
 \subsection{How each position is closed}
 \label{sec:coverage}
 
-Every position in \cref{tab:spine}, and every first reply at $T(0)$, is closed in the active \code{v1.4.0} proof by one of four methods: a finite certificate on the real board (``tree''), a fixed-zone certificate (\cref{thm:zones}), a zero-shard analytic proof (\code{STopZero} in \cref{sec:stopzero} and \code{LongWallZero} in \cref{sec:longwallzero}), or a clear-cut stretch certificate (\cref{thm:stretch}, retained only for \code{SG3}). \Cref{tab:coverage} gives the complete assignment, and \cref{fig:gwedge} shows the two-parameter family $G(b)$.
+Every position in \cref{tab:spine}, and every first reply at $T(0)$, is closed in the active \code{v1.4.0}--\code{v1.5.0} proof by one of four methods: a finite certificate on the real board (``tree''), a fixed-zone certificate (\cref{thm:zones}), a zero-shard analytic proof (\code{STopZero} in \cref{sec:stopzero} and \code{LongWallZero} in \cref{sec:longwallzero}), or a clear-cut stretch certificate (\cref{thm:stretch}, retained only for \code{SG3}). \Cref{tab:coverage} gives the complete assignment, and \cref{fig:gwedge} shows the two-parameter family $G(b)$.
 
 \begin{table}[!htbp]
 \centering
@@ -1490,7 +1714,7 @@ At every even height $h\ge 2$, the first player does not lose.
 \lean{C4W5.black_nonloss_five_columns}
 \end{theorem}
 
-With \cref{prop:white-even} this gives the draw at every positive even height \leanref{C4W5.five_columns_even_draw}. \Cref{tab:even-certs} traces the progression across releases from the $1{,}656$-shard \code{v1.0.0} tables through the $137$-shard \code{v1.2.0}--\code{v1.3.4} static-projection benchmark (whose per-bank breakdown is retained in \cref{tab:proj-stats}) to the active \code{v1.4.0} zero-shard, zero-table analytic closures \code{STopZero} and \code{LongWallZero}.
+With \cref{prop:white-even} this gives the draw at every positive even height \leanref{C4W5.five_columns_even_draw}. \Cref{tab:even-certs} traces the progression across releases from the $1{,}656$-shard \code{v1.0.0} tables through the $137$-shard \code{v1.2.0}--\code{v1.3.4} static-projection benchmark (whose per-bank breakdown is retained in \cref{tab:proj-stats}) to the active \code{v1.4.0}--\code{v1.5.0} zero-shard, zero-table analytic closures \code{STopZero} and \code{LongWallZero}.
 
 \begin{table}[!htbp]
 \centering
@@ -1505,10 +1729,10 @@ With \cref{prop:white-even} this gives the draw at every positive even height \l
 \code{v1.1.0} (\code{STopZero}+\code{SG5}+\code{SGZ5R}) & \code{top_all_ge3} + 3 stretch tables & 1{,}708{,}021 & 493{,}172 & 1{,}484 \\
 \code{v1.2.0}--\code{v1.3.4} (\code{SG5Zero}+\code{SGZZero}) & \code{g5_tight}, \code{g5_mid}, \code{g5_wide} (archived) & 257{,}149 & 0 & 137 \\
 \midrule
-\code{v1.4.0} \code{STopZero} (active, 7 mods) & \code{top_all_ge3} ($\forall m\ge 3$, 4-line parity) & 0 & 0 & 0 \\
-\code{v1.4.0} \code{LongWallZero} (active, 100 mods) & \code{from_G}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide} ($\forall b\ge 5$) & 0 & 0 & 0 \\
+\code{v1.4.0}--\code{v1.5.0} \code{STopZero} (active, 7 mods) & \code{top_all_ge3} ($\forall m\ge 3$, 4-line parity) & 0 & 0 & 0 \\
+\code{v1.4.0}--\code{v1.5.0} \code{LongWallZero} (active, 100 mods) & \code{from_G}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide} ($\forall b\ge 5$) & 0 & 0 & 0 \\
 \midrule
-\textbf{Active \code{v1.4.0} total} & \textbf{All $\Top(m)$ and $G(b)$ ($b\ge 5$) endpoints} & \textbf{0} & \textbf{0} & \textbf{0} \\
+\textbf{Active \code{v1.4.0}--\code{v1.5.0} total} & \textbf{All $\Top(m)$ and $G(b)$ ($b\ge 5$) endpoints} & \textbf{0} & \textbf{0} & \textbf{0} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1533,7 +1757,7 @@ With \cref{prop:white-even} this gives the draw at every positive even height \l
 \end{tabularx}
 \end{table}
 
-In the active \code{v1.4.0} proof, all $100$ \code{LongWallZero} modules and all $7$ \code{STopZero} modules live directly in Git, cold-compile from source during every \code{quick} replay, and pass standalone \code{leanchecker -v} kernel replay with zero external table archives. The \code{SG3} entry in \cref{fig:gwedge} is the sole remaining unbounded stretch certificate ($106$ archived modules). The final dependency audit traces the even-height theorem through \code{C4W5.Compact.stretch_families} directly to \code{C4W5.Compact.STopZero.top_all_ge3}, \code{SG3LongPacked.g3_all}, and \code{C4W5.Compact.LongWallZero.g5_tight}, \code{g5_mid} and \code{g5_wide} (each a one-line corollary of \code{LongWallZero.from_G}). Earlier baselines --- the $37$-family build ($12{,}554$ modules), \code{v1.0.0} ($3{,}204$ modules, $1{,}656$ long-range shards), \code{v1.1.0} ($3{,}002$ modules, $1{,}484$ shards), and \code{v1.2.0}--\code{v1.3.4} ($137$ projection shards) --- remain preserved under their respective tags.
+In the active \code{v1.4.0}--\code{v1.5.0} proof, all $100$ \code{LongWallZero} modules and all $7$ \code{STopZero} modules live directly in Git, cold-compile from source during every \code{quick} replay, and pass standalone \code{leanchecker -v} kernel replay with zero external table archives. The \code{SG3} entry in \cref{fig:gwedge} is the sole remaining unbounded stretch certificate ($106$ archived modules). The final dependency audit traces the even-height theorem through \code{C4W5.Compact.stretch_families} directly to \code{C4W5.Compact.STopZero.top_all_ge3}, \code{SG3LongPacked.g3_all}, and \code{C4W5.Compact.LongWallZero.g5_tight}, \code{g5_mid} and \code{g5_wide} (each a one-line corollary of \code{LongWallZero.from_G}). Earlier baselines --- the $37$-family build ($12{,}554$ modules), \code{v1.0.0} ($3{,}204$ modules, $1{,}656$ long-range shards), \code{v1.1.0} ($3{,}002$ modules, $1{,}484$ shards), and \code{v1.2.0}--\code{v1.3.4} ($137$ projection shards) --- remain preserved under their respective tags.
 
 % ===== sec7_formal.tex =====
 \section{The formalization}
@@ -1546,9 +1770,9 @@ The Lean development has three mathematical parts, all on toolchain \code{leanpr
 \begin{itemize}
   \item \emph{The ceiling-free strip}: the self-contained file \code{FiveColumnsInfinite_PureCore.lean}, which uses only Lean's core library and no certificates.
   \item \emph{Even heights}: the compact development preserves the public theorem and the reductions of \cref{sec:tools}. In \code{v1.4.0}, its long-range closure is supplied by the zero-shard analytic proofs \code{STopZero} ($7$ modules) and \code{LongWallZero} ($100$ modules, retiring the $166$-module \code{SG5Zero}/\code{SGZZero} projection tables), together with \code{SG3} (\cref{tab:even-certs}).
-  \item \emph{Odd heights}: the package adds the colour-polymorphic reductions (\code{C4W5Gen}), bitwise claim checkers, the $18$ certificate packages and the assembly \code{C4W5.Odd.Main}. The $13$ Lean files and three build-configuration files shared with the even development are byte-identical; the odd package adds only its own files.
+  \item \emph{Odd heights}: in \code{v1.5.0}, the unified architecture \code{C4W5.OddCompact} ($39$ modules: $7$ Git-tracked fresh-compiled core, blind-roof, \code{PackedBlind}, \code{Small}, \code{TinyFive} and assembly modules plus $32$ archive-backed \code{C4W5.OddCompact.Cert.*} shards) reuses the $4$ retained shared BST framework modules (\code{C4W5.Odd.ClaimBitsGen}, \code{FastKey}, \code{RealGen}, \code{ZoneFastGen}) and exports the backward-compatible \code{C4W5Gen} API through \code{C4W5.Odd.Main} ($44$ odd modules total, retiring $117$ legacy odd modules including \code{OddBlackController}, \code{OddBlackExplicit}, \code{OddWhite} and all $114$ \code{C4W5.Odd.Gen.*} shards).
 \end{itemize}
-The final file \code{C4W5/FiveColumnsUnified.lean} imports \code{C4W5.Even} and \code{C4W5.Odd.Main} and proves \cref{thm:main-finite} by applying \code{C4W5Gen.five_columns_draw_of_even} to \code{C4W5.five_columns_even_draw}. The proof-dependency audit confirms that the even theorem uses \code{STopZero.top_all_ge3}, \code{SG3LongPacked.g3_all}, and \code{LongWallZero.g5_tight}, \code{g5_mid} and \code{g5_wide} (each derived in one line from \code{LongWallZero.from_G}); these are proof dependencies, not merely imported modules.
+The final file \code{C4W5/FiveColumnsUnified.lean} imports \code{C4W5.Even} and \code{C4W5.Odd.Main} and proves \cref{thm:main-finite} by applying \code{C4W5Gen.five_columns_draw_of_even} to \code{C4W5.five_columns_even_draw}, tracing odd heights directly to \code{C4W5.OddCompact.five_all_odd_draw}. The proof-dependency audit confirms that the even theorem uses \code{STopZero.top_all_ge3}, \code{SG3LongPacked.g3_all}, and \code{LongWallZero.g5_tight}, \code{g5_mid} and \code{g5_wide} (each derived in one line from \code{LongWallZero.from_G}); these are proof dependencies, not merely imported modules.
 
 \subsection{Public theorems}
 \label{sec:public}
@@ -1568,6 +1792,7 @@ The final file \code{C4W5/FiveColumnsUnified.lean} imports \code{C4W5.Even} and 
 \code{C4W5.five_columns_neither_player_wins} & for every \lst{h}, neither player has \lst{exists k, WinFor h p k (emptyBoard 5)} \\
 \code{C4W5.Compact.LongWallZero.from_G} & \lst{forall \{H b\}, H \% 2 = 0 -> 5 <= b -> 2*b+2 <= H -> C4W5.Safe H (C4W5.G b)} \\
 \code{C4W5.five_columns_even_draw} & \lst{forall \{h\}, 2 <= h -> h \% 2 = 0 -> IsDraw h (emptyBoard 5)} \\
+\code{C4W5.OddCompact.five_all_odd_draw} & \lst{forall m : Nat, IsDraw (2*m + 1) (emptyBoard 5)} \\
 \code{C4W5Gen.five_columns_odd_draw} & \lst{forall \{h\}, 1 <= h -> h \% 2 = 1 -> IsDraw h (emptyBoard 5)} \\
 \code{C4W5Gen.five_columns_zero_draw} & \lst{IsDraw 0 (emptyBoard 5)} \\
 \code{C4W5Gen.five_columns_draw_of_even} & the even statement implies \lst{forall h, IsDraw h (emptyBoard 5)} \\
@@ -1614,7 +1839,7 @@ The even-height theorem is also stated against a second copy of the rules. \code
 
 \subsection{How the certificates are checked}
 
-The formalization spans two generations of kernel-reduction checkers (both strictly via \code{decide +kernel}, never compiled code). The active odd-height packages, finite trees, fixed-zone tables and \code{SG3} are stored as balanced binary search trees of natural numbers mapping encoded positions to replies (or, for the controller certificates of \cref{sec:odd-black}, listing positions only); the archived \code{v1.2.0}--\code{v1.3.4} projection sidegames \code{SG5Zero} and \code{SGZZero} (superseded in \code{v1.4.0} by the table-free analytic proof \code{LongWallZero}) introduced delta-compressed radix-block banks \code{KeyBank} with one-shot hinted lookup \code{memAt}, paired with \code{checkCfgSpec} to verify static geometry in the kernel. Each certificate family has a Lean checker and a soundness theorem showing that \code{true} implies the closure condition and non-loss of the corresponding reduction in \cref{sec:tools}. Large certificates are split into chunks that are checked separately and merged. \Cref{app:kernel} details both encodings and the techniques that keep kernel evaluation fast.
+The formalization spans three generations of kernel-reduction checkers (all strictly via \code{decide +kernel}, never compiled code). First, the active odd-height BST shards (\code{TinyFive}, \code{SevenAtFive}, \code{HighClaim}, \code{NineCenter}, \code{WingSides}), the even-height finite trees and fixed-zone tables, and \code{SG3} are stored as balanced binary search trees of natural numbers mapping encoded positions to replies. Second, in \code{v1.5.0}, the $10$ odd-height blind-roof roots across $8$ \code{Cert.Packed*} shards use the $128$-bit \code{Nat}-packed \code{BlkTree} DAG kernel \code{C4W5.OddCompact.PackedBlind}, pairing $64$-entry \code{Nat} literal leaves with a $13$-bit analytic-exit micro-ISA. Third, the archived \code{v1.2.0}--\code{v1.3.4} projection sidegames \code{SG5Zero} and \code{SGZZero} (superseded in \code{v1.4.0} by the table-free analytic proof \code{LongWallZero}) introduced delta-compressed radix-block banks \code{KeyBank} with one-shot hinted lookup \code{memAt}, paired with \code{checkCfgSpec} to verify static geometry in the kernel. Each certificate family has a Lean checker and a soundness theorem showing that \code{true} implies the closure condition and non-loss of the corresponding reduction. Large certificates are split into chunks or ranges checked separately and merged. \Cref{app:kernel} details all three encodings and the techniques that keep kernel evaluation fast.
 
 \subsection{Build receipts and independent checks}
 \label{sec:receipts}
@@ -1629,19 +1854,19 @@ The formalization spans two generations of kernel-reduction checkers (both stric
 \textbf{Development} & \textbf{Target} & \textbf{Result} & \textbf{Axioms} \\
 \midrule
 ceiling-free strip & \code{FiveColumnsInfinite_PureCore.lean} & builds alone in 2.4\,s & \code{propext}, \code{Quot.sound} \\
-odd heights, $h=0$ & \code{C4W5.Odd.Main} & 1{,}117 of 1{,}117 jobs & three standard axioms \\
+odd heights, $h=0$ & \code{C4W5.OddCompact.C4W5OddCompact}, \code{C4W5.Odd.Main} & 44 odd modules (7 fresh Git \code{OddCompact.*} + \code{Odd.Main} + 4 retained BST framework + 32 archived \code{Cert.*} shards in 548.7\,KiB ZIP / 2.47\,MiB cached \code{.olean}s; 117 legacy odd modules retired); 62{,}828 stored entries ($-55.8\%$); standalone \code{leanchecker -v} passed & three standard axioms \\
 compact even heights & \code{STopZero}, \code{LongWallZero} & 7 analytic \code{STopZero} modules + 100 analytic \code{LongWallZero} modules (0 shards, 0 tables, 9{,}163 lines); standalone \code{leanchecker -v} passed on \code{LongWallZero} (100/100) and \code{StretchComplete} & three standard axioms \\
-unified finite heights & \code{C4W5.FiveColumnsUnified} & 1{,}273 Paper~1 modules (1{,}386 repository modules total including the companion edge-opening development, down from 1{,}452 in \code{v1.3.4}, retiring 166 \code{SG5Zero}/\code{SGZZero} modules and 9.18\,MB of source archives); \code{quick} replay (171 cold-compiled from source + 1{,}215 cached Linux objects, $-38.71$\,MiB) and \code{leanchecker -v} passed; all 46 audited endpoints kernel-accepted & three standard axioms \\
+unified finite heights & \code{C4W5.FiveColumnsUnified} & 1{,}195 Paper~1 modules (1{,}308 repository modules total including 113 companion edge-opening modules, down from 1{,}386 in \code{v1.4.0}); \code{quick} replay (178 cold-compiled from source + 1{,}130 cached Linux objects, 201.76\,MiB, $-9.75$\,MiB) and \code{leanchecker -v} passed; all 50 audited endpoints kernel-accepted & three standard axioms \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-In \code{v1.4.0}, the \code{quick} replay verifies all $1{,}386$ repository source hashes across five source archives (retiring \code{c4w5-sg5zero-source.zip} and \code{c4w5-sgzzero-source.zip}), imports $1{,}215$ verified cached Linux objects ($38.71$\,MiB smaller than \code{v1.3.4}), and cold-compiles all $171$ remaining core, theory and analytic modules directly from source --- including all $100$ \code{LongWallZero} modules, all $7$ \code{STopZero} modules, the \code{Contracts}/\code{StretchRoutes}/\code{StretchComplete} layer, the game rules, \code{SG3LongPacked.Main}, the unified theorem, and all $40$ companion edge-opening theory/entry modules. A fresh Lean process checks the public endpoint types and prints the axioms for all $46$ public declarations (including \code{C4W5.Compact.LongWallZero.from_G}, \code{C4W5.Compact.stretch_families}, \code{C4W5.five_columns_even_draw}, \code{C4W5.five_columns_draw} and \code{C4W5.five_columns_neither_player_wins}); each depends strictly on a subset of \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Standalone \code{leanchecker -v} independently replays \code{C4W5.Compact.LongWallZero} ($100/100$ modules), \code{C4W5.Compact.StretchComplete}, and \code{C4W5.FiveColumnsUnified}.
+In \code{v1.5.0}, the \code{quick} replay verifies all $1{,}308$ repository source hashes across five source archives (with \code{c4w5-odd-source.zip} shrunk from $1.22$\,MiB / $114$ modules to $548.7$\,KiB / $32$ modules, while the other four source archives stay byte-identical), imports $1{,}130$ verified cached Linux objects ($201.76$\,MiB, $9.75$\,MiB smaller compressed and $35.32$\,MiB smaller uncompressed across retired vs.\ new cached odd \code{.olean}s than \code{v1.4.0}), and cold-compiles all $178$ remaining core, theory and analytic modules directly from source --- including all $7$ Git-tracked \code{C4W5.OddCompact.*} modules (\code{Helpers}, \code{BlindRoof}, \code{PackedBlind}, \code{Small}, \code{TinyFive}, \code{OddCompactInterface}, \code{C4W5OddCompact}) plus \code{C4W5.Odd.Main}, all $100$ \code{LongWallZero} modules, all $7$ \code{STopZero} modules, the \code{Contracts}/\code{StretchRoutes}/\code{StretchComplete} layer, the game rules, \code{SG3LongPacked.Main}, the unified theorem, and all $40$ companion edge-opening theory/entry modules. A fresh Lean process checks the public endpoint types and prints the axioms for all $50$ public declarations (including \code{C4W5.OddCompact.five_all_odd_draw}, \code{C4W5Gen.five_columns_odd_draw}, \code{C4W5Gen.odd_black_nonloss}, \code{C4W5Gen.odd_white_nonloss}, \code{C4W5.Compact.LongWallZero.from_G}, \code{C4W5.Compact.stretch_families}, \code{C4W5.five_columns_even_draw}, \code{C4W5.five_columns_draw} and \code{C4W5.five_columns_neither_player_wins}); each depends strictly on a subset of \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Standalone \code{leanchecker -v} independently replays \code{C4W5.OddCompact.C4W5OddCompact}, \code{C4W5.Odd.Main}, \code{C4W5.Compact.LongWallZero} ($100/100$ modules), \code{C4W5.Compact.StretchComplete}, and \code{C4W5.FiveColumnsUnified}.
 
 Independently of the final build:
 \begin{itemize}
-  \item all $18$ odd-height certificate packages were regenerated by an independent C++ program, bit for bit, with matching SHA-256 digests;
-  \item all five remaining public source archives reproduce bit for bit via \code{scripts/pack_sources.py}, and the archived \code{v1.2.0}--\code{v1.3.4} self-contained Python controllers for \code{SG5Zero} ($197$/$258$ nodes) and \code{SGZZero} ($249$ nodes) continue to pass independent finite-closure verification with zero counterexamples alongside the independent C++ real-board replayers ($20{,}594{,}662$ tight and $58{,}408{,}974$ mid positions);
+  \item the $71$-row $H=5$ exact certificate \code{C4W5.OddCompact.TinyFive} reproduces bit for bit from the self-contained $171$-line C++17 solver \code{tools/synth5.cpp} (\code{-DHEIGHT=5 1 2 11}) with zero legacy opening policies as input;
+  \item all five public source archives reproduce bit for bit via \code{scripts/pack_sources.py}, and the archived \code{v1.2.0}--\code{v1.3.4} self-contained Python controllers for \code{SG5Zero} ($197$/$258$ nodes) and \code{SGZZero} ($249$ nodes) continue to pass independent finite-closure verification with zero counterexamples alongside the independent C++ real-board replayers ($20{,}594{,}662$ tight and $58{,}408{,}974$ mid positions);
   \item an independent exhaustive verifier, rewritten from the \code{STopZero} specification without sharing code, checked Black's strategy against all White play at every even height from $H=6$ to $40$ ($m=3$ to $20$), testing every fallback column choice, with zero losses (and verified that deliberately broken variants are caught);
   \item the project source audit found no \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{ofReduceBool}, \code{trustCompiler} or \code{extern};
   \item an independent solver, written from scratch and sharing no code with the project, reproduced every game value quoted in \cref{sec:odd,sec:even-black} (\cref{app:recheck}).
@@ -1661,7 +1886,7 @@ The mathematics, search programs and Lean proofs were produced by the AI systems
   \item \emph{Six columns.} Tromp's table gives second-player wins on the $6\times4$, $6\times6$ and $6\times8$ boards, a draw on $6\times5$, and first-player wins on $6\times7$ and $6\times9$ \cite{tromp2026}. The value depends on the height, so a general theorem for six columns would have to prove wins, not only non-loss. Shift-down, claims and zones are stated for non-loss; whether stretching and zones can certify forced wins is open.
   \item \emph{Is stretching needed?} The counterexamples of \cref{sec:counterexamples} force the main line $333$ for strategies that use the same opening at every height, and along it $\W$ can build walls of every height. We do not know whether a strategy that depends on the height, or a different invariant, avoids unbounded walls and hence stretching.
   \item \emph{A readable strategy for the first player at even heights.} The other five cases have strategies that fit on a page. For the first player at even heights, the proof still has a substantial certificate component. A short description, even one that is not formalized, would be a real improvement.
-  \item \emph{Further compression.} With both $\Top(m)$ (\code{STopZero}) and all $G(b)$ for $b\ge 5$ (\code{LongWallZero}) now closed purely analytically with zero shards and zero tables in \code{v1.4.0} (down from $1{,}656$ shards in \code{v1.0.0}, $1{,}484$ in \code{v1.1.0}, and $137$ projection shards in \code{v1.2.0}--\code{v1.3.4}), the sole remaining unbounded stretch certificate is \code{SG3} ($106$ archived modules). Replacing \code{SG3} (and the remaining fixed-zone/finite roots) by purely analytic invariants remains an attractive goal.
+  \item \emph{Further compression.} With both $\Top(m)$ (\code{STopZero}) and all $G(b)$ for $b\ge 5$ (\code{LongWallZero}) closed purely analytically with zero shards and zero tables in \code{v1.4.0}, and with \code{v1.5.0} (\code{C4W5.OddCompact}) replacing $117$ legacy odd-height modules by $10$ bit-packed blind-roof DAGs ($179.8\times$ \code{.olean} compression) plus $71$-row \code{TinyFive} and compact BST shards ($-55.8\%$ stored odd entries), the remaining certificate targets are \code{SG3} ($106$ archived modules), the even fixed-zone/finite roots, and the $37{,}132$-row $H\ge 9$ odd-height centre and wing BSTs. Replacing these remaining tables by purely analytic invariants or tighter blind roofs remains an attractive goal.
   \item \emph{Strategies on the strip, formally.} \Cref{lem:koenig} is proved on paper only. Formalizing it would turn \cref{thm:main-inf} into a statement about strategies for infinite play.
 \end{enumerate}
 
@@ -1728,8 +1953,8 @@ GPT and Claude.
 \newblock \url{https://github.com/wugang6812/narrow-connect-four/blob/v0.3.0/papers/algorithm-en.pdf}.
 
 \bibitem{c4w5archive}
-Lean~4 sources, certificates and kernel acceptance logs for five-column Connect Four at all heights (\code{v1.4.0}; earlier releases \code{v1.0.0}--\code{v1.3.4} are preserved under their own tags).
-\newblock \url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.4.0}.
+Lean~4 sources, certificates and kernel acceptance logs for five-column Connect Four at all heights (\code{v1.5.0}; earlier releases \code{v1.0.0}--\code{v1.4.0} are preserved under their own tags).
+\newblock \url{https://github.com/wugang6812/five-column-connect-four/releases/tag/v1.5.0}.
 
 \end{thebibliography}
 
@@ -1741,11 +1966,11 @@ Lean~4 sources, certificates and kernel acceptance logs for five-column Connect 
 \section{Making the kernel do the work}
 \label{app:kernel}
 
-Every certificate is checked by kernel reduction (\code{decide +kernel}), never by compiled code (\code{native_decide}). The kernel reduces terms lazily and has fast arithmetic only for natural-number literals, so the checkers are written to keep all data in literals and to force evaluation early. This appendix describes both generations of kernel checkers used in the formalization.
+Every certificate is checked by kernel reduction (\code{decide +kernel}), never by compiled code (\code{native_decide}). The kernel reduces terms lazily and has fast arithmetic only for natural-number literals, so the checkers are written to keep all data in literals and to force evaluation early. This appendix describes all three generations of kernel checkers used in the formalization.
 
 \subsection{Binary search tree checkers for finite trees, zones and clear-cut stretching}
 
-All $18$ odd-height packages, the even-height finite trees and fixed-zone tables, and \code{SG3} use the following balanced binary search tree architecture:
+The active odd-height BST certificates (\code{TinyFive}, \code{SevenAtFive}, \code{HighClaim}, \code{NineCenter} and \code{WingSides}, decoded from compact \code{Nat} bitstreams via \code{read76}/\code{read84}), the even-height finite trees and fixed-zone tables, and \code{SG3} use the following balanced binary search tree architecture:
 \begin{itemize}
   \item \emph{Positions.} A position is ten natural numbers: for each column a bit mask of its black stones and its height. The mask of white stones is $(2^{h_c}-1)\oplus b_c$. A four is detected by eleven bitwise conjunctions of shifted masks, and a lemma proves that this test agrees with $\HasFour$ \leanref{hasFourF_iff}.
   \item \emph{Forcing.} A continuation-passing helper \code{force n f} matches on the literal \code{n} before \code{f} runs, so that the kernel's arithmetic on literals evaluates it instead of unfolding definitions.
@@ -1753,6 +1978,17 @@ All $18$ odd-height packages, the even-height finite trees and fixed-zone tables
   \item \emph{Claims.} The twelve non-vertical lines through a cell are checked by six scans of four-column windows over the masks \leanref{checkLinesG}; the same code serves both parity regimes \leanref{fastOdd_sound, fastEven_sound}.
   \item \emph{Stretching.} To test membership up to stretching, the checker proposes an un-stretched position and verifies it by stretching it forward again \leanref{normAt, stretchPos}, so the search for the preimage need not be trusted.
   \item \emph{Modules.} A large certificate is cut into chunks of at most $512$ positions. The chunks live in data modules (as subtrees declared \code{noncomputable}, so that no compiled code is generated for them; kernel reduction is unaffected); each chunk is checked by its own kernel theorem in a check module, and merge theorems combine the results along the top of the search tree. The check modules can be built one at a time to bound memory.
+\end{itemize}
+
+\subsection{128-bit \texorpdfstring{\code{Nat}}{Nat}-packed \texorpdfstring{\code{BlkTree}}{BlkTree} kernel checker for odd-height blind DAGs (\texorpdfstring{\code{PackedBlind}}{PackedBlind})}
+\label{app:kernel-packed}
+
+Release \code{v1.5.0} introduces a third kernel-reduction checker architecture in \code{C4W5.OddCompact.PackedBlind} tailored to the $D=4,\,L=5$ blind-roof DAGs of \cref{sec:odd}. Like the BST and \code{KeyBank} checkers, it runs strictly under \code{decide +kernel} with zero \code{native_decide} and zero extra axioms, while compressing $159.7$\,MiB of unpacked DAG \code{.olean} files down to $0.89$\,MiB ($179.8\times$):
+\begin{itemize}
+  \item \emph{$30$-bit stride-$6$ bitboard and on-the-fly defender derivation.} A $5\times 5$ virtual board is represented by heights \code{H5} and two $30$-bit masks $(d,a)$ at bit index $6c+r$ ($c\in\{0,\dots,4\}$, $r\in\{0,\dots,4\}$), linked to \code{Board 5} by \code{Match5}. Defender mask $d$ tracks only rows $0\dots 3$ (\code{visMask = 0x0F3CF3CF}), and is omitted from storage: \code{deriveD} reconstructs $d = \mathrm{fillVis5}(h)\oplus(a\mathbin{\&}\mathrm{visMask})$ from $(h,a)$ in two bitwise operations, while \code{gaps5 d a} computes all \code{Gap4} bits simultaneously via \code{nonBotVis = 0x0E38E38E}.
+  \item \emph{Flat \code{BlkTree} binary trees of $64$-entry \code{Nat} literals.} Both \code{dag.entries} ($128$~bits per slot, $8{,}192$~bits per leaf) and \code{dag.lines} ($20$~bits per slot, $1{,}280$~bits per leaf) are stored as shallow binary trees \code{BlkTree} whose leaves are single \code{Nat} literals marked \code{private noncomputable def}. Lookup \code{BlkTree.get 8 (k >>> 6)} traverses at most eight binary branches in WHNF and extracts the target slot with one shift and one mask (\code{PackedDag.getEntry}, \code{PackedDag.getLine}), avoiding both linear list indexing and large inductive \code{.olean} serialization.
+  \item \emph{Zero-table analytic exit opcodes inside \code{checkOppCode}.} Every $16$-bit \code{ReplyCode} lane pairs a $3$-bit kind with a $13$-bit \code{OppCode} (or immediate \code{hasFourVis} defender win at \code{kind = 6}). Codes $0\dots 191$ discharge terminal branches directly in arithmetic without allocating a DAG node: $0$ checks \code{safeForever5 d} ($17$ low lines plus $12$ crossing diagonals, monotonic via \code{safeForever5_mono}); $1$ checks \code{isFull5 && clearFreeze5}; $2\dots 6$ run \code{oneColLeftLoop}; $64\dots 127$ verify a double-threat fork \code{isFork3Pair}; $128\dots 191$ verify a forced $1$-move threat \code{lineWin1}. Codes $\ge 192$ either verify an exact $(h,d,a)$ match at \code{dag.getEntry (opp - 192)} or follow up to four deduplicated forcing steps in \code{dag.lines} (starting from fuel $5$ in \code{checkReplyCode}).
+  \item \emph{Chunked kernel verification and lifting.} Each DAG shard partitions $0\le k < \mathrm{dag}.N$ into contiguous ranges checked individually by \code{checkRange dag lo len = true} via \code{decide +kernel}, merges them by \code{cr_join}, and calls \code{packed_to_book} to produce a proof of \code{BlindBook4 tgt root} through the closed invariant \code{BlindOK}.
 \end{itemize}
 
 \subsection{Reusable fast kernel checkers from the \texorpdfstring{\code{v1.2.0}--\code{v1.3.4}}{v1.2.0--v1.3.4} \texorpdfstring{\code{SG5Zero}}{SG5Zero}/\texorpdfstring{\code{SGZZero}}{SGZZero} benchmark}
@@ -1817,7 +2053,7 @@ $5\times7$ & $2$ & draw & \\
 $5\times5$ & $23$; \ $22$ & $\B$ wins; \ draw & the switch at height $5$ (\cref{sec:odd-white}) \\
 $5\times7$ & $23$; \ $22$ & draw; \ draw & \\
 $5\times9$ & $23$; \ $22$ & draw; \ $\B$ wins & neither reply works at every odd height \\
-$5\times5$, $5\times7$, $5\times9$ & $12$; \ $32$ & draw; \ draw & replies to $\B_1$ and $\B_3$ \\
+$5\times5$, $5\times7$, $5\times9$ & $12$; \ $32$ & draw; \ draw & replies to $\B_1$ (legacy \code{v1.0.0}--\code{v1.4.0}; \code{v1.5.0} proves $\B_1\W_4$ non-losing via \code{bookWhiteB0}) and $\B_3$ \\
 \midrule
 $5\times10$, $5\times12$ & $333\,(22)^3\,14$ & $\B$ wins & $\Side(3,1)$ \\
 $5\times10$, $5\times12$ & $333\,(22)^3\,34$ & draw & $\Side(3,3)$ \\
@@ -1866,12 +2102,15 @@ Zones (\cref{thm:zones}) & \code{Theory/ZoneGen}, \code{Theory/ClaimLeafBridge} 
 Versions for $\B$ as defender & \code{Theory/ShiftDown}, \code{Theory/Claim}, \code{Theory/Zone}, \code{Theory/ZoneL} & \code{exists_exceptional_in_line}, \code{claim_safe}, \code{zone_safeL} \\
 Clear-cut stretching (\cref{lem:stretchA}--\cref{thm:sz}) & \code{Theory/Stretch}, \code{Theory/StretchB}, \code{Theory/StretchGame}, \code{Theory/StretchZone} & \code{Landmark}, \code{ClearCut}, \code{stretch}, \code{hasFour_stretch_iff}, \code{SEq}, \code{SEq.play}, \code{exists_variant}, \code{stretch_safe}, \code{stretch_safeL}, \code{SZCert}, \code{zoneCert2_of_sz}, \code{sz_safe} \\
 Gap compression and $D\ge 8$ static geometry (\cref{def:gap-proj,def:static-union-inter}, \cref{thm:d8-stable}) & \code{Compact/SG5Zero/Geometry}, \code{Compact/SGZZero/Geometry}, \code{CfgSpecs} (tag \code{v1.3.4}) & \code{projCellW}, \code{projLineW}, \code{projCellB}, \code{checkWAtD}, \code{checkTLEntry}, \code{checkCfgSpec}, \code{projCellW_low_eq8}, \code{projCellW_high_eq8}, \code{projLineW_in_W}, \code{c0_spec}--\code{c3_spec}, \code{z0_spec}, \code{z1_spec} \\
-Checkers and keys (\cref{app:kernel}) & \code{Odd/FastKey}, \code{Odd/ClaimBitsGen}, \code{Odd/RealGen}, \code{Odd/ZoneFastGen} & \code{key9}, \code{raw_sound}, \code{fastOdd_sound}, \code{fastEven_sound}, \code{safeP_of_real_tree}, \code{zone_safeP_of_tree} \\
+Checkers and keys (\cref{app:kernel}) & \code{Odd/FastKey}, \code{Odd/ClaimBitsGen}, \code{Odd/RealGen}, \code{Odd/ZoneFastGen}, \code{OddCompact/Helpers} & \code{key9}, \code{raw_sound}, \code{fastOdd_sound}, \code{fastEven_sound}, \code{safeP_of_real_tree}, \code{zone_safeP_of_tree}, \code{read76}, \code{read84} \\
+Blind roof invariant (\cref{def:blind-roof,def:watchlock}, \cref{thm:blind-roof}) & \code{OddCompact/BlindRoof} & \code{Gap4}, \code{Locked4}, \code{PossHigh4}, \code{CrossCand4}, \code{Clear4}, \code{FreezeCand4}, \code{ClearFreeze4}, \code{BlindClosed4}, \code{BlindBook4}, \code{blindBook4_defend}, \code{blindBook4_defend_move} \\
+128-bit \code{Nat}-packed blind DAG kernel (\cref{sec:odd-packed}, \cref{app:kernel-packed}) & \code{OddCompact/PackedBlind}, \code{OddCompact/Cert/Packed*} & \code{H5}, \code{Match5}, \code{BlkTree}, \code{PackedDag}, \code{deriveD}, \code{safeForever5}, \code{checkOppCode}, \code{checkReplyCode}, \code{checkRange}, \code{cr_join}, \code{BlindOK}, \code{packed_to_book} \\
+Small odd heights \& $H=5$ \code{TinyFive} (\cref{sec:odd-black,sec:odd-white}) & \code{OddCompact/Small}, \code{OddCompact/TinyFive} & \code{small_black}, \code{small_white}, \code{small_draw}, \code{tinyFiveWord}, \code{tinyFiveDag}, \code{tinyFiveChecked}, \code{playM}, \code{b1_white_five} \\
+Odd $H=7$ \& $H\ge 9$ BST shards (\cref{sec:odd-white}) & \code{OddCompact/Cert/SevenAtFive}, \code{HighClaim}, \code{NineCenter}, \code{Left0}--\code{9}, \code{Right0}--\code{9}, \code{WingSides} & \code{b1_white_seven}, \code{transposed}, \code{high_three}, \code{center_all}, \code{side_left}, \code{side_right} \\
 Projection-sidegame kernel checkers (\cref{app:kernel-v12}) & \code{Compact/SG5Zero/Check}, \code{Compact/SGZZero/Check} (tag \code{v1.3.4}) & \code{KeyBank}, \code{Contains}, \code{memAt}, \code{memAt_sound}, \code{decodeKey}, \code{decodeKey_recKey}, \code{checkOutcome}, \code{checkCol}, \code{checkKey}, \code{checkBlock_sound} \\
-First player, odd heights (\cref{thm:odd-black}) & \code{Odd/OddBlackController}, \code{Odd/OddBlackExplicit} & \code{oddBlackCap4Line}, \code{oddBlackRealReply}, \code{oddBlackZoneCapReply}, \code{odd_black_nonloss} \\
-Second player, odd heights (\cref{thm:odd-white}) & \code{Odd/OddWhite} & \code{empty_white_safe_of}, \code{b2w3_white_safe_of}, \code{odd_white_nonloss} \\
+Odd-height assembly (\cref{thm:odd-black,thm:odd-white}, active \code{v1.5.0}; legacy odd tables archived at \code{v1.4.0}) & \code{OddCompact/OddCompactInterface}, \code{OddCompact/C4W5OddCompact}, \code{Odd/Main} & \code{OddBlindBooks}, \code{oddBlindBooks}, \code{odd_black_all_of}, \code{odd_white_all_of}, \code{five_all_odd_draw_of}, \code{five_all_odd_draw}, \code{odd_black_nonloss}, \code{odd_white_nonloss} \\
 \code{STopZero} zero-shard wall-top proof (\cref{sec:stopzero}) & \code{Compact/STopZero/*} & \code{GrabInv}, \code{grabInv_safe}, \code{top_of_Dj}, \code{d_last_safe}, \code{d0_safe}, \code{d1_safe}, \code{absCol}, \code{SG.live}, \code{SG.level}, \code{SG.flanks}, \code{SG.inSafe}, \code{SG.stateClosed_of_lt}, \code{d_mid_safe}, \code{top_all_ge3} \\
-\code{LongWallZero} zero-table $G(b)$ ($b\ge 5$) proof (\cref{sec:longwallzero}, active \code{v1.4.0}) & \code{Compact/LongWallZero.lean}, \code{Compact/LongWallZero/*} & \code{Phase5.P}, \code{root}, \code{special}, \code{Phase5.safe}, \code{Roof.tall_fourth}, \code{Slope.high}, \code{Triangle.Track}, \code{Triangle.line}, \code{Shield.Post}, \code{Shield.early_swap}, \code{PreUCap.intercept}, \code{safe_cone}, \code{safe_track}, \code{LongWallZero.from_G}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide} \\
+\code{LongWallZero} zero-table $G(b)$ ($b\ge 5$) proof (\cref{sec:longwallzero}, active since \code{v1.4.0}) & \code{Compact/LongWallZero.lean}, \code{Compact/LongWallZero/*} & \code{Phase5.P}, \code{root}, \code{special}, \code{Phase5.safe}, \code{Roof.tall_fourth}, \code{Slope.high}, \code{Triangle.Track}, \code{Triangle.line}, \code{Shield.Post}, \code{Shield.early_swap}, \code{PreUCap.intercept}, \code{safe_cone}, \code{safe_track}, \code{LongWallZero.from_G}, \code{g5_tight}, \code{g5_mid}, \code{g5_wide} \\
 \code{SG5Zero} projection benchmark (\cref{sec:sg5zero}, archived \code{v1.3.4}) & \code{Compact/SG5Zero/*} (tag \code{v1.3.4}) & \code{BoardGeom}, \code{realRow}, \code{potExc_to_ex}, \code{bad_sound}, \code{stop_B/C/L/D_sound}, \code{movingDiag_col_sound}, \code{checkOutcome_exit_sound}, \code{PInvAt}, \code{pInv_safe}, \code{root_pInv}, \code{g5_tight}, \code{g5_mid} \\
 \code{SGZZero} wide-gap projection benchmark (\cref{sec:sgzzero}, archived \code{v1.3.4}) & \code{Compact/SGZZero/*} (tag \code{v1.3.4}) & \code{BoardGeom}, \code{tags_hi}, \code{potExc_to_ex}, \code{checkOutcome_exit_sound}, \code{ZInvAt}, \code{zInv_safe}, \code{root_zInv}, \code{g5_wide} \\
 Even-height assembly (\cref{thm:even-black}) & \code{Compact/*} & \code{T_safe_pos}, \code{T0_safe}, \code{wall_family_safe}, \code{stretch_families}, \code{black_nonloss_five_columns}, \code{five_columns_even_draw} \\

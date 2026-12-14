@@ -1,0 +1,100 @@
+{
+  "release": "v1.5.0",
+  "date": "2026-12-14",
+  "replaces": {
+    "v1_1_0_to_v1_4_0_odd_subsystems": [
+      "C4W5.Odd.OddBlackController",
+      "C4W5.Odd.OddBlackExplicit",
+      "C4W5.Odd.OddWhite",
+      "C4W5.Odd.Gen.*"
+    ],
+    "retired_modules_total": 117,
+    "retired_git_modules": 3,
+    "retired_archived_shards": 114,
+    "retired_cached_oleans": 117,
+    "retired_cached_oleans_uncompressed_bytes": 39626848,
+    "retired_odd_rows": 142219,
+    "odd_source_zip_bytes_before": 1279191,
+    "odd_source_zip_bytes_after": 561910,
+    "odd_source_zip_bytes_saved": 717281,
+    "replay_cache_bytes_before": 221779018,
+    "replay_cache_bytes_after": 211560170,
+    "replay_cache_bytes_saved": 10218848
+  },
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "toolchain_commit": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "summary": {
+    "odd_compact_modules_total": 39,
+    "odd_compact_modules_git_fresh": 7,
+    "odd_compact_modules_archived_cached": 32,
+    "odd_compact_bst_shards": 24,
+    "odd_compact_packed_dags": 8,
+    "odd_compact_lean_bytes": 1847349,
+    "odd_compact_olean_total_bytes": 14657448,
+    "odd_compact_olean_cached_32_bytes": 2593736,
+    "odd_compact_olean_packed_dags_8_bytes": 931760,
+    "odd_compact_olean_fresh_7_bytes": 12063712,
+    "odd_compact_blind_dag_roots": 10,
+    "odd_compact_blind_dag_nodes": 23959,
+    "odd_compact_blind_dag_line_steps": 4734,
+    "odd_compact_bst_rows_total": 38869,
+    "odd_compact_tiny_five_rows": 71,
+    "odd_compact_total_records": 62828,
+    "project_modules_total": 1308,
+    "project_modules_git": 251,
+    "project_modules_archived": 1057,
+    "cached_linux_oleans": 1130,
+    "quick_replay_cold_compiled": 178,
+    "public_endpoints_audited": 50,
+    "zero_stretch_unified_modules": 84,
+    "zero_stretch_unified_declarations": 10287
+  },
+  "endpoints": {
+    "C4W5.OddCompact.five_all_odd_draw": "\u2200 m : Nat, Connect4.NarrowBoards.IsDraw (2 * m + 1) (Connect4.NarrowBoards.emptyBoard 5)",
+    "C4W5Gen.five_columns_odd_draw": "\u2200 {h : Nat}, 1 \u2264 h \u2192 h % 2 = 1 \u2192 Connect4.NarrowBoards.IsDraw h (Connect4.NarrowBoards.emptyBoard 5)",
+    "C4W5Gen.odd_black_nonloss": "\u2200 {h : Nat}, 1 \u2264 h \u2192 h % 2 = 1 \u2192 Connect4.NarrowBoards.CanAvoidLoss h Connect4.Player.black (Connect4.NarrowBoards.emptyBoard 5)",
+    "C4W5Gen.odd_white_nonloss": "\u2200 {h : Nat}, 1 \u2264 h \u2192 h % 2 = 1 \u2192 Connect4.NarrowBoards.CanAvoidLoss h Connect4.Player.white (Connect4.NarrowBoards.emptyBoard 5)"
+  },
+  "top_module_sha256": {
+    "C4W5/Odd/Main.lean": "0c9379ba0f8d082732fb2919eccae4f4e019d7a59f22f3f614d93751ce9554b3",
+    "C4W5/OddCompact/Helpers.lean": "bf5a1016b7f209010c2bf266aff6cfc7ab5d0278eaa6aecefbe0ffcc6c1bf41d",
+    "C4W5/OddCompact/BlindRoof.lean": "0fc44e9db2e3dd146544e3b9bfe20baad0906239a69470ba23c164b52447ad9f",
+    "C4W5/OddCompact/PackedBlind.lean": "938ed3d20b178524452893d202c5fbf76cf3382bda3a13088321138d7401c0c9",
+    "C4W5/OddCompact/Small.lean": "8054fa201836c269c9e57730595f98f4efe0b720a4a84e2ed709ca62c609a360",
+    "C4W5/OddCompact/TinyFive.lean": "9950dea61463ab7b569228070620c32da45dfe5540d06dfe56748362db73a6a8",
+    "C4W5/OddCompact/OddCompactInterface.lean": "1999111fac0f1edeac9212c7e59d04294e371ba1fc42f063aa0cf2192c2d1f66",
+    "C4W5/OddCompact/C4W5OddCompact.lean": "1020ebdcdb9297ee143fdbdb62872e30f0b9ed755681a4e1671147a436fad8e0"
+  },
+  "tools_sha256": {
+    "tools/synth5.cpp": "d899e1aefbc3fad2676a982e43b7704ce93bf835ebffce4fe454981087fbc6ec"
+  },
+  "archives": {
+    "c4w5-odd-source.zip": {
+      "members": 32,
+      "size": 561910,
+      "sha256": "55e5023497ab99d20eafea1c1598efaa6bbeea4b7b555006f330ea77c7461466"
+    },
+    "c4w5-linux-x86_64-replay-cache.zip": {
+      "members": 1130,
+      "size": 211560170,
+      "sha256": "76a18d30d0cabd2f8ca8e97e3ad9c7210d465127b06f9c1b6db080906f673a56"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification": {
+    "verify_quick_wsl_linux": "PASS (1308 source hashes, 178 cold-compiled, 1130 cached, 50/50 endpoints, 0 warnings on fresh odd modules, 1530.8s with --jobs 2)",
+    "leanchecker_v": [
+      "All 40/40 new/updated odd modules (39 C4W5.OddCompact.* + C4W5.Odd.Main) replayed, PASS (471.05s)",
+      "C4W5.FiveColumnsUnified (PASS)",
+      "C4W5.Edge.ZeroStretchUnified (PASS)"
+    ],
+    "zero_stretch_dependency_audit": "PASS (84 modules, 10287 declarations, 0 stretch lemmas, 0 C4W5.Odd.Gen, 39 C4W5.OddCompact modules)",
+    "pack_sources_bit_for_bit": "PASS (5/5 source ZIPs byte-identical)",
+    "check_tables": "PASS",
+    "cpp_tools_and_synth5": "PASS (13 tools/*.cpp compiled with g++ -std=c++17 -O2 -pthread; synth5 -DHEIGHT=5 1 2 11 reproduces 71-row TinyFive.tinyFiveWord bit-for-bit)"
+  }
+}

@@ -27,6 +27,19 @@ example : ∀ h : Nat,
     (¬ ∃ k, WinFor h Connect4.Player.white k (emptyBoard 5)) :=
   C4W5.five_columns_neither_player_wins
 
+-- v1.5.0 decoupled bit-packed odd-height proof (C4W5.OddCompact + 71-row TinyFive)
+example : ∀ m : Nat, IsDraw (2 * m + 1) (emptyBoard 5) :=
+  C4W5.OddCompact.five_all_odd_draw
+
+example : ∀ {h : Nat}, 1 ≤ h → h % 2 = 1 → IsDraw h (emptyBoard 5) :=
+  @C4W5Gen.five_columns_odd_draw
+
+example : ∀ {h : Nat}, 1 ≤ h → h % 2 = 1 → CanAvoidLoss h Connect4.Player.black (emptyBoard 5) :=
+  @C4W5Gen.odd_black_nonloss
+
+example : ∀ {h : Nat}, 1 ≤ h → h % 2 = 1 → CanAvoidLoss h Connect4.Player.white (emptyBoard 5) :=
+  @C4W5Gen.odd_white_nonloss
+
 -- v1.3.0 companion formalization: edge-opening zero-stretch, obstructions, optimal switches, Mealy
 example : ∀ m : Nat, 1 ≤ m → CanAvoidLoss (2 * m) .black (emptyBoard 5) :=
   Grand.Quick.black_nonloss_five_columns
@@ -229,6 +242,10 @@ example : ∀ (m : Nat), 3 ≤ m →
 #print axioms C4W5.five_columns_even_draw
 #print axioms C4W5.five_columns_draw
 #print axioms C4W5.five_columns_neither_player_wins
+#print axioms C4W5.OddCompact.five_all_odd_draw
+#print axioms C4W5Gen.five_columns_odd_draw
+#print axioms C4W5Gen.odd_black_nonloss
+#print axioms C4W5Gen.odd_white_nonloss
 #print axioms Grand.Quick.black_nonloss_five_columns
 #print axioms Grand.Quick.safe_edge_iff
 #print axioms Grand.Quick.draw_edge_iff

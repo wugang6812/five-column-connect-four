@@ -13,6 +13,7 @@ __pycache__/
 /lean/EvenClaimWide/
 /lean/C4W5/Compact/Cert/
 /lean/C4W5/Odd/Gen/
+/lean/C4W5/OddCompact/Cert/
 /lean/C4W5/CompactZone/Z*/
 /lean/*LongPacked/*
 !/lean/*LongPacked/Main.lean

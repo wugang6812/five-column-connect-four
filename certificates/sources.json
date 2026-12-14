@@ -1,5 +1,5 @@
 {
-  "release": "v1.4.0",
+  "release": "v1.5.0",
   "assets": {
     "edge": {
       "name": "c4w5-edge-source.zip",
@@ -21,9 +21,9 @@
     },
     "odd": {
       "name": "c4w5-odd-source.zip",
-      "size": 1279191,
-      "sha256": "0092e78b09fa713be1169792bba372565096cd9189d6c597a9c4ec040cc440c3",
-      "members": 114
+      "size": 561910,
+      "sha256": "55e5023497ab99d20eafea1c1598efaa6bbeea4b7b555006f330ea77c7461466",
+      "members": 32
     },
     "sg3": {
       "name": "c4w5-sg3-source.zip",
