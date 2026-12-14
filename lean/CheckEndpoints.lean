@@ -10,6 +10,12 @@ import C4W5.Edge.ObstructionExact
 open Connect4.NarrowBoards
 
 -- Paper 1: unified draw proof (centre-opening + stretching lineage)
+example : ∀ {H b : Nat}, H % 2 = 0 → 5 ≤ b → 2 * b + 2 ≤ H → C4W5.Safe H (C4W5.G b) :=
+  @C4W5.Compact.LongWallZero.from_G
+
+example : C4W5.Compact.StretchFamilies :=
+  C4W5.Compact.stretch_families
+
 example : ∀ {h : Nat}, 2 ≤ h → h % 2 = 0 → IsDraw h (emptyBoard 5) :=
   @C4W5.five_columns_even_draw
 
@@ -218,6 +224,8 @@ example : ∀ (m : Nat), 3 ≤ m →
     18 * m - 29 :=
   Grand.Obstructions.exact_white_winning_roots_card
 
+#print axioms C4W5.Compact.LongWallZero.from_G
+#print axioms C4W5.Compact.stretch_families
 #print axioms C4W5.five_columns_even_draw
 #print axioms C4W5.five_columns_draw
 #print axioms C4W5.five_columns_neither_player_wins

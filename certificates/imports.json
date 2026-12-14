@@ -302,659 +302,328 @@
   "EvenClaimWide.H12_G4_known_dag.Main",
   "EvenClaimWide.H12_G5_known_dag.Main"
  ],
+ "C4W5.Compact.LongWallZero": [
+  "C4W5.Compact.LongWallZero.EarlySwap"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeClaim": [
+  "C4W5.Compact.LongWallZero.BridgeHold"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeCross": [
+  "C4W5.Compact.LongWallZero.BridgeFive"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeEdge": [
+  "C4W5.Compact.LongWallZero.BridgeRace"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeFamily": [
+  "C4W5.Compact.LongWallZero.BridgeCross"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeFive": [
+  "C4W5.Compact.LongWallZero.BridgeStopper"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeGuard": [
+  "C4W5.Compact.LongWallZero.LowerFamily"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeHold": [
+  "C4W5.Compact.LongWallZero.BridgeGuard"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeLow": [
+  "C4W5.Compact.LongWallZero.BridgeClaim"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeRace": [
+  "C4W5.Compact.LongWallZero.BridgeTop"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeRail": [
+  "C4W5.Compact.LongWallZero.BridgeGuard"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeStopper": [
+  "C4W5.Compact.LongWallZero.BridgeEdge"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeTop": [
+  "C4W5.Compact.LongWallZero.BridgeWin",
+  "C4W5.Compact.LongWallZero.BridgeLow"
+ ],
+ "C4W5.Compact.LongWallZero.BridgeWin": [
+  "C4W5.Compact.LongWallZero.BridgeRail"
+ ],
+ "C4W5.Compact.LongWallZero.CappedClaim": [
+  "C4W5.Compact.LongWallZero.CappedWords"
+ ],
+ "C4W5.Compact.LongWallZero.CappedWords": [
+  "C4W5.Compact.LongWallZero.CoverBarrier"
+ ],
+ "C4W5.Compact.LongWallZero.CoverBarrier": [
+  "C4W5.Compact.LongWallZero.CoverWords"
+ ],
+ "C4W5.Compact.LongWallZero.CoverClaim": [
+  "C4W5.Compact.LongWallZero.CoverBarrier"
+ ],
+ "C4W5.Compact.LongWallZero.CoverForce": [
+  "C4W5.Compact.LongWallZero.CoverClaim",
+  "C4W5.Compact.LongWallZero.CoverMoves"
+ ],
+ "C4W5.Compact.LongWallZero.CoverGrid": [
+  "C4W5.Base.Steps"
+ ],
+ "C4W5.Compact.LongWallZero.CoverMoves": [
+  "C4W5.Compact.LongWallZero.CoverBarrier"
+ ],
+ "C4W5.Compact.LongWallZero.CoverWords": [
+  "C4W5.Theory.ClaimSide",
+  "C4W5.Tree.Chain"
+ ],
+ "C4W5.Compact.LongWallZero.CrownClaim": [
+  "C4W5.Compact.LongWallZero.CrownRow",
+  "C4W5.Compact.LongWallZero.CappedClaim"
+ ],
+ "C4W5.Compact.LongWallZero.CrownGate": [
+  "C4W5.Compact.LongWallZero.CrownSpots"
+ ],
+ "C4W5.Compact.LongWallZero.CrownRow": [
+  "C4W5.Compact.LongWallZero.RelayRow"
+ ],
+ "C4W5.Compact.LongWallZero.CrownSafe": [
+  "C4W5.Compact.LongWallZero.CrownGate"
+ ],
+ "C4W5.Compact.LongWallZero.CrownSpots": [
+  "C4W5.Compact.LongWallZero.CrownClaim"
+ ],
+ "C4W5.Compact.LongWallZero.CrownStart": [
+  "C4W5.Compact.LongWallZero.CrownGate"
+ ],
+ "C4W5.Compact.LongWallZero.EarlySwap": [
+  "C4W5.Compact.LongWallZero.ShieldWing"
+ ],
+ "C4W5.Compact.LongWallZero.FifthEdge": [
+  "C4W5.Compact.LongWallZero.CrownStart",
+  "C4W5.Compact.LongWallZero.CrownSafe",
+  "C4W5.Compact.LongWallZero.RelayFive"
+ ],
+ "C4W5.Compact.LongWallZero.FirstDiagonal": [
+  "C4W5.Compact.LongWallZero.FirstGuard"
+ ],
+ "C4W5.Compact.LongWallZero.FirstFifth": [
+  "C4W5.Compact.LongWallZero.FirstDiagonal"
+ ],
+ "C4W5.Compact.LongWallZero.FirstGuard": [
+  "C4W5.Compact.LongWallZero.LocalFamily"
+ ],
+ "C4W5.Compact.LongWallZero.FirstPhase": [
+  "C4W5.Compact.LongWallZero.CoverForce"
+ ],
+ "C4W5.Compact.LongWallZero.LocalFamily": [
+  "C4W5.Compact.LongWallZero.LocalWait"
+ ],
+ "C4W5.Compact.LongWallZero.LocalRise": [
+  "C4W5.Compact.LongWallZero.Reserve",
+  "C4W5.Compact.LongWallZero.StakeFamily"
+ ],
+ "C4W5.Compact.LongWallZero.LocalWait": [
+  "C4W5.Compact.LongWallZero.LocalRise"
+ ],
+ "C4W5.Compact.LongWallZero.LowerClaim": [
+  "C4W5.Compact.LongWallZero.LowerWait"
+ ],
+ "C4W5.Compact.LongWallZero.LowerEdge": [
+  "C4W5.Compact.LongWallZero.LowerRow"
+ ],
+ "C4W5.Compact.LongWallZero.LowerFamily": [
+  "C4W5.Compact.LongWallZero.LowerSecond"
+ ],
+ "C4W5.Compact.LongWallZero.LowerGuard": [
+  "C4W5.Compact.LongWallZero.SlopeHigh"
+ ],
+ "C4W5.Compact.LongWallZero.LowerRow": [
+  "C4W5.Compact.LongWallZero.LowerClaim"
+ ],
+ "C4W5.Compact.LongWallZero.LowerSecond": [
+  "C4W5.Compact.LongWallZero.LowerEdge"
+ ],
+ "C4W5.Compact.LongWallZero.LowerTie": [
+  "C4W5.Compact.LongWallZero.LowerGuard"
+ ],
+ "C4W5.Compact.LongWallZero.LowerWait": [
+  "C4W5.Compact.LongWallZero.LowerTie"
+ ],
+ "C4W5.Compact.LongWallZero.PairForce": [
+  "C4W5.Base.Steps"
+ ],
+ "C4W5.Compact.LongWallZero.RelayBarrier": [
+  "C4W5.Compact.LongWallZero.CoverBarrier",
+  "C4W5.Compact.LongWallZero.CoverGrid"
+ ],
+ "C4W5.Compact.LongWallZero.RelayCore": [
+  "C4W5.Compact.LongWallZero.RelayBarrier"
+ ],
+ "C4W5.Compact.LongWallZero.RelayDiagonal": [
+  "C4W5.Compact.LongWallZero.RelayRow"
+ ],
+ "C4W5.Compact.LongWallZero.RelayFive": [
+  "C4W5.Compact.LongWallZero.RelayStart",
+  "C4W5.Compact.LongWallZero.RelayLanding",
+  "C4W5.Compact.LongWallZero.FirstPhase"
+ ],
+ "C4W5.Compact.LongWallZero.RelayFront": [
+  "C4W5.Compact.LongWallZero.RelayDiagonal",
+  "C4W5.Compact.LongWallZero.TrapGrid"
+ ],
+ "C4W5.Compact.LongWallZero.RelayLanding": [
+  "C4W5.Compact.LongWallZero.RelayFront"
+ ],
+ "C4W5.Compact.LongWallZero.RelayLow": [
+  "C4W5.Compact.LongWallZero.RelayFront"
+ ],
+ "C4W5.Compact.LongWallZero.RelayRow": [
+  "C4W5.Compact.LongWallZero.RelayCore"
+ ],
+ "C4W5.Compact.LongWallZero.RelayStart": [
+  "C4W5.Compact.LongWallZero.RelayLow"
+ ],
+ "C4W5.Compact.LongWallZero.Reserve": [
+  "C4W5.Compact.LongWallZero.Victory"
+ ],
+ "C4W5.Compact.LongWallZero.RoofFamily": [
+  "C4W5.Compact.LongWallZero.RoofHigh",
+  "C4W5.Compact.LongWallZero.FifthEdge"
+ ],
+ "C4W5.Compact.LongWallZero.RoofFour": [
+  "C4W5.Compact.LongWallZero.RoofPivot"
+ ],
+ "C4W5.Compact.LongWallZero.RoofGuard": [
+  "C4W5.Compact.LongWallZero.RelayRow"
+ ],
+ "C4W5.Compact.LongWallZero.RoofHigh": [
+  "C4W5.Compact.LongWallZero.RoofFour",
+  "C4W5.Compact.LongWallZero.RoofSide"
+ ],
+ "C4W5.Compact.LongWallZero.RoofPivot": [
+  "C4W5.Compact.LongWallZero.RoofTarget"
+ ],
+ "C4W5.Compact.LongWallZero.RoofSide": [
+  "C4W5.Compact.LongWallZero.RoofTarget"
+ ],
+ "C4W5.Compact.LongWallZero.RoofStep": [
+  "C4W5.Compact.LongWallZero.RoofGuard"
+ ],
+ "C4W5.Compact.LongWallZero.RoofTarget": [
+  "C4W5.Compact.LongWallZero.Victory",
+  "C4W5.Compact.LongWallZero.RoofStep"
+ ],
+ "C4W5.Compact.LongWallZero.ShieldGuard": [
+  "C4W5.Compact.LongWallZero.Triangle"
+ ],
+ "C4W5.Compact.LongWallZero.ShieldLine": [
+  "C4W5.Compact.LongWallZero.ShieldGuard"
+ ],
+ "C4W5.Compact.LongWallZero.ShieldRace": [
+  "C4W5.Compact.LongWallZero.ShieldLine"
+ ],
+ "C4W5.Compact.LongWallZero.ShieldWing": [
+  "C4W5.Compact.LongWallZero.ShieldRace"
+ ],
+ "C4W5.Compact.LongWallZero.ShortFamily": [
+  "C4W5.Compact.LongWallZero.ShortHold"
+ ],
+ "C4W5.Compact.LongWallZero.ShortGuard": [
+  "C4W5.Compact.LongWallZero.BridgeFamily"
+ ],
+ "C4W5.Compact.LongWallZero.ShortHold": [
+  "C4W5.Compact.LongWallZero.ShortSeed"
+ ],
+ "C4W5.Compact.LongWallZero.ShortSeed": [
+  "C4W5.Compact.LongWallZero.ShortGuard"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeBase": [
+  "C4W5.Compact.LongWallZero.SlopeGuard"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeCap": [
+  "C4W5.Compact.LongWallZero.SlopeInit"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeClaim": [
+  "C4W5.Compact.LongWallZero.SlopeEarly"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeCorner": [
+  "C4W5.Compact.LongWallZero.SlopeFork"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeCross": [
+  "C4W5.Compact.LongWallZero.SlopeCap"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeEarly": [
+  "C4W5.Compact.LongWallZero.SlopeRise"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeFamily": [
+  "C4W5.Compact.LongWallZero.SlopeMiddle"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeFork": [
+  "C4W5.Compact.LongWallZero.SlopeThreatWin"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeGuard": [
+  "C4W5.Compact.LongWallZero.CrownSpots",
+  "C4W5.Compact.LongWallZero.Victory"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeHigh": [
+  "C4W5.Compact.LongWallZero.SlopeFamily"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeInit": [
+  "C4W5.Compact.LongWallZero.SlopeShort",
+  "C4W5.Compact.LongWallZero.RoofFamily"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeLate": [
+  "C4W5.Compact.LongWallZero.RelayFront",
+  "C4W5.Compact.LongWallZero.SlopeClaim"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeMiddle": [
+  "C4W5.Compact.LongWallZero.SlopeTiny"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeOdd": [
+  "C4W5.Compact.LongWallZero.SlopeCross"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeRise": [
+  "C4W5.Compact.LongWallZero.SlopeBase"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeShort": [
+  "C4W5.Compact.LongWallZero.SlopeLate"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeSwap": [
+  "C4W5.Compact.LongWallZero.SlopeOdd"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeThreat": [
+  "C4W5.Compact.LongWallZero.SlopeSwap"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeThreatStep": [
+  "C4W5.Compact.LongWallZero.SlopeThreat"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeThreatWin": [
+  "C4W5.Compact.LongWallZero.SlopeThreatStep"
+ ],
+ "C4W5.Compact.LongWallZero.SlopeTiny": [
+  "C4W5.Compact.LongWallZero.SlopeCorner"
+ ],
+ "C4W5.Compact.LongWallZero.StakeClaim": [
+  "C4W5.Compact.LongWallZero.StakeGuard"
+ ],
+ "C4W5.Compact.LongWallZero.StakeFamily": [
+  "C4W5.Compact.LongWallZero.StakeSafe",
+  "C4W5.Compact.LongWallZero.BridgeFamily"
+ ],
+ "C4W5.Compact.LongWallZero.StakeGuard": [
+  "C4W5.Compact.LongWallZero.LowerClaim"
+ ],
+ "C4W5.Compact.LongWallZero.StakeSafe": [
+  "C4W5.Compact.LongWallZero.StakeClaim"
+ ],
+ "C4W5.Compact.LongWallZero.TrapGrid": [
+  "C4W5.Compact.LongWallZero.CoverGrid",
+  "C4W5.Compact.LongWallZero.CoverClaim"
+ ],
+ "C4W5.Compact.LongWallZero.Triangle": [
+  "C4W5.Compact.LongWallZero.ShortFamily",
+  "C4W5.Compact.LongWallZero.FirstFifth"
+ ],
+ "C4W5.Compact.LongWallZero.Victory": [
+  "C4W5.Compact.LongWallZero.PairForce"
+ ],
  "C4W5.Compact.Openings": [
   "C4W5.Compact.Contracts"
- ],
- "C4W5.Compact.SG5Zero": [
-  "C4W5.Compact.SG5Zero.Soundness",
-  "C4W5.Compact.SG5Zero.CfgSpecs",
-  "C4W5.Compact.SG5Zero.C0Main",
-  "C4W5.Compact.SG5Zero.C1Main",
-  "C4W5.Compact.SG5Zero.C2Main",
-  "C4W5.Compact.SG5Zero.C3Main"
- ],
- "C4W5.Compact.SG5Zero.BoardBridge": [
-  "C4W5.Compact.SG5Zero.Geometry"
- ],
- "C4W5.Compact.SG5Zero.C0Bank": [
-  "C4W5.Compact.SG5Zero.Check"
- ],
- "C4W5.Compact.SG5Zero.C0Main": [
-  "C4W5.Compact.SG5Zero.C0S00",
-  "C4W5.Compact.SG5Zero.C0S01",
-  "C4W5.Compact.SG5Zero.C0S02",
-  "C4W5.Compact.SG5Zero.C0S03"
- ],
- "C4W5.Compact.SG5Zero.C0S00": [
-  "C4W5.Compact.SG5Zero.C0Bank"
- ],
- "C4W5.Compact.SG5Zero.C0S01": [
-  "C4W5.Compact.SG5Zero.C0Bank"
- ],
- "C4W5.Compact.SG5Zero.C0S02": [
-  "C4W5.Compact.SG5Zero.C0Bank"
- ],
- "C4W5.Compact.SG5Zero.C0S03": [
-  "C4W5.Compact.SG5Zero.C0Bank"
- ],
- "C4W5.Compact.SG5Zero.C1Bank": [
-  "C4W5.Compact.SG5Zero.Check"
- ],
- "C4W5.Compact.SG5Zero.C1Main": [
-  "C4W5.Compact.SG5Zero.C1S00",
-  "C4W5.Compact.SG5Zero.C1S01",
-  "C4W5.Compact.SG5Zero.C1S02",
-  "C4W5.Compact.SG5Zero.C1S03",
-  "C4W5.Compact.SG5Zero.C1S04",
-  "C4W5.Compact.SG5Zero.C1S05",
-  "C4W5.Compact.SG5Zero.C1S06",
-  "C4W5.Compact.SG5Zero.C1S07",
-  "C4W5.Compact.SG5Zero.C1S08",
-  "C4W5.Compact.SG5Zero.C1S09",
-  "C4W5.Compact.SG5Zero.C1S10",
-  "C4W5.Compact.SG5Zero.C1S11",
-  "C4W5.Compact.SG5Zero.C1S12",
-  "C4W5.Compact.SG5Zero.C1S13",
-  "C4W5.Compact.SG5Zero.C1S14",
-  "C4W5.Compact.SG5Zero.C1S15"
- ],
- "C4W5.Compact.SG5Zero.C1S00": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S01": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S02": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S03": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S04": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S05": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S06": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S07": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S08": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S09": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S10": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S11": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S12": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S13": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S14": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C1S15": [
-  "C4W5.Compact.SG5Zero.C1Bank"
- ],
- "C4W5.Compact.SG5Zero.C2Bank": [
-  "C4W5.Compact.SG5Zero.Check"
- ],
- "C4W5.Compact.SG5Zero.C2Main": [
-  "C4W5.Compact.SG5Zero.C2S00",
-  "C4W5.Compact.SG5Zero.C2S01",
-  "C4W5.Compact.SG5Zero.C2S02",
-  "C4W5.Compact.SG5Zero.C2S03",
-  "C4W5.Compact.SG5Zero.C2S04",
-  "C4W5.Compact.SG5Zero.C2S05",
-  "C4W5.Compact.SG5Zero.C2S06",
-  "C4W5.Compact.SG5Zero.C2S07"
- ],
- "C4W5.Compact.SG5Zero.C2S00": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S01": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S02": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S03": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S04": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S05": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S06": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C2S07": [
-  "C4W5.Compact.SG5Zero.C2Bank"
- ],
- "C4W5.Compact.SG5Zero.C3Bank": [
-  "C4W5.Compact.SG5Zero.Check"
- ],
- "C4W5.Compact.SG5Zero.C3Main": [
-  "C4W5.Compact.SG5Zero.C3S00",
-  "C4W5.Compact.SG5Zero.C3S01",
-  "C4W5.Compact.SG5Zero.C3S02",
-  "C4W5.Compact.SG5Zero.C3S03",
-  "C4W5.Compact.SG5Zero.C3S04",
-  "C4W5.Compact.SG5Zero.C3S05",
-  "C4W5.Compact.SG5Zero.C3S06",
-  "C4W5.Compact.SG5Zero.C3S07",
-  "C4W5.Compact.SG5Zero.C3S08",
-  "C4W5.Compact.SG5Zero.C3S09",
-  "C4W5.Compact.SG5Zero.C3S10",
-  "C4W5.Compact.SG5Zero.C3S11",
-  "C4W5.Compact.SG5Zero.C3S12",
-  "C4W5.Compact.SG5Zero.C3S13",
-  "C4W5.Compact.SG5Zero.C3S14",
-  "C4W5.Compact.SG5Zero.C3S15",
-  "C4W5.Compact.SG5Zero.C3S16",
-  "C4W5.Compact.SG5Zero.C3S17",
-  "C4W5.Compact.SG5Zero.C3S18",
-  "C4W5.Compact.SG5Zero.C3S19",
-  "C4W5.Compact.SG5Zero.C3S20",
-  "C4W5.Compact.SG5Zero.C3S21",
-  "C4W5.Compact.SG5Zero.C3S22",
-  "C4W5.Compact.SG5Zero.C3S23",
-  "C4W5.Compact.SG5Zero.C3S24",
-  "C4W5.Compact.SG5Zero.C3S25",
-  "C4W5.Compact.SG5Zero.C3S26",
-  "C4W5.Compact.SG5Zero.C3S27",
-  "C4W5.Compact.SG5Zero.C3S28",
-  "C4W5.Compact.SG5Zero.C3S29",
-  "C4W5.Compact.SG5Zero.C3S30",
-  "C4W5.Compact.SG5Zero.C3S31"
- ],
- "C4W5.Compact.SG5Zero.C3S00": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S01": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S02": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S03": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S04": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S05": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S06": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S07": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S08": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S09": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S10": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S11": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S12": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S13": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S14": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S15": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S16": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S17": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S18": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S19": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S20": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S21": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S22": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S23": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S24": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S25": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S26": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S27": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S28": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S29": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S30": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.C3S31": [
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.CfgSpecs": [
-  "C4W5.Compact.SG5Zero.Geometry",
-  "C4W5.Compact.SG5Zero.C0Bank",
-  "C4W5.Compact.SG5Zero.C1Bank",
-  "C4W5.Compact.SG5Zero.C2Bank",
-  "C4W5.Compact.SG5Zero.C3Bank"
- ],
- "C4W5.Compact.SG5Zero.Check": [
-  "Std"
- ],
- "C4W5.Compact.SG5Zero.Exits": [
-  "C4W5.Compact.SG5Zero.BoardBridge"
- ],
- "C4W5.Compact.SG5Zero.Geometry": [
-  "C4W5.Compact.SG5Zero.Check",
-  "C4W5.Compact.SG5Zero.LongThreat"
- ],
- "C4W5.Compact.SG5Zero.LongThreat": [
-  "C4W5.Theory.Claim"
- ],
- "C4W5.Compact.SG5Zero.Soundness": [
-  "C4W5.Compact.SG5Zero.Stops",
-  "C4W5.Theory.ZoneL"
- ],
- "C4W5.Compact.SG5Zero.Stops": [
-  "C4W5.Compact.SG5Zero.Exits",
-  "C4W5.Compact.SG5Zero.LongThreat"
- ],
- "C4W5.Compact.SGZZero": [
-  "C4W5.Compact.SGZZero.Soundness",
-  "C4W5.Compact.SGZZero.CfgSpecs",
-  "C4W5.Compact.SGZZero.Z0Main",
-  "C4W5.Compact.SGZZero.Z1Main"
- ],
- "C4W5.Compact.SGZZero.BoardBridge": [
-  "C4W5.Compact.SGZZero.Geometry"
- ],
- "C4W5.Compact.SGZZero.CfgSpecs": [
-  "C4W5.Compact.SGZZero.Geometry",
-  "C4W5.Compact.SGZZero.Z0Bank",
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Check": [
-  "Std"
- ],
- "C4W5.Compact.SGZZero.Exits": [
-  "C4W5.Compact.SGZZero.BoardBridge"
- ],
- "C4W5.Compact.SGZZero.Geometry": [
-  "C4W5.Compact.SGZZero.Check",
-  "C4W5.Compact.SG5Zero.LongThreat",
-  "C4W5.Theory.Zone",
-  "C4W5.Theory.ZoneL"
- ],
- "C4W5.Compact.SGZZero.Soundness": [
-  "C4W5.Compact.SGZZero.Stops",
-  "C4W5.Theory.ZoneL"
- ],
- "C4W5.Compact.SGZZero.Stops": [
-  "C4W5.Compact.SGZZero.Exits",
-  "C4W5.Compact.SG5Zero.LongThreat"
- ],
- "C4W5.Compact.SGZZero.Z0Bank": [
-  "C4W5.Compact.SGZZero.Check"
- ],
- "C4W5.Compact.SGZZero.Z0Main": [
-  "C4W5.Compact.SGZZero.Z0S00",
-  "C4W5.Compact.SGZZero.Z0S01",
-  "C4W5.Compact.SGZZero.Z0S02",
-  "C4W5.Compact.SGZZero.Z0S03",
-  "C4W5.Compact.SGZZero.Z0S04",
-  "C4W5.Compact.SGZZero.Z0S05",
-  "C4W5.Compact.SGZZero.Z0S06",
-  "C4W5.Compact.SGZZero.Z0S07",
-  "C4W5.Compact.SGZZero.Z0S08",
-  "C4W5.Compact.SGZZero.Z0S09",
-  "C4W5.Compact.SGZZero.Z0S10",
-  "C4W5.Compact.SGZZero.Z0S11",
-  "C4W5.Compact.SGZZero.Z0S12",
-  "C4W5.Compact.SGZZero.Z0S13",
-  "C4W5.Compact.SGZZero.Z0S14",
-  "C4W5.Compact.SGZZero.Z0S15"
- ],
- "C4W5.Compact.SGZZero.Z0S00": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S01": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S02": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S03": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S04": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S05": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S06": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S07": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S08": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S09": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S10": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S11": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S12": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S13": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S14": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z0S15": [
-  "C4W5.Compact.SGZZero.Z0Bank"
- ],
- "C4W5.Compact.SGZZero.Z1Bank": [
-  "C4W5.Compact.SGZZero.Check"
- ],
- "C4W5.Compact.SGZZero.Z1Main": [
-  "C4W5.Compact.SGZZero.Z1S00",
-  "C4W5.Compact.SGZZero.Z1S01",
-  "C4W5.Compact.SGZZero.Z1S02",
-  "C4W5.Compact.SGZZero.Z1S03",
-  "C4W5.Compact.SGZZero.Z1S04",
-  "C4W5.Compact.SGZZero.Z1S05",
-  "C4W5.Compact.SGZZero.Z1S06",
-  "C4W5.Compact.SGZZero.Z1S07",
-  "C4W5.Compact.SGZZero.Z1S08",
-  "C4W5.Compact.SGZZero.Z1S09",
-  "C4W5.Compact.SGZZero.Z1S10",
-  "C4W5.Compact.SGZZero.Z1S11",
-  "C4W5.Compact.SGZZero.Z1S12",
-  "C4W5.Compact.SGZZero.Z1S13",
-  "C4W5.Compact.SGZZero.Z1S14",
-  "C4W5.Compact.SGZZero.Z1S15",
-  "C4W5.Compact.SGZZero.Z1S16",
-  "C4W5.Compact.SGZZero.Z1S17",
-  "C4W5.Compact.SGZZero.Z1S18",
-  "C4W5.Compact.SGZZero.Z1S19",
-  "C4W5.Compact.SGZZero.Z1S20",
-  "C4W5.Compact.SGZZero.Z1S21",
-  "C4W5.Compact.SGZZero.Z1S22",
-  "C4W5.Compact.SGZZero.Z1S23",
-  "C4W5.Compact.SGZZero.Z1S24",
-  "C4W5.Compact.SGZZero.Z1S25",
-  "C4W5.Compact.SGZZero.Z1S26",
-  "C4W5.Compact.SGZZero.Z1S27",
-  "C4W5.Compact.SGZZero.Z1S28",
-  "C4W5.Compact.SGZZero.Z1S29",
-  "C4W5.Compact.SGZZero.Z1S30",
-  "C4W5.Compact.SGZZero.Z1S31",
-  "C4W5.Compact.SGZZero.Z1S32",
-  "C4W5.Compact.SGZZero.Z1S33",
-  "C4W5.Compact.SGZZero.Z1S34",
-  "C4W5.Compact.SGZZero.Z1S35",
-  "C4W5.Compact.SGZZero.Z1S36",
-  "C4W5.Compact.SGZZero.Z1S37",
-  "C4W5.Compact.SGZZero.Z1S38",
-  "C4W5.Compact.SGZZero.Z1S39",
-  "C4W5.Compact.SGZZero.Z1S40",
-  "C4W5.Compact.SGZZero.Z1S41",
-  "C4W5.Compact.SGZZero.Z1S42",
-  "C4W5.Compact.SGZZero.Z1S43",
-  "C4W5.Compact.SGZZero.Z1S44",
-  "C4W5.Compact.SGZZero.Z1S45",
-  "C4W5.Compact.SGZZero.Z1S46",
-  "C4W5.Compact.SGZZero.Z1S47",
-  "C4W5.Compact.SGZZero.Z1S48",
-  "C4W5.Compact.SGZZero.Z1S49",
-  "C4W5.Compact.SGZZero.Z1S50",
-  "C4W5.Compact.SGZZero.Z1S51",
-  "C4W5.Compact.SGZZero.Z1S52",
-  "C4W5.Compact.SGZZero.Z1S53",
-  "C4W5.Compact.SGZZero.Z1S54",
-  "C4W5.Compact.SGZZero.Z1S55",
-  "C4W5.Compact.SGZZero.Z1S56",
-  "C4W5.Compact.SGZZero.Z1S57",
-  "C4W5.Compact.SGZZero.Z1S58",
-  "C4W5.Compact.SGZZero.Z1S59",
-  "C4W5.Compact.SGZZero.Z1S60"
- ],
- "C4W5.Compact.SGZZero.Z1S00": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S01": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S02": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S03": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S04": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S05": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S06": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S07": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S08": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S09": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S10": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S11": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S12": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S13": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S14": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S15": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S16": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S17": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S18": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S19": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S20": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S21": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S22": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S23": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S24": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S25": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S26": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S27": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S28": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S29": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S30": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S31": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S32": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S33": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S34": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S35": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S36": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S37": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S38": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S39": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S40": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S41": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S42": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S43": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S44": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S45": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S46": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S47": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S48": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S49": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S50": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S51": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S52": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S53": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S54": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S55": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S56": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S57": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S58": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S59": [
-  "C4W5.Compact.SGZZero.Z1Bank"
- ],
- "C4W5.Compact.SGZZero.Z1S60": [
-  "C4W5.Compact.SGZZero.Z1Bank"
  ],
  "C4W5.Compact.STopZero": [
   "C4W5.Compact.STopZero.BlockC"
@@ -1003,8 +672,7 @@
  "C4W5.Compact.StretchComplete": [
   "C4W5.Compact.StretchRoutes",
   "C4W5.Compact.STopZero",
-  "C4W5.Compact.SG5Zero",
-  "C4W5.Compact.SGZZero",
+  "C4W5.Compact.LongWallZero",
   "SG3LongPacked.Main"
  ],
  "C4W5.Compact.StretchRoutes": [

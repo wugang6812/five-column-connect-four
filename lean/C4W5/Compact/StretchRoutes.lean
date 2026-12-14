@@ -3,7 +3,7 @@ import C4W5.Compact.Contracts
 namespace C4W5.Compact
 open Connect4.NarrowBoards
 
-/-- Adapt the analytic `Top` closure and the three generated unbounded table endpoints
+/-- Adapt the analytic `Top` and `G b (b ≥ 5)` closures and the `G 3` table endpoint
     to the independent contracts layer. -/
 theorem stretch_families_of
     (stop : ∀ m : Nat, 3 ≤ m → Safe (2*m) (Top m))

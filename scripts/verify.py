@@ -14,6 +14,8 @@ from artifacts import LEAN, ROOT, STATE, manifest, replay_cache, sources
 
 COMMIT = "6a10ac8c22beadecabdbb0919c2b50214762f91d"
 ENDPOINTS = (
+    "C4W5.Compact.LongWallZero.from_G",
+    "C4W5.Compact.stretch_families",
     "C4W5.five_columns_even_draw",
     "C4W5.five_columns_draw",
     "C4W5.five_columns_neither_player_wins",
@@ -122,17 +124,7 @@ def build(args, files):
         cached = {n[:-6].replace("/", ".") for n in manifest("objects.json")}
         fresh_theory = (
             "C4W5.Even", "C4W5.FiveColumnsUnified", "C4W5.Compact.Contracts",
-            "C4W5.Compact.StretchComplete",
-            "C4W5.Compact.SG5Zero",
-            "C4W5.Compact.SG5Zero.Check", "C4W5.Compact.SG5Zero.LongThreat",
-            "C4W5.Compact.SG5Zero.Geometry", "C4W5.Compact.SG5Zero.CfgSpecs",
-            "C4W5.Compact.SG5Zero.BoardBridge", "C4W5.Compact.SG5Zero.Exits",
-            "C4W5.Compact.SG5Zero.Stops", "C4W5.Compact.SG5Zero.Soundness",
-            "C4W5.Compact.SGZZero",
-            "C4W5.Compact.SGZZero.Check", "C4W5.Compact.SGZZero.Geometry",
-            "C4W5.Compact.SGZZero.CfgSpecs", "C4W5.Compact.SGZZero.BoardBridge",
-            "C4W5.Compact.SGZZero.Exits", "C4W5.Compact.SGZZero.Stops",
-            "C4W5.Compact.SGZZero.Soundness",
+            "C4W5.Compact.StretchRoutes", "C4W5.Compact.StretchComplete",
             "C4W5.Edge.All", "C4W5.Edge.UnifiedKernel", "C4W5.Edge.LongZone",
             "C4W5.Edge.ExitKernel", "C4W5.Edge.OpeningKernel", "C4W5.Edge.LossKernel",
             "C4W5.Edge.EdgeClassification", "C4W5.Edge.CapArithmetic",
@@ -155,6 +147,7 @@ def build(args, files):
             cached - graph.keys()
             or any(m in cached for m in fresh_theory)
             or any(m.startswith("C4W5.Compact.STopZero") for m in cached)
+            or any(m.startswith("C4W5.Compact.LongWallZero") for m in cached)
         ):
             raise ValueError("Unexpected modules in the replay cache")
     threads = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)

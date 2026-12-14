@@ -1,0 +1,66 @@
+{
+  "release": "v1.4.0",
+  "date": "2026-12-13",
+  "replaces": {
+    "v1_2_0_to_v1_3_4_tables": [
+      "C4W5.Compact.SG5Zero",
+      "C4W5.Compact.SGZZero"
+    ],
+    "retired_source_archives": [
+      "c4w5-sg5zero-source.zip",
+      "c4w5-sgzzero-source.zip"
+    ],
+    "retired_source_archive_bytes": 9180799,
+    "retired_shards": 137,
+    "retired_projected_records": 257149,
+    "retired_modules_total": 166,
+    "retired_cached_oleans": 149,
+    "replay_cache_bytes_before": 262368753,
+    "replay_cache_bytes_after": 221779018,
+    "replay_cache_bytes_saved": 40589735
+  },
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "toolchain_commit": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+  "summary": {
+    "long_wall_zero_modules": 100,
+    "long_wall_zero_lines": 9163,
+    "long_wall_zero_bytes": 389404,
+    "long_wall_zero_shards": 0,
+    "long_wall_zero_external_tables": 0,
+    "project_modules_total": 1386,
+    "project_modules_git": 247,
+    "project_modules_archived": 1139,
+    "cached_linux_oleans": 1215,
+    "quick_replay_cold_compiled": 171,
+    "public_endpoints_audited": 46
+  },
+  "endpoints": {
+    "C4W5.Compact.LongWallZero.from_G": "\u2200 {H b : Nat}, H % 2 = 0 \u2192 5 \u2264 b \u2192 2 * b + 2 \u2264 H \u2192 C4W5.Safe H (C4W5.G b)",
+    "C4W5.Compact.LongWallZero.g5_tight": "\u2200 b : Nat, 5 \u2264 b \u2192 C4W5.Safe (2 * b + 2) (C4W5.G b)",
+    "C4W5.Compact.LongWallZero.g5_mid": "\u2200 b : Nat, 5 \u2264 b \u2192 C4W5.Safe (2 * b + 4) (C4W5.G b)",
+    "C4W5.Compact.LongWallZero.g5_wide": "\u2200 m b : Nat, 5 \u2264 b \u2192 b + 3 \u2264 m \u2192 C4W5.Safe (2 * m) (C4W5.G b)",
+    "C4W5.Compact.stretch_families": "C4W5.Compact.StretchFamilies"
+  },
+  "top_module_sha256": {
+    "C4W5/Compact/LongWallZero.lean": "ab3e34c4166b1ea998942a6ea68bc8486890995e332d28ab709c6efc49ac8b92",
+    "C4W5/Compact/LongWallZero/EarlySwap.lean": "5511d4d96977d19ff745fac8935ab06ac5051a80e63de41ad82cc9a4c4603d0f",
+    "C4W5/Compact/LongWallZero/Triangle.lean": "1146cbc09cb8ef91168db0dbcedc51743d4947d1ebb9c7e44532e9d345f7cd16",
+    "C4W5/Compact/LongWallZero/CoverWords.lean": "c62d37dc599c84d99c5a6a9fcafc644b5f4d36afd576b076d539ba6b48d82a75",
+    "C4W5/Compact/StretchComplete.lean": "4e65428b7a2251e8ee1ad626b7ce5c21e3f0af06d03e390f93991f8f2694abab"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification": {
+    "verify_quick_wsl_linux": "PASS (1386 source hashes, 171 cold-compiled, 1215 cached, 46/46 endpoints)",
+    "leanchecker_v": [
+      "C4W5.Compact.LongWallZero (100/100 modules replayed, PASS)",
+      "C4W5.Compact.StretchComplete (PASS)",
+      "C4W5.FiveColumnsUnified (PASS)"
+    ],
+    "pack_sources_bit_for_bit": "PASS (5/5 source ZIPs byte-identical)",
+    "check_tables": "PASS"
+  }
+}

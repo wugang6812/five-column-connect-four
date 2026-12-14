@@ -171,673 +171,409 @@
   "adf41f6b50c647c15ff665e227fa4c092a807ae82fd56f3550179abe7ba20a86",
   null
  ],
+ "C4W5/Compact/LongWallZero.lean": [
+  "ab3e34c4166b1ea998942a6ea68bc8486890995e332d28ab709c6efc49ac8b92",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeClaim.lean": [
+  "e98003e8e91819da9b768d41396839fb6a4a2727fd0420e761b7698af4b7eb41",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeCross.lean": [
+  "f77692498396983175135beb162cd8776afb8f2373b8e3f58395ed2ef86c003c",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeEdge.lean": [
+  "65428a2d8b09b9cc79b72d3f0179d18ab47a7a00420750ccc18c428df7fb93a3",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeFamily.lean": [
+  "5434a12df749f6ac0100c7444c9ecc8d8a8b7ab130d7e003169714d0a63872df",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeFive.lean": [
+  "56138aacd23f188a80b172ab1048657f061cf2c012a476d8ac7dace80d236780",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeGuard.lean": [
+  "9001cf97179d2fcce8c0704e53ef40f52e16e4c2f08130a9aaf0be104cb4c999",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeHold.lean": [
+  "e879852aaf0c00faaf149a41066b9b3fa810ba66d849d426b33dc5bb1c7bb309",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeLow.lean": [
+  "246fb8ac095ecb5f5bc61d4d1dc0e287642c976137fe901ed3951e73097db2b8",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeRace.lean": [
+  "9d7ea5e275c16bc0c54b0853385c2b8af78f2c429f9db5665981735490e1cbe0",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeRail.lean": [
+  "069e7d261ba14392ee55df9a56262808624e07e62996499900e22c349926e76b",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeStopper.lean": [
+  "9a9deba4bf2a94469374cc9e1217fe35a09ae65ed0c82b5eb50f9d6619df0d7a",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeTop.lean": [
+  "ee1653e88579559d7863758ee2766c72e022d0f25894799f5772c44a1a977dbd",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/BridgeWin.lean": [
+  "725f9309bb765c88e26776ba7c51576a056f73b8ae4dd28ad88f052645317c7e",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CappedClaim.lean": [
+  "afe077f70ef6ec646ecb9332cd17e10b8b3af00e7e5a431d8b37ed50fa91891b",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CappedWords.lean": [
+  "b863ba5dbd6c6f54e55b0e8fcc01d15aa0ad743236fc605c364e8ec260cd6229",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CoverBarrier.lean": [
+  "762476dbfa358329d5bee3779843981735120034088aa44fbbf9ce486f685a48",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CoverClaim.lean": [
+  "bd188d7a5468f296f05e6532ca5286fd54826547a81dcc40a1034bf6c64d6396",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CoverForce.lean": [
+  "ba81da4bf1efd495950a4e797aee4057e7b58716c95b3c4f6d71766ecbaf9430",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CoverGrid.lean": [
+  "58b7ac9141b4200b7e1ffe401fd612b0bcdf6b27c20f91ba35199987dfe681d2",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CoverMoves.lean": [
+  "0c96705e0b7705915234246625d75a66b5277155d0c65506dc10134ef44d04e8",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CoverWords.lean": [
+  "c62d37dc599c84d99c5a6a9fcafc644b5f4d36afd576b076d539ba6b48d82a75",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CrownClaim.lean": [
+  "67f32697619a890a419583492092161c06e9c83224c168388dacc9dea8b68af8",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CrownGate.lean": [
+  "1e9788a1033abfcd76652f25535245c2ea5ba110d4e88a352848462cbbe2e85d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CrownRow.lean": [
+  "3ab80875fcbd481ec14378804af01b669f53a7b198678db6bd684f3e0eea830c",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CrownSafe.lean": [
+  "c44e5850ebdae461c3c7ec8b982d55e3ece432edb047782982dbac7a1f4af553",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CrownSpots.lean": [
+  "23a7fb3562a32486a7af43256cdcea1a76142a0f433a826464430f6b6153a11c",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/CrownStart.lean": [
+  "bb1ea777f52542ae17d8b60f67c336730b94e483688f40b362339134979541b9",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/EarlySwap.lean": [
+  "5511d4d96977d19ff745fac8935ab06ac5051a80e63de41ad82cc9a4c4603d0f",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/FifthEdge.lean": [
+  "fc4eae8eed943d9460221ae3034b1d3cc8f8db98beff3e01629657babe504b54",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/FirstDiagonal.lean": [
+  "d43e0cc767a8df0697263948d7da2f943b3e5d06420631d5c9f875b730a4ea5d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/FirstFifth.lean": [
+  "0517f2a0bda63f14cd944f86bdb976ab4e013cdb90fac7e4c3b5176673c1d554",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/FirstGuard.lean": [
+  "d2a1fec88a9fd39f95a411dd9babafa15cf551731c7452971a5db8a503c6c07a",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/FirstPhase.lean": [
+  "6cee6f5a2122793eaf41c1ea6b187f445b75a8ac80251a09995bd118a3e5229d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LocalFamily.lean": [
+  "f276439fa99952704d3dcd6859adb45754026e8cf695db3919b2b680aaaf96cf",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LocalRise.lean": [
+  "ea29067d88def3740d3cb20202ad7b4f120351c8936ff7f40b4d3bbb32e9ead0",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LocalWait.lean": [
+  "c79b3c99b21b2d8809502a54777c7c7a9e55c6aa1b753ba334a818f25aeb2e3a",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerClaim.lean": [
+  "7e1d0f3e98978908f8ae32b81a3494cd28214adbe1eee011c8f343248cc07bfa",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerEdge.lean": [
+  "b2cb65b7d8d62cc548d3eec13b462503bf67ea5f3aaaa3e2f5ae1a27a3a62d69",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerFamily.lean": [
+  "04a4f63fb688d7c3965f23013ea4ddaefdab12f42b77ab6bd381ba82bfecc8bd",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerGuard.lean": [
+  "a75cbf38484ac85730a2eeb8e8d5dbe601fa8b6dfbba1f75a0db74e8c2e803ca",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerRow.lean": [
+  "074f8d9bc709c946668b5e8e8fafc82a9fce7f840efa7921296fa5d0abdebf57",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerSecond.lean": [
+  "cf1f7a465c8ecd3c57da427991f3879c52461830e6d05761149d5645ee62adc2",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerTie.lean": [
+  "2ad7d8afda4e5080fbdfebf48b408de53dfd89e3672d4ed9bfc8fe2689981075",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/LowerWait.lean": [
+  "a6b644d8e068d88e455bb8e32199e50fbff533f5826f992901f419060ffcdbfe",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/PairForce.lean": [
+  "d648eb97706d3a0fe810de1a924b2a2b5b724c1b73851f2251db84b988a57cd0",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayBarrier.lean": [
+  "87ac136b0c1b52fba2684b67e6bcf60fa1a6d527582a0f77dd05f6cf314212dd",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayCore.lean": [
+  "53e5027d19b2c9bf33baa48857f98cfc59f9e9b1bdbee83a40318bb0e57da2a2",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayDiagonal.lean": [
+  "2b857a0d0771b2c80c9f9a2e8cffcefb2594feb2111aa375e987e6d55942c28b",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayFive.lean": [
+  "402fa9fc317a449808e9f8c917ed28d88c6c10a629845fecbf83ea087fe32a94",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayFront.lean": [
+  "0b1882d4001dd30b7c338a1d91e612737721ed2dd2e6eb0df587913904ef4996",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayLanding.lean": [
+  "8a3d045607d8298d675b67b80f36b0b6174727a8d91de33fff0388c99cb774de",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayLow.lean": [
+  "a14e0d95da76df7288cd3fd7cbb95016080aa1711886cbe617a7b31f45dfe79c",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayRow.lean": [
+  "b83e99c03be6d2c4d652d76286eff614eddaac1cd533320f668c5ef418ec6783",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RelayStart.lean": [
+  "1eb71cac36e2ea3446bdb0b98a9df29ac57572163c4e300af6107121a8e65dae",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/Reserve.lean": [
+  "bedada48be20c5378bf048320bac484d217f8f5bdb3b1e3a293cd86ffd21f443",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofFamily.lean": [
+  "7cd9a9cdd12dd3001d43080d0c33554a53d0f04c4820178e5155eaa37c5fd272",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofFour.lean": [
+  "9175933d512dfd5e316a23cebddccea495583e1273a617b68c00081383ac508d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofGuard.lean": [
+  "35c6ae85811a1d814a7b7043217c80999bd42da85943be45dc7a70d8eadbbda5",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofHigh.lean": [
+  "9668c38dc9f2bf393a5f80d1f229a663bb09b5c782eefa96305db101b3f990ff",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofPivot.lean": [
+  "be18f1f0e20f4f4b24a77e08a8f6b5fcd711ffda416bb1e6c0942d19c2d492ad",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofSide.lean": [
+  "0dcc611dd9f36fdcba074abfcf8bd5a02bdadbed55d2ff0dacd906d1fae6d1c8",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofStep.lean": [
+  "bf7dfa590b3d10cf94537f57d388c1a0bdfd829db5230d73db36d78a05f46605",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/RoofTarget.lean": [
+  "57a8530aa34de0fd189c15af59c5260cff31e614ed8be33e88fb67777ee66ac8",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShieldGuard.lean": [
+  "c4bf2ce956309b056b7f4bb0f488187820a07b28d5aa1a3b06b485f37f807a0e",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShieldLine.lean": [
+  "5ed05add237503a4bb36b5b8926eb3942aab99b3f469eb99c8fad6e157b11b15",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShieldRace.lean": [
+  "a96f464242705cee2694d435aa782c7d16dffba7bcddde8ba9d332f275755fa4",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShieldWing.lean": [
+  "f68580ad0a46671f58fe9f7db7dd8fda94239c3b3e8226ae5cd3e7f5402a89ef",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShortFamily.lean": [
+  "03c820b1817cfef1e13d480050701f32604f51e887d7aeb14d2dc7fc59bc91fc",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShortGuard.lean": [
+  "e6bb067c1f949d5dde59db70694f504171fa96320d568c86440dafd55715c424",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShortHold.lean": [
+  "7bb956a575897eca2d710ba5ac2453982a5f85ff465496d6cc9134672f27ec16",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/ShortSeed.lean": [
+  "146289a303c40b4c95ce04b44621e6a44882b12416add1d79441a9802e42abf9",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeBase.lean": [
+  "8c0e0c1efc7cf8e8412f4069c5a08dfab9c75c212e615cec9a9c59c8207f0d30",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeCap.lean": [
+  "b075b0bc3048ff6199430872900d4b7a2e1fc42ee2c3deb4b7521ba0b38b1d4f",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeClaim.lean": [
+  "c474e9c2c46e4a62d36d22ba53c92822b2f37516c2d924296bb4034ec6c7861d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeCorner.lean": [
+  "254b180fe55191c8fae4966b923585beb6933d26f8c5ec81fbe779e94fb43693",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeCross.lean": [
+  "0ffec483b166318f6bba838961b04761731f427cb71a440e09a04f56c6ca361a",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeEarly.lean": [
+  "8c61c3a913c7d42631155cc4be623ad739df459c1d6cd280ab76dc205fa9d45e",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeFamily.lean": [
+  "86e3439caa6539fc1e1cec9f0cba43b63a080d68771d5b035fb87d925f908f41",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeFork.lean": [
+  "fe8faa3a7cd43b5e188e74f049a53481e2d310273a3e012643776c4dbbc37661",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeGuard.lean": [
+  "ca73b0fc1f5c7779376304913d0f899836ae44b6e21fe4d030481f095ea55e35",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeHigh.lean": [
+  "d7d73af9f00976c784f04861566da15fce7793d2c5d0574c5e570b412fa7f4c0",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeInit.lean": [
+  "ae4331bfe5dd106987b711ea5f970dc3be4bf0a342edeae85abde5f5d07b9f04",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeLate.lean": [
+  "aa9e7eac3ff18251e559d1ba563872358cb59e0d2f5cbae2417cc05506df371d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeMiddle.lean": [
+  "a30ef46fb8644bd14349493884d71884dc0de301c856a785de39e68de3a700e9",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeOdd.lean": [
+  "b164df4a55ed465f7ad5924576095ece105cb86cb7ba77ec488a1d04e283ea8a",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeRise.lean": [
+  "fd49941202af686ac3877dd3b6905e0c3a7f05702a319b008ff7fedadfea5bf7",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeShort.lean": [
+  "2bd3b05f242392523d37aeca5895179a30eee1791f9b93f207cb445d6221cb74",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeSwap.lean": [
+  "0adcb0f6d3703fb4a92ab4660d8b838d44b01d72a3e6273b6c7adb5895f8751a",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeThreat.lean": [
+  "42ef9dfaa8a839facf9fd176e5f43d2f4c11a708a915159678e780df986a73aa",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeThreatStep.lean": [
+  "f174ca6984d5f35d83105d9221bef2acdf072382cc1df3b5e9996f805397aae0",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeThreatWin.lean": [
+  "0d6304082a9456d0e696eb803c8b64d994d378a0107c27ca12d5c2f9c0ff84f4",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/SlopeTiny.lean": [
+  "7b78a45a946f9a0062b6187a7a47c50b9c750b0409355a2603edb7f718c13b92",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/StakeClaim.lean": [
+  "6cfb5898fb953aed4102c7a93894adcb23dac97be55283bac9aa93352934502f",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/StakeFamily.lean": [
+  "8955d07067df1b03aa1d7015cdad485c7b15ff778a1244627033ebe4dcf2290b",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/StakeGuard.lean": [
+  "87a16676501052a817847b88758bdc12e1495131f116231ab6ff4a99d567e346",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/StakeSafe.lean": [
+  "f6a3add036a35ebea4d4fc07db54e4f385c19ffeda0ed91ffee34dccabc235f7",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/TrapGrid.lean": [
+  "ef1499b5708883f905d2154d3b6f2054934eb2bd570ce63745aeedb8299a3e6d",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/Triangle.lean": [
+  "1146cbc09cb8ef91168db0dbcedc51743d4947d1ebb9c7e44532e9d345f7cd16",
+  null
+ ],
+ "C4W5/Compact/LongWallZero/Victory.lean": [
+  "ac5fc09cacaa3de26858bda4b80c7f4a55c184d734df30737783dd195c368c5a",
+  null
+ ],
  "C4W5/Compact/Openings.lean": [
   "91ac6065b2eba870b3f2b05cdffd4b911f51753a2365a0d62ffd35e6a5a6a296",
   null
- ],
- "C4W5/Compact/SG5Zero.lean": [
-  "7b3fa06ce26fc9861d51c909bec1b4e091ef21e7abb757aca890d17613ccd383",
-  null
- ],
- "C4W5/Compact/SG5Zero/BoardBridge.lean": [
-  "05432e99c5d84cc9c294eb161a639a7eb0ecacdacc054c0330ad952e743b8600",
-  null
- ],
- "C4W5/Compact/SG5Zero/C0Bank.lean": [
-  "ae0a17ea779a4549883200b1ad34481757ee21a6f46c04c5845b8e86e7a88414",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C0Main.lean": [
-  "b80e2de38c0643ddfa2f083465e103c9db25797ec1aa96524db993d4ddb3ce53",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C0S00.lean": [
-  "9a10c45f751cee4fd7b78cc4b71e62069ff0f00a1f2051eae8abc935344b236a",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C0S01.lean": [
-  "37a00470cac42f8820b8714e8355dd38da1031230157f60711f777fdd85e5e7c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C0S02.lean": [
-  "147597c70f34873c33e294ba688f6cf7e4d03453f3e800de1211b395bc6a7105",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C0S03.lean": [
-  "a97baa86a64ab269c09a7eac4bd686e6d5fa7624ef1eb94f6b7b3e1d7d8650b6",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1Bank.lean": [
-  "26486a498a52e0e3c42482da6bf8d8b0d9e42bdf80434146353d101bee50b83c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1Main.lean": [
-  "8efba3035370a4a53d59133e170965c65d0cdbd05a456ba1f40f1a22e4cefcaa",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S00.lean": [
-  "127f990cc199afcfb37f992184fe7485e988f47d3ae2bfa7572eec918a423cb2",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S01.lean": [
-  "ca1ddb12833619fffc544f98a2ba8f97aa5cef69ca3a535e6b25931268ee8a3c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S02.lean": [
-  "50b699aab50c6845e76767b3c669081adc1f2c1d36feb438083338538ffea921",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S03.lean": [
-  "7338b23e377bf80b7613cd6f1652b8f993123e2cfb0bf2d414d6f0ebf1663f83",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S04.lean": [
-  "c0690870fdb96aaa602f0fc2f1e50aeb7d4bdd09db7de3c68f157dc876dab263",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S05.lean": [
-  "5e234b1b4c3ddd76f1a306cfbaad66b96b5308abc16049d15f5ce01200a7843c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S06.lean": [
-  "f1432a2f8a4e693726b47fe4341ec713b965e5f6863f6b6e4683678de0dc50b5",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S07.lean": [
-  "5049e870a7ac5ee8335b656780040aee0f9ae268639dd127776fe8210a53c48b",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S08.lean": [
-  "91429141449dc6ebfc1169fd41fb5858a6a71d64d705fe3af40119657128249f",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S09.lean": [
-  "d544cc7d7599c1e1a7523b68c88b9215fd79df788b3daa81642481e20034edf5",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S10.lean": [
-  "de5135722eff6df863bc557ebc7cbe621c82c4bc28772b3601f6095abd28fb2c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S11.lean": [
-  "dbf683603965077e6e4be5c33a7c40f7f44ad384221d44771bbb57c75e00692e",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S12.lean": [
-  "80d037f546061734a009ac341db83e6e062c3dbe99bd5af5937fecbb785fd2ef",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S13.lean": [
-  "3aaeeb4523bf1dbb75af27ecbf18fdb768e6ffd010fbc48e85f76a92fd969d6e",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S14.lean": [
-  "79a9b45be91ce33ce3eee965a55f5c19dbbccadf8fb1e344298cbf035fd2cad0",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C1S15.lean": [
-  "128fa8c1022c6f27e4993ec2fbfa6cbc8beb758c54b212d47f6c4de521a83c6d",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2Bank.lean": [
-  "c93774c347ea4bd76876cef330281f2a6238bd4ca10a8dffd8e97de2a3681db9",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2Main.lean": [
-  "96c938cc6a4ef5c5c8acaeeb80ee9d7508ffb93a2c9bfdd6c021734766f5792c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S00.lean": [
-  "976c3e11d1421492596dc63f45a745a1d9d4f24ad7afb40d64718261f30dc862",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S01.lean": [
-  "133d490b5df1b77f145736404d0e5212af5ea5abe3fad39b8d8ca1363ce8f271",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S02.lean": [
-  "a1e0f1268c04d3e5f579982ff80489ae5f41f7283b58fa353df3fee53c59ece6",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S03.lean": [
-  "9bd7f936e8b6478caa9d44bed52313a68b4c3a4012ba53daeb7d6431dbcb7b31",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S04.lean": [
-  "ea7345cd360821d385468232271b135ceb20b6a565dfc881e52ffdb3a89d9842",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S05.lean": [
-  "bfe8bd18a0923fc15f790a90e1dcc7be0979e895fa1b34fd9eea9e6e99fba602",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S06.lean": [
-  "ad2de07183471f8f64594a3bea1a10dcbab9d7163734b0c37ac0969542a33d0b",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C2S07.lean": [
-  "6d406ea11a6df7505fec8c1e32b05128dc7d5a96a1baa50f80196d45e4887d7a",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3Bank.lean": [
-  "c22cec15a9b0770e93ea2510bfdddd4413f293fd5662779cc8c7a9becc7d581c",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3Main.lean": [
-  "85337ba06afd5e404a838b7f601a0b27fc12e339043c8cb06034b7b36464c2b3",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S00.lean": [
-  "3f5b967a1ce8776e3e03d2369cc388bd62fadd0a25e0564dff8a9156d6b60436",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S01.lean": [
-  "2ef11a95c4ff75c6ac7d06cee96ce9998758141c48cf264a397549965091dbf6",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S02.lean": [
-  "01c7fe8809448d9f48ad394050cf0b7a592edaf5e300a172bedd40d495342340",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S03.lean": [
-  "9d077dc26ebbc6b53ebd9a2b28bee9e92d87e0c419f49c86c5f5283cb296a39f",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S04.lean": [
-  "4e3824086adc4f247a65c6b957fbfdf570e1da106481f144555042508b9e2066",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S05.lean": [
-  "acccba6a855c58026ed001f7291ded537f0bb9c550d6cfbb4ea52bbe2457046f",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S06.lean": [
-  "1981963756e1f4a415938e8c35eb574184950997cf89b22f4f080b0c448221f6",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S07.lean": [
-  "999e170e00432cfc3b1b6dc3c67b50a2a83527db48f3dd8acd5162c85c4ad370",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S08.lean": [
-  "450553ae36162efca63916e82ccc7d5a0cd067b16238493cdc0ef5a120df8aac",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S09.lean": [
-  "28509bc9d5457aa4881f53951969b20d650df8ae570524352c962b9b2efce363",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S10.lean": [
-  "81d5908a0289d99d3f0782ab00b7333c2f03d0b3aabd9c567250fa5adbc1c4e0",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S11.lean": [
-  "6227c08c24aa03c3ac049ec832cf75e83bc201400a0262e41a7efab97e429905",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S12.lean": [
-  "7c66f46006cd842e4f3c5b4c19cdb077c9f7c81352a6787b7c5e5bb748d30715",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S13.lean": [
-  "5db089730d80243da95521de03bf0bf4557610dc50e3896b855ec1ecb9002c6f",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S14.lean": [
-  "63fb0941441ab30c1e3278cdf7ba1288d11f4ab46878d05a68b7f30d654bc70d",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S15.lean": [
-  "f34c4196fef8a794f30dbbd19f61f922a45791f3e0e46c69698f58b9820f8adf",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S16.lean": [
-  "da2aa09b6d843b095c2d1417c26fd81d3794a9040fd85026fd78cbd0af44b357",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S17.lean": [
-  "20b339292e1c290b6b00f9520355077ea375c3999a5b6935ae697ed34b2ec692",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S18.lean": [
-  "5de8caed9a710c6959a08248a462c4ac3d50f3f483ef90959d2775936d5c5750",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S19.lean": [
-  "e68562610017437042d842947db513667ec9faa1723055d8c75a3e2939b6ee5f",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S20.lean": [
-  "e83d13015cc5c9d2f671cc8cd3dc8130731b6f440844b69ad5ed26b9a300ead0",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S21.lean": [
-  "3837ba42355927cd024fea1ebbc96b5f8e91f01829a9b21bc264f43b30c80766",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S22.lean": [
-  "669bbbbc5063ceb3fc0c58e9d8e282ca95fedae364d85b15025c0ee2348c8b2e",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S23.lean": [
-  "889052c49daf4363b81c9843826265286557bae48bac4ffbb6ac4aaf56761e51",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S24.lean": [
-  "dd610cd5704f783be511cf78587d53e4a91083edf9d9f7620a946cdda7ffe793",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S25.lean": [
-  "f3f3b846ef56faf6da47ae20cfb3fd8a19cc606cee5abe835ce50a694a8904fb",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S26.lean": [
-  "35d81ae6c35ac0ce3836dced53d8727ab5078add39a4f7505eb12aa396ba58a0",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S27.lean": [
-  "cbb2409a06a3afc6a073d1d21783368ce8bc89c3a47fbf6d00c5911ad5a59486",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S28.lean": [
-  "3598bfc00d2d6bebc79808f196f782ab82d3ceec031ccb8c5c3d6ff85184c8ff",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S29.lean": [
-  "72b7232e66bcab009eae5a332b119c1442f6fadf3cf87428e0e095f084aaa184",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S30.lean": [
-  "054efc9382540e057bffa1dd1509823ade277427a2f8da6ecb8ba8e87762ce1f",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/C3S31.lean": [
-  "4075d609eb827ba7ab340a11e28bb7f5a946d4d9a4a1b33b58d9f6af7c4d2e25",
-  "sg5zero"
- ],
- "C4W5/Compact/SG5Zero/CfgSpecs.lean": [
-  "9b9527d55a20c505df7f424557233a96aa560981ee474076270cc6dc1aeea879",
-  null
- ],
- "C4W5/Compact/SG5Zero/Check.lean": [
-  "5bae1c61795a7a0568785f77d6ec3852cc56efd18d2e7a718d30480b92e13278",
-  null
- ],
- "C4W5/Compact/SG5Zero/Exits.lean": [
-  "c774f45ac668d662ad1d49d20bfcb625f412b23e3e338f5ef43095d964a0d9cc",
-  null
- ],
- "C4W5/Compact/SG5Zero/Geometry.lean": [
-  "a2e2f23d4de5867bc95a06cb58290e476ec8e66bf59d3857f84ca31f95ea0868",
-  null
- ],
- "C4W5/Compact/SG5Zero/LongThreat.lean": [
-  "62cd6c1ec739eb1abc4d1e6d2bf6f77f362c2a24dbc2d8f90b2ee2f0159f3206",
-  null
- ],
- "C4W5/Compact/SG5Zero/Soundness.lean": [
-  "065b0ee4cb5121b498366ab846fe67470da0c68616ca45f2c0c34514e900acea",
-  null
- ],
- "C4W5/Compact/SG5Zero/Stops.lean": [
-  "e6fd154d75ac8a7cde2f87e0608855fb06c99ba04ae82933077cc365602784bf",
-  null
- ],
- "C4W5/Compact/SGZZero.lean": [
-  "b1c3d684395735eb77f1c63937d04f0c234a25fd7927fe4c317fbadd206062ac",
-  null
- ],
- "C4W5/Compact/SGZZero/BoardBridge.lean": [
-  "5e9a0e1a480933387ca0b77ca7a99214dcf1d050fde6f32f86884ba35e275b84",
-  null
- ],
- "C4W5/Compact/SGZZero/CfgSpecs.lean": [
-  "235facf601eb738233d7b443df79fd2acf3c3916fbb8064e6628ac9b7be7cf56",
-  null
- ],
- "C4W5/Compact/SGZZero/Check.lean": [
-  "e0aad0a9349fde87bcbfcea92f65ada492c199ad72b6a14e2a670c837a9a7b7a",
-  null
- ],
- "C4W5/Compact/SGZZero/Exits.lean": [
-  "2d356446edd821e93b9bfadbe577d8ed1c35ae7b10dc02b9866c58a2a6d2ee8c",
-  null
- ],
- "C4W5/Compact/SGZZero/Geometry.lean": [
-  "e638a5c6eb8d85cb495d65f7efd9ff164692a15f3d7ca5462a9249bc5f4703f2",
-  null
- ],
- "C4W5/Compact/SGZZero/Soundness.lean": [
-  "32ba3305aea920579a394eb4fbbde764078a7316a9f553ca8eaae2be17a94e50",
-  null
- ],
- "C4W5/Compact/SGZZero/Stops.lean": [
-  "113126212fbcaaf42913ee4aa130bffe7d126c7746d2e7893dce066d705b9d50",
-  null
- ],
- "C4W5/Compact/SGZZero/Z0Bank.lean": [
-  "db9bcd3592f43b05eefaf12e50d20178b3129c963444ab3755db86275cd0d59a",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0Main.lean": [
-  "5b2a7fd59d205b6a8dc35487c8031e8f532565a8237ec9fb3b3806fb6178b2e8",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S00.lean": [
-  "d008fd2d53fe307e041399d3d27966f7dd8b6d4314206e7b2998951b08909a21",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S01.lean": [
-  "0456eaf2658acd76244633efb22da5923b9c54c8c5dc277c8464c853660362d9",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S02.lean": [
-  "81270f4a26973bf8ab223aa6bc1147ee8fae8b128be9a7be7d52b8740d0a2022",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S03.lean": [
-  "7161b943e6ac1ef188faa26fd74cac14e8234f023546ab1b1f812e192fe6f15c",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S04.lean": [
-  "a0a73a51f1d323accae68b4689d6ad78f671d93ee5041b9e3eabadfbeffe30ff",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S05.lean": [
-  "53d16793be756c169bbfdd14e1c8c7d620254b70d0894c97729e4f8552fa6942",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S06.lean": [
-  "287bfd0e9bf82263c4a139e396baea94c01601cb9fb268ea55c5ca8e8df23829",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S07.lean": [
-  "f9df801952605707a4d08812309d6b70730f4f5f890c01d9b199d66b9a8fb5ed",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S08.lean": [
-  "3186a376b722272481dbf9dcea979a8afd5b70301904f5973fbbeb8237564e90",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S09.lean": [
-  "bc7b69bc0cb2c68a6ad7bc1089c909c6f9e09814171c7eea1e987d6d868dcbcd",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S10.lean": [
-  "450b0846dd9dce59b281eed554dd704d47252f9f11e13bbacd71c7df3b55a082",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S11.lean": [
-  "e9e3760a82ad81f8524148db76d637838355b3da09fe9c7d809720130f805ea3",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S12.lean": [
-  "b3f3ff8f6cd6f43ef68941a8ac30ac95c095cd89b6704284a89493305bbb14b1",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S13.lean": [
-  "dd5e075d7c8d4142934028db6ecc81017c5ce320535ae3f2f0a9069ad3f8e439",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S14.lean": [
-  "1f1ab445d9addb206dab6afc08418ddfdea405e339b82ff34f96f0e3f0513dea",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z0S15.lean": [
-  "eeb1732e4f62aa661e5182cc73dd27bc7c77bd6b409d69edc2c16d6e2b4839f9",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1Bank.lean": [
-  "5c6fa6f715175112b9f0246ffa9a4d6ee22b3ae0f16b4f7ab386c0113a7432a9",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1Main.lean": [
-  "feff30c793edd2f48b1bc6ad35b87b151b1c2a4c5f850a5e236606a7c77e9878",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S00.lean": [
-  "fb6b675408ddfb930829d421823cded4f43d0244544d976e90550c519cf0d092",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S01.lean": [
-  "0e1f88a207918f32173ccc37cbbbddc344b09227b00ec07c7c333ee5d0136cc2",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S02.lean": [
-  "ccced9d2bb24cbd433256842f071e48faae12fff67b661400a2a314680cfa0ff",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S03.lean": [
-  "b87a4e93df9a7fab71cce58e730f3e6eb9dde4dbd80152c99e4a30a13601a62a",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S04.lean": [
-  "436df210f1c1ffdb14ca8577ff996a6e7f52b10a41ab4dff8ad79b4b06115c0c",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S05.lean": [
-  "a18be7b3c634e77fac4ee90b4a569e66b9702465035d8fd3b1f26fa9fba10c9f",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S06.lean": [
-  "d9eadbb4a9ceb64e4210019f3d60902a8e788598a8661acd4325e0b675d05959",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S07.lean": [
-  "2a8f99563f37aef06adc49bf89dd52fe2ff2023eab2a9a5570ee3f734fcf2da7",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S08.lean": [
-  "6026fac6dbf28a075db9abcc37840fcc727f73e797c8c8cbb8ef403255b40b92",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S09.lean": [
-  "f410d374a5556d2618d9c17e69d7c9be796535cc4a5b67b365745b46beb46f59",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S10.lean": [
-  "f5f79a25d0fddf13dc26c7eabc0b3730d0e217e971371eba48c749e0469198d3",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S11.lean": [
-  "1444fba7160a931cf013d835c2991a8fba3b3727efe08c39fd43985be5c30d78",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S12.lean": [
-  "fde5853bb5727a6fdcb86f2a83e312cc0f47f53cdb587a20268f2301a9ebf438",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S13.lean": [
-  "e20fc5fc227a5f3eb3ab7606b4d624c53b6d03fa74ffc24e78095a487d978817",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S14.lean": [
-  "06bf9d2483d5fcb1c189bf231026af679baefcb0599ad54dbc780126e7acfd6a",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S15.lean": [
-  "6471583f05a6ced8e8b158da776e1614f0854815a6c38a937aad3f3726331b70",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S16.lean": [
-  "de0532d3aee2a7c50140eaecca62b974d1b0cbaebdbc183088370309d1258b55",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S17.lean": [
-  "b2a9b830e113e81fa810444e697fbb0c95b7f0a453eb4cd9c0d4b0d3729e7d6a",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S18.lean": [
-  "9f6024c73a0c335da494cc0ad109612210bd0c873e5fd76ce57388a15ab261cf",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S19.lean": [
-  "f07c4284de9cb83dd861401c485739838510446e1d3584cadacbb34c754cf32b",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S20.lean": [
-  "72caaada33626fb1580097670c3c276acb52b31da2a905ae069e838b7a111136",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S21.lean": [
-  "1e09dc75492635eb0f4f2576edd5e36e0994b8d0a06ffe87c2e45f0b35f956b8",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S22.lean": [
-  "0e47718223bdb90a2b2401a64c83d1e8a2c36fda4f33ca3ea047c19acefea1b6",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S23.lean": [
-  "9bd4ab90cafe4fefc28ecf137e9cba284826fda5019e7626b1b8dbc9b0a26d08",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S24.lean": [
-  "1b82bccbb8d59ff877249e3213bf0e2a389baaf293534d04698d4624365f2340",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S25.lean": [
-  "ba1115db65aa14e7de40f3e06519b0eb7dbf1dfad8b4a28ab0f4cc3d21d6bcf1",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S26.lean": [
-  "d8da576bd0019d1eff032c5f457a0ac993d14e5c1db3e10819d89a24671dffd4",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S27.lean": [
-  "43295780b56f78d32599cf668a6a17722c61ed5ec77d6a364e9d0516fd8f5bcc",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S28.lean": [
-  "e6c21588076e4db3a8ce9b34b1630bf5c25edb1fa9242a2d49cd217d8f5c91f3",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S29.lean": [
-  "e65eaa595e6714e03e05fc65b5bddfcf838b7d39f16b6a004731ebe119ec4ceb",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S30.lean": [
-  "0d81093822f933599cd037630bd7ced74cf59a19384bdc81130ffdfbf1f2818c",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S31.lean": [
-  "28053316804c018f123bad8a3ca5d4b57850e9292986c2c60e7c5a85ffe478d0",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S32.lean": [
-  "8b2d7fc70a728e13d9ee03e9d39c09a39cc41317f43aeeb6c271cde6700b2975",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S33.lean": [
-  "66f71e6dfb79e697867696297f454beb0d44fadacfa85c54871f3f3e4275cfa2",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S34.lean": [
-  "eae71f50a9adc02f4666904fe4f544bfe558b90960d93544bc8db7fe5e479e05",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S35.lean": [
-  "bc8cea72037158db9658f5c02e89b140cbb8a45a9324f276531a799cd8f61467",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S36.lean": [
-  "81f1bb3f5d9bc323a925ea242ea343a422034b07a1fdd67f857c35a069cb88f1",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S37.lean": [
-  "1d048c6020ece719f7966fed156af2fbbb97100e01fc1decf11be99ce1cbca07",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S38.lean": [
-  "aa1d43d0c950009972a28cd9074acb337a96a4aeaf0a0423100cb40d9503cf03",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S39.lean": [
-  "e0523c4909a98e95fd37c99c1d378edb42fab70612a0244b88990208dfd73e37",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S40.lean": [
-  "12e15e5a82d3d51f51c7d38de9f76b24f0b5c1db1c8db3afefd01d77b3bc57c0",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S41.lean": [
-  "2d26a39341bd8dfccf8686cd4c6dfc57dd0b8b4872deb37ca9f9a2a8691ab929",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S42.lean": [
-  "c310606f12315f114b14579585a6b38d84077bfd8344fa172fd51cb31f88ad1e",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S43.lean": [
-  "52351dbe27d9de4a938a8b4fa9e6cef4887844106ee903bec1dddd874398af5a",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S44.lean": [
-  "a36874417739c76ed304eecfe20cd7c5f2584b24cea41581d30be3e8fbd2dd21",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S45.lean": [
-  "7b46f987cec95321ecf92663e028159996ea51b7137491f13996db6f133bec8c",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S46.lean": [
-  "ebfa70a6c265478a45db34bea5437ed3fb96815f9edec85fa15c632d73a406f8",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S47.lean": [
-  "d94ad6b13fbaa6395031464e378db1c6af11f9e61ae27fbda535dfef22547ed0",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S48.lean": [
-  "15a09a5c8327bad093beace29b0211785908ab275de167460588697f48cdbe4f",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S49.lean": [
-  "218a62d59d1d924c9f9f15ee59b2947410a1457ef5de433368954869fec78c0c",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S50.lean": [
-  "7f3e358704c9e339cf9da5a751689222a68080832e52208c257853470ac974b4",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S51.lean": [
-  "57fc009940a54265bef9de92966a9bec50d9ef1cb4f87c55e7638eb15fc6d4a0",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S52.lean": [
-  "5e9474a5d07b4fa70fb806c71bc32e93044eb01f83f3ff5c787a0de47c4cd9c5",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S53.lean": [
-  "e316a8b687aa8a14f973097308493a4d44959418368e0721b85f2508b01a190f",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S54.lean": [
-  "cea1837f163472cc0455847382b47837051f5cdc79c841b957374375c3c62b07",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S55.lean": [
-  "07b2760929d81dd115d5254d94c7c251b8806bc1dfb3a61c47d745ccdb7dd1e4",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S56.lean": [
-  "c170ec2bef1016264ebb5f609318f59f3201fb3ad6eb02afe4e8cce9e885d77f",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S57.lean": [
-  "8f15190e24dfedccf0b6a8b06604df96e963424d98bb85d5610ec153454c6019",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S58.lean": [
-  "83ec66b0362d129afdfcaca18a98cfd688df9696baa5bb93fd464c9cb00b4a6d",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S59.lean": [
-  "ecbe310b1907a8650bce1741aa34a925a6b4b04d371f316042868a0d21da2060",
-  "sgzzero"
- ],
- "C4W5/Compact/SGZZero/Z1S60.lean": [
-  "31b412e148b145e9d3f55a52babe2bf9a7f27f731246eae77175ade37ac7818a",
-  "sgzzero"
  ],
  "C4W5/Compact/STopZero.lean": [
   "fe24e63d694180ddf10c739783efc19f8f04187de68d04a76fff6b66546b7575",
@@ -880,11 +616,11 @@
   null
  ],
  "C4W5/Compact/StretchComplete.lean": [
-  "d9776f2d746c29f8868bf0a0585707225a794e1c4cf69bb15d6dd35f65439ef0",
+  "4e65428b7a2251e8ee1ad626b7ce5c21e3f0af06d03e390f93991f8f2694abab",
   null
  ],
  "C4W5/Compact/StretchRoutes.lean": [
-  "92c0ee6009e63116fe8d5df4e18b95622e7513a933316574a473d1695181eef4",
+  "52776965393946b17dc52ab5e420f98f0e74754dee7d249c01c0f15975ce9b3d",
   null
  ],
  "C4W5/Compact/Zone33311.lean": [

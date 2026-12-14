@@ -12,7 +12,7 @@ def audit(path):
     assert "Grand.Exits.edge" in names and "C4W5.LongThreat.hyp_safe" in names
     assert not any("stretch" in name.lower() for name in names)
     forbidden = ("EvenClaim", "SG3LongPacked", "C4W5.Compact.SG5Zero", "C4W5.Compact.SGZZero",
-                 "C4W5.Compact.STopZero", "C4W5.Cert.Gen.")
+                 "C4W5.Compact.STopZero", "C4W5.Compact.LongWallZero", "C4W5.Cert.Gen.")
     readers = {"C4W5.CompactZone.PackedBank", "C4W5.CompactZone.ClaimBank"}
     for module, name in rows:
         assert not module.startswith(forbidden), (module, name)

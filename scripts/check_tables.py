@@ -1,4 +1,4 @@
-"""Independently check the self-contained SG5Zero, SGZZero, and edge-opening strategies without invoking Lean."""
+"""Independently check the edge-opening strategies and archived v1.2.0-v1.3.4 SG5Zero/SGZZero reference tables without invoking Lean."""
 import argparse
 import subprocess
 import sys
@@ -13,8 +13,8 @@ def main():
     ap.parse_args()
     checks = ROOT / "tools" / "tables"
     commands = [
-        ("SG5Zero (g5_tight / g5_mid)", [checks / "sg5zero" / "check.py"]),
-        ("SGZZero (g5_wide)", [checks / "sgzzero" / "check.py"]),
+        ("Archived v1.2.0-v1.3.4 SG5Zero reference (superseded by LongWallZero in v1.4.0)", [checks / "sg5zero" / "check.py"]),
+        ("Archived v1.2.0-v1.3.4 SGZZero reference (superseded by LongWallZero in v1.4.0)", [checks / "sgzzero" / "check.py"]),
         ("Edge-opening strategies & centre obstructions (v1.3.0)", [ROOT / "tools" / "edge" / "check.py"]),
     ]
     for label, cmd in commands:
