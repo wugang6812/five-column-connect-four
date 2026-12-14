@@ -1,13 +1,15 @@
-# Reproducing version 1.5.0
+# Reproducing version 1.5.1
 
 Use Git, Python 3.11 or later, and the Lean toolchain selected by `lean/lean-toolchain`. The released toolchain is Lean 4.34.0-rc2, commit `6a10ac8c22beadecabdbb0919c2b50214762f91d`. Mathlib is pinned at `cecebc3014fd27da46b2899d7639ea643a444a51`. Run the following commands from the clone's root.
 
 ```sh
-git clone --branch v1.5.0 https://github.com/wugang6812/five-column-connect-four.git
+git clone --branch v1.5.1 https://github.com/wugang6812/five-column-connect-four.git
 cd five-column-connect-four
 python3 scripts/verify.py deps
 python3 scripts/verify.py quick --jobs 2
 ```
+
+Version 1.5.1 changes only the two Paper 1 manuscripts. The Lean sources, certificates, source archives and receipts are those of version 1.5.0, and the scripts download the archives from the `v1.5.0` release, as recorded in `certificates/sources.json` and `certificates/replay-cache.json`; the proof replay is the same as for `v1.5.0`.
 
 ### What each replay establishes
 
